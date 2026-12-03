@@ -49,7 +49,7 @@ High-fidelity, clickable mocks of every v1 screen and state, realistic for Next.
 | --- | --- |
 | Top bar, avatar menu, mobile menu sheet | §5 |
 | Skill card | Name, 2-line description, owner avatar + name, tags, star button with count, download count, `v4`, relative date with absolute date on hover. Whole card links to the skill except the star button |
-| Search input | Debounced; matches partial words |
+| Search input | Debounced; matches partial words in name, description, owner, tags and, for synced skills, the GitHub repo |
 | Tag filter | Chip row of the nine team tags + "More tags" popover with search, multi-select, any-of. Active tags as removable chips with "Clear all". Mobile: inside Filters bottom sheet |
 | Starred toggle, Sort select | Sorts: Recently updated (default), Newest, Most stars, Most downloads |
 | Install panel | Tabs, copy blocks, agent checkboxes, notes, token warning (§7.4) |
@@ -162,7 +162,8 @@ High-fidelity, clickable mocks of every v1 screen and state, realistic for Next.
 ### 7.12 CLI activate `/cli/activate` — AC-CLI-1
 
 - Centered card: the code large in monospace (`ABCD-EFGH`), hostname, the sentence "Allow the Infinum Skills CLI on <hostname> to publish new versions of skills you own or maintain?", Allow (primary) and Deny.
-- States: pending; approved ("You can return to your terminal."); denied; expired or unknown code ("This code has expired. Run login again.").
+- Under the sentence, one muted line on what the CLI can do: publish new versions only, not download skills, change settings or publish new skills; access lasts 30 days and can be revoked in CLI sessions (link to `/me`).
+- States: pending; approved ("You can return to your terminal.", the token's expiry date, "Manage CLI sessions" link); denied; expired or unknown code ("This code has expired. Run login again.").
 
 ### 7.13 Add from GitHub `/publish/github` — AC-SYNC-1–4
 

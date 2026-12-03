@@ -327,7 +327,7 @@ ${BASE_METHODS}
       statusOk: 'Up to date. v' + d.version + ' matches commit ' + d.lastSha + '.',
       blockedTitle: 'Sync blocked',
       blockedText: 'The upstream change ' + d.sync.blockedSha + ' was not published: ' + d.sync.reason + '.',
-      blockedAfter: 'v' + d.version + ' is the last good version and is still installable. The next sync tries again only after the folder changes upstream.',
+      blockedAfter: 'v' + d.version + ' is the last good version and is still installable. The daily sync tries again after the folder changes upstream. Sync now tries again right away.',
       syncing: !stopped,
       stopped: stopped,
       stoppedText: d.name + ' is no longer synced from ' + d.repo + '. It stays at v' + d.version + ' until its owner or a maintainer publishes a new version on the web or with the CLI.',
@@ -394,7 +394,7 @@ ${topBar(m, LINKS(m))}
           <button type="button" onClick="{{ syncNow }}" disabled="{{ usedUp }}" style="${S.btn}">${icon('refresh-cw', 16)}Sync now</button>
           <span style="font:400 13px/18px var(--font-sans);color:var(--color-text-muted)">{{ left }}</span>
         </div>
-        <sc-if value="{{ usedUp }}" hint-placeholder-val="{{ false }}"><p style="${S.hint}">You can sync again after 00:00 UTC. The daily sync still runs.</p></sc-if>
+        <sc-if value="{{ usedUp }}" hint-placeholder-val="{{ false }}"><p style="${S.hint}">You can sync again after 00:00 UTC.</p></sc-if>
       </div>
       <div style="flex:1;min-width:0">
         <h3 style="${S.h3}">Stop syncing</h3>

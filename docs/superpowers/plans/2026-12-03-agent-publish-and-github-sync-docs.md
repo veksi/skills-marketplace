@@ -1,5 +1,7 @@
 # Agent publish and GitHub sync — Spec integration Implementation Plan
 
+> **Superseded (2026-12-03).** This plan is done. Its copy-ready text predates the design batch 4 review: AC-SYNC-7 now lets admins Sync now, Stop syncing and Resume syncing, and Publish starts with a source choice instead of an "Add from GitHub" link. Use the PRD, tech spec and brief, not the text below.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Fold the approved agent-publish and GitHub-sync design into the PRD, tech spec and design brief, so the milestones that build them have testable acceptance criteria, routes, tables and screens.

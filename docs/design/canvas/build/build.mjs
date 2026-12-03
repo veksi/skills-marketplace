@@ -101,7 +101,7 @@ if (existsSync(join(here, 'screens/batch4.mjs'))) {
   });
 }
 
-// Measured heights (written by preview/measure.mjs) override the estimates.
+// Measured heights (written by preview/shot.mjs --all) override the estimates.
 const sizesPath = join(here, 'sizes.json');
 const sizes = existsSync(sizesPath) ? JSON.parse(readFileSync(sizesPath, 'utf8')) : {};
 for (const s of screens) if (sizes[s.file]) s.h = sizes[s.file];

@@ -148,7 +148,7 @@ Requirements checked at add time:
 
 ### 6.2 What is stored
 
-- New table `skill_sources` (one row per synced skill): `skill_id`, `repo` (`owner/name`), `ref` (default branch name at add time), `path`, `license_spdx`, `last_tree_sha`, `last_commit_sha`, `last_checked_at`, `status` (`ok`, `blocked`, `source_missing`, `license_changed`, `owner_inactive`), `status_detail`, `stopped_at` (set by Stop syncing, cleared by Resume syncing).
+- New table `skill_sources` (one row per synced skill): `skill_id`, `repo` (`owner/name`), `ref` (default branch name at add time), `path`, `license_spdx`, `last_tree_sha`, `last_commit_sha`, `last_checked_at`, `status` (`ok`, `blocked`, `source_missing`, `license_changed`, `owner_inactive`), `status_detail`, `sync_now_count` and `sync_now_day` (the Sync now limit), `stopped_at` (set by Stop syncing, cleared by Resume syncing).
 - `skills` gains `source` (`internal` or `github`).
 - The served zip contains the skill folder's files **plus**, when the folder has no license file of its own, the repository's license file copied as `LICENSE` at the skill root.
 - Only the skill folder is copied. A `SKILL.md` that links to files outside its folder gets a new warning "references files outside the skill folder" listing the paths (relative links that resolve outside the folder).
@@ -159,7 +159,7 @@ Runs inside the existing `/api/cron/daily` (tech spec §11), after keep-alive an
 
 For each live synced skill that is not stopped:
 
-0. If the owner is disabled, set `status = owner_inactive` and skip; syncs never publish under a disabled member. An admin transfer (AC-OWN-2) to an active member clears it and the next run syncs normally (my call).
+0. If the owner is disabled, set `status = owner_inactive` and skip; syncs never publish under a disabled member. Re-enabling the owner, or an admin transfer (AC-OWN-2) to an active member, clears it and the next run syncs normally (my call).
 1. Read the folder's tree SHA on the tracked branch (one GitHub API call per repo with a recursive tree, cached per run). If it equals `last_tree_sha`, record `last_checked_at` and stop.
 2. Download the folder's files at that commit, re-check the license, and run the publish pipeline in `mode = version` with changelog `Synced from <owner/repo>@<short sha>: <subject of the latest commit touching the folder>` (truncated to 500 characters) and publisher = the owner.
 3. Success → new version, `status = ok`. Blocking finding or validation error → no new version, `status = blocked` with the reason; the skill stays on its last good version. Folder or repo gone → `source_missing`. License no longer allowed → `license_changed`, no new version.

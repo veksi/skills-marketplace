@@ -450,9 +450,9 @@ export const GH_PREVIEW = {
   repo: 'mattpocock/skills',
   url: 'https://github.com/mattpocock/skills',
   skills: [
-    gh('tdd', 'skills/engineering/tdd', SKILLS.find((s) => s.name === 'tdd').desc),
-    gh('grill-me', 'skills/engineering/grill-me', SKILLS.find((s) => s.name === 'grill-me').desc),
-    gh('handoff', 'skills/engineering/handoff', SKILLS.find((s) => s.name === 'handoff').desc),
+    gh('design-an-interface', 'skills/engineering/design-an-interface', 'Sketch several very different designs for a module interface, then compare them.'),
+    gh('request-refactor-plan', 'skills/engineering/request-refactor-plan', 'Plan a refactor as a series of tiny commits, each leaving the code working.'),
+    gh('triage-issue', 'skills/engineering/triage-issue', 'Explore the codebase to find the root cause of a bug and file an issue with a fix plan.'),
     gh('write-a-prd', 'skills/engineering/write-a-prd', 'Turn a conversation about a feature into a product requirements document with user stories.'),
     gh('prd-to-issues', 'skills/engineering/prd-to-issues', 'Break a PRD into independently grabbable issues, each a thin vertical slice.'),
     gh('improve-codebase-architecture', 'skills/engineering/improve-codebase-architecture', 'Find places where modules can be made deeper and easier to test, and propose the refactors.'),
@@ -482,6 +482,6 @@ export const GH_MISSING = { url: 'https://github.com/mattpocock/skilz' };
 
 // Partial success: 4 checked, 3 added, 1 failed.
 export const GH_PARTIAL = {
-  added: ['tdd', 'grill-me', 'handoff'],
+  added: ['design-an-interface', 'request-refactor-plan', 'triage-issue'],
   failed: [{ name: 'improve-codebase-architecture', reason: 'Unpacked size is 6.2 MB. The limit is 5 MB.' }],
 };

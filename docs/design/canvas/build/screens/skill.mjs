@@ -30,9 +30,9 @@ const AGENTS = [
 const KEYS = ['menu', 'themeChoice', 'tab', 'agents', 'copied', 'failed', 'reveal', 'openVersion', 'report', 'reason', 'sent', 'starred', 'syncLeft', 'syncToast'];
 // Sync status callout copy (brief section 6, AC-SYNC-5). {sha} {reason} {v} are filled in below.
 const SYNC_STATUS = {
-  blocked: { title: 'Sync blocked', text: 'The upstream change {sha} was not published: {reason}.', after: 'The next sync tries again only after the folder changes upstream.' },
+  blocked: { title: 'Sync blocked', text: 'The upstream change {sha} was not published: {reason}.', after: 'The daily sync tries again after the folder changes upstream. Sync now tries again right away.' },
   source_missing: { title: 'Source missing', text: 'The skill folder or its repository is no longer on GitHub.', after: 'Syncing resumes if the folder comes back.' },
-  license_changed: { title: 'License changed', text: 'The upstream license is no longer one of the allowed licenses, so new versions are not published.', after: 'Syncing resumes if the license is allowed again.' },
+  license_changed: { title: 'License changed', text: 'The upstream license is no longer one of the allowed licenses, so new versions are not published.', after: 'Once the license is allowed again, the next upstream change or Sync now resumes syncing.' },
   owner_inactive: { title: 'Sync paused', text: 'The owner\u2019s account is disabled, so new upstream versions are not published.', after: 'Syncing resumes when the owner is active again or an admin transfers ownership.' },
 };
 const SAMPLE_REASON = 'The usage notes tell people to paste their API key into the prompt.';
@@ -241,7 +241,7 @@ const headerBlock = (m) => `
     <sc-if value="{{ showActions }}" hint-placeholder-val="{{ false }}">
     <div style="display:flex;flex-wrap:wrap;gap:8px;${m ? '' : 'flex:none'}">
       <sc-if value="{{ showPublishVersion }}" hint-placeholder-val="{{ false }}"><a href="${m ? 'PublishVersion-Mobile.dc.html' : 'PublishVersion-Desktop.dc.html'}" style="${S.btnPrimary}">${icon('upload', 16)}Publish new version</a></sc-if>
-      <sc-if value="{{ showSettings }}" hint-placeholder-val="{{ false }}"><a href="#settings" style="${S.btn}">Settings</a></sc-if>
+      <sc-if value="{{ showSettings }}" hint-placeholder-val="{{ false }}"><a href="${m ? 'SettingsSync-Mobile.dc.html' : 'SettingsSync-Desktop.dc.html'}" style="${S.btn}">Settings</a></sc-if>
     </div>
     </sc-if>
   </div>
@@ -263,7 +263,7 @@ const headerBlock = (m) => `
     </div>
     </sc-if>
     <sc-if value="{{ showTransfer }}" hint-placeholder-val="{{ false }}">
-    <div style="flex:none;${m ? 'padding-left:28px' : ''}"><a href="#settings" style="${S.btn};min-height:36px">Transfer ownership</a></div>
+    <div style="flex:none;${m ? 'padding-left:28px' : ''}"><a href="${m ? 'SettingsSync-Mobile.dc.html' : 'SettingsSync-Desktop.dc.html'}" style="${S.btn};min-height:36px">Transfer ownership</a></div>
     </sc-if>
   </div>
   </sc-if>

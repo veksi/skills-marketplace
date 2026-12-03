@@ -1,5 +1,7 @@
 # Push prompt, batch 4 — paste into Claude Code (web, with `Artifact` tool)
 
+> **Superseded (2026-12-03).** Batch 4 is built and published. The batch 4 review changed the rules below: admins can also Sync now and Stop syncing, Stop syncing can be resumed (SettingsSync has a `stopped` state), and Publish starts with "Your own skill" or "Public skill from GitHub" instead of an "Add from GitHub" link. The brief, PRD and tech spec are authoritative. Kept as a record.
+
 Prerequisite: the updated `docs/` (brief, PRD, tech spec, `docs/superpowers/`) is pushed to branch `cursor/skills-marketplace-prd-tech-spec` on `veksi/skills-marketplace`. If it is not, stop and tell me.
 
 Unlike batch 1, this session builds the new artboards (the batch 1 boards were prebuilt locally) and then pushes everything.

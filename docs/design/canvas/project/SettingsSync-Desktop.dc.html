@@ -133,7 +133,7 @@ button:disabled{opacity:0.5;cursor:not-allowed}
           <button type="button" onClick="{{ syncNow }}" disabled="{{ usedUp }}" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-border-strong);background:var(--color-surface-raised);color:var(--color-text);font:500 14px/20px var(--font-sans);text-decoration:none;cursor:pointer;white-space:nowrap;"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>Sync now</button>
           <span style="font:400 13px/18px var(--font-sans);color:var(--color-text-muted)">{{ left }}</span>
         </div>
-        <sc-if value="{{ usedUp }}" hint-placeholder-val="{{ false }}"><p style="margin:6px 0 0;font:400 13px/18px var(--font-sans);color:var(--color-text-muted);">You can sync again after 00:00 UTC. The daily sync still runs.</p></sc-if>
+        <sc-if value="{{ usedUp }}" hint-placeholder-val="{{ false }}"><p style="margin:6px 0 0;font:400 13px/18px var(--font-sans);color:var(--color-text-muted);">You can sync again after 00:00 UTC.</p></sc-if>
       </div>
       <div style="flex:1;min-width:0">
         <h3 style="margin:0;font:600 16px/24px var(--font-sans);">Stop syncing</h3>
@@ -250,7 +250,7 @@ class Component extends DCLogic {
       statusOk: 'Up to date. v' + d.version + ' matches commit ' + d.lastSha + '.',
       blockedTitle: 'Sync blocked',
       blockedText: 'The upstream change ' + d.sync.blockedSha + ' was not published: ' + d.sync.reason + '.',
-      blockedAfter: 'v' + d.version + ' is the last good version and is still installable. The next sync tries again only after the folder changes upstream.',
+      blockedAfter: 'v' + d.version + ' is the last good version and is still installable. The daily sync tries again after the folder changes upstream. Sync now tries again right away.',
       syncing: !stopped,
       stopped: stopped,
       stoppedText: d.name + ' is no longer synced from ' + d.repo + '. It stays at v' + d.version + ' until its owner or a maintainer publishes a new version on the web or with the CLI.',

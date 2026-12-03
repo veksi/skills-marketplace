@@ -109,7 +109,7 @@ button:disabled{opacity:0.5;cursor:not-allowed}
     <sc-if value="{{ showActions }}" hint-placeholder-val="{{ false }}">
     <div style="display:flex;flex-wrap:wrap;gap:8px;flex:none">
       <sc-if value="{{ showPublishVersion }}" hint-placeholder-val="{{ false }}"><a href="PublishVersion-Desktop.dc.html" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);background:var(--color-accent);color:var(--color-accent-contrast);font:500 14px/20px var(--font-sans);text-decoration:none;cursor:pointer;white-space:nowrap;"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>Publish new version</a></sc-if>
-      <sc-if value="{{ showSettings }}" hint-placeholder-val="{{ false }}"><a href="#settings" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-border-strong);background:var(--color-surface-raised);color:var(--color-text);font:500 14px/20px var(--font-sans);text-decoration:none;cursor:pointer;white-space:nowrap;">Settings</a></sc-if>
+      <sc-if value="{{ showSettings }}" hint-placeholder-val="{{ false }}"><a href="SettingsSync-Desktop.dc.html" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-border-strong);background:var(--color-surface-raised);color:var(--color-text);font:500 14px/20px var(--font-sans);text-decoration:none;cursor:pointer;white-space:nowrap;">Settings</a></sc-if>
     </div>
     </sc-if>
   </div>
@@ -131,7 +131,7 @@ button:disabled{opacity:0.5;cursor:not-allowed}
     </div>
     </sc-if>
     <sc-if value="{{ showTransfer }}" hint-placeholder-val="{{ false }}">
-    <div style="flex:none;"><a href="#settings" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-border-strong);background:var(--color-surface-raised);color:var(--color-text);font:500 14px/20px var(--font-sans);text-decoration:none;cursor:pointer;white-space:nowrap;;min-height:36px">Transfer ownership</a></div>
+    <div style="flex:none;"><a href="SettingsSync-Desktop.dc.html" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-border-strong);background:var(--color-surface-raised);color:var(--color-text);font:500 14px/20px var(--font-sans);text-decoration:none;cursor:pointer;white-space:nowrap;;min-height:36px">Transfer ownership</a></div>
     </sc-if>
   </div>
   </sc-if>
@@ -453,9 +453,9 @@ const AGENTS = [
 const KEYS = ['menu', 'themeChoice', 'tab', 'agents', 'copied', 'failed', 'reveal', 'openVersion', 'report', 'reason', 'sent', 'starred', 'syncLeft', 'syncToast'];
 // Sync status callout copy (brief section 6, AC-SYNC-5). {sha} {reason} {v} are filled in below.
 const SYNC_STATUS = {
-  blocked: { title: 'Sync blocked', text: 'The upstream change {sha} was not published: {reason}.', after: 'The next sync tries again only after the folder changes upstream.' },
+  blocked: { title: 'Sync blocked', text: 'The upstream change {sha} was not published: {reason}.', after: 'The daily sync tries again after the folder changes upstream. Sync now tries again right away.' },
   source_missing: { title: 'Source missing', text: 'The skill folder or its repository is no longer on GitHub.', after: 'Syncing resumes if the folder comes back.' },
-  license_changed: { title: 'License changed', text: 'The upstream license is no longer one of the allowed licenses, so new versions are not published.', after: 'Syncing resumes if the license is allowed again.' },
+  license_changed: { title: 'License changed', text: 'The upstream license is no longer one of the allowed licenses, so new versions are not published.', after: 'Once the license is allowed again, the next upstream change or Sync now resumes syncing.' },
   owner_inactive: { title: 'Sync paused', text: 'The owner’s account is disabled, so new upstream versions are not published.', after: 'Syncing resumes when the owner is active again or an admin transfers ownership.' },
 };
 const SAMPLE_REASON = 'The usage notes tell people to paste their API key into the prompt.';
