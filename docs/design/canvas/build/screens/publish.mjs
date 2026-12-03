@@ -1,6 +1,6 @@
 import { PUBLISH, DETAIL, SKILLS, TEAM_TAGS } from '../data.mjs';
 import {
-  S, icon, topBar, mobileMenuSheet, toast, shell, rootOpen,
+  S, icon, sourceChoice, topBar, mobileMenuSheet, toast, shell, rootOpen,
   themeProp, roleProp, stateProp, BASE_METHODS, BASE_CONSTS,
 } from '../lib.mjs';
 
@@ -354,13 +354,13 @@ ${topBar(m, LINKS(m))}
     <a href="Main.dc.html" style="color:var(--color-text-muted)">Skills</a>${icon('chevron-right', 14)}${isNew ? '<span aria-current="page" style="color:var(--color-text)">Publish</span>' : `<a href="${next}" style="color:var(--color-text-muted);font-family:var(--font-mono)">figma-diff</a>${icon('chevron-right', 14)}<span aria-current="page" style="color:var(--color-text)">New version</span>`}
   </nav>
   <h1 style="${S.h1};margin-top:16px;${m ? 'font-size:24px;line-height:32px' : ''}">${isNew ? 'Publish a skill' : 'Publish a new version of <span style="font-family:var(--font-mono)">figma-diff</span>'}</h1>
-  <p style="margin:8px 0 32px;max-width:640px;color:var(--color-text-muted)">${isNew ? 'Add a skill folder or .zip. Your browser checks it first, so most problems show up before anything uploads.' : 'Add the updated skill folder or .zip. The version number is assigned for you.'}</p>
+${isNew ? `  ${sourceChoice(m, 'own')}
+` : ''}  <p style="margin:${isNew ? '24px' : '8px'} 0 32px;max-width:640px;color:var(--color-text-muted)">${isNew ? 'Add a skill folder or .zip. Your browser checks it first, so most problems show up before anything uploads.' : 'Add the updated skill folder or .zip. The version number is assigned for you.'}</p>
 
   <div style="display:flex;flex-direction:column;gap:${m ? 32 : 40}px">
     <section aria-labelledby="add-h">
       ${stepHead(1, 'Add your skill').replace('<h2 ', '<h2 id="add-h" ')}
       ${dropZone(m)}
-      ${isNew ? `<p style="margin:12px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font:400 14px/20px var(--font-sans);color:var(--color-text-muted)">${icon('github', 16)}<span>Is the skill in a public GitHub repository?</span><a href="${m ? 'AddFromGitHub-Mobile.dc.html' : 'AddFromGitHub-Desktop.dc.html'}" style="color:var(--color-accent);font-weight:500">Add from GitHub</a></p>` : ''}
     </section>
     ${precheck}
     ${preview(m)}

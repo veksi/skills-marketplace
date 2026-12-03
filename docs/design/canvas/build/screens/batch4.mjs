@@ -5,7 +5,7 @@ import {
   GH_PREVIEW, GH_REFUSED, GH_NO_SKILLS, GH_MISSING, GH_PARTIAL,
 } from '../data.mjs';
 import {
-  S, icon, sourceBadge, topBar, mobileMenuSheet, toast, shell, rootOpen,
+  S, icon, sourceBadge, sourceChoice, topBar, mobileMenuSheet, toast, shell, rootOpen,
   themeProp, roleProp, stateProp, BASE_METHODS, BASE_CONSTS,
 } from '../lib.mjs';
 
@@ -298,6 +298,7 @@ const settingsLogic = () => `${BASE_CONSTS}
 const OK = ${JSON.stringify(syncSkill('synced-ok'))};
 const BLOCKED = ${JSON.stringify(syncSkill('synced-blocked'))};
 const KEYS = ['menu', 'themeChoice', 'left', 'dialog', 'stopped', 'toast'];
+// Owners and admins both see Sync now and Stop syncing (decided 2026-12-03).
 
 class Component extends DCLogic {
 ${BASE_METHODS}
@@ -310,7 +311,7 @@ ${BASE_METHODS}
     const blocked = d.sync.status === 'blocked';
     const left = live.left !== undefined ? live.left : (st === 'sync-now-used-up' ? 0 : 4);
     const dialog = live.dialog !== undefined ? live.dialog : st === 'stop-syncing-dialog';
-    const stopped = !!live.stopped;
+    const stopped = live.stopped !== undefined ? live.stopped : st === 'stopped';
     const toastText = live.toast || '';
     return Object.assign({}, top, {
       name: d.name,
@@ -329,19 +330,21 @@ ${BASE_METHODS}
       blockedAfter: 'v' + d.version + ' is the last good version and is still installable. The next sync tries again only after the folder changes upstream.',
       syncing: !stopped,
       stopped: stopped,
-      stoppedText: d.name + ' is no longer synced from ' + d.repo + '. It stays at v' + d.version + '. Publish new versions on the web or with the CLI.',
+      stoppedText: d.name + ' is no longer synced from ' + d.repo + '. It stays at v' + d.version + ' until its owner or a maintainer publishes a new version on the web or with the CLI.',
+      resumeText: 'Resume to follow ' + d.repo + ' again. The next upstream change is published as a new version after the usual checks.',
+      resume: () => this._upd(st, { left: left, stopped: false, dialog: false, toast: 'Syncing resumed. The next daily sync checks ' + d.repo + '.' }),
       left: left + ' of 5 left today',
       usedUp: left <= 0,
       syncNow: () => this._upd(st, { left: Math.max(0, left - 1), toast: 'Checking ' + d.repo + ' for changes to ' + d.name }),
       openStop: () => this._upd(st, { left: left, dialog: true, toast: '' }),
       dialogOpen: dialog && !stopped,
-      dialogText: d.name + ' freezes at its current version, v' + d.version + '. Future versions come only from its owner and maintainers, on the web or with the CLI.',
+      dialogText: d.name + ' freezes at its current version, v' + d.version + '. Future versions come only from its owner and maintainers, on the web or with the CLI. You can resume syncing later from this page.',
       cancel: () => this._upd(st, { left: left, dialog: false }),
       confirmStop: () => this._upd(st, { left: left, dialog: false, stopped: true, toast: 'Stopped syncing ' + d.name }),
       toastOn: !!toastText,
       toastText: toastText,
-      toastInfo: !!toastText && !stopped,
-      toastDone: !!toastText && stopped,
+      toastInfo: !!toastText && toastText.indexOf('Checking') === 0,
+      toastDone: !!toastText && toastText.indexOf('Checking') !== 0,
     });
   }
 }`;
@@ -402,7 +405,12 @@ ${topBar(m, LINKS(m))}
     </sc-if>
 
     <sc-if value="{{ stopped }}" hint-placeholder-val="{{ false }}">
-    <p style="margin:8px 0 0;font:400 14px/20px var(--font-sans);color:var(--color-text-muted)">{{ stoppedText }}</p>
+    <p style="margin:8px 0 0;font:400 14px/20px var(--font-sans)">{{ stoppedText }}</p>
+    <div style="margin-top:20px;padding-top:20px;border-top:1px solid var(--color-border)">
+      <h3 style="${S.h3}">Resume syncing</h3>
+      <p style="margin:4px 0 12px;font:400 14px/20px var(--font-sans);color:var(--color-text-muted)">{{ resumeText }}</p>
+      <button type="button" onClick="{{ resume }}" style="${S.btn}">${icon('refresh-cw', 16)}Resume syncing</button>
+    </div>
     </sc-if>
   </section>
 </main>
@@ -423,7 +431,11 @@ export function settingsSyncBoard(m) {
   return {
     html: shell({
       title: `Skill settings, GitHub source, ${m ? 'mobile' : 'desktop'}`,
-      props: { ...themeProp, ...stateProp(['ok', 'blocked', 'sync-now-used-up', 'stop-syncing-dialog'], 'ok') },
+      props: {
+        ...themeProp,
+        role: { editor: 'enum', options: ['owner', 'admin'], default: 'owner', section: 'Viewer' },
+        ...stateProp(['ok', 'blocked', 'sync-now-used-up', 'stop-syncing-dialog', 'stopped'], 'ok'),
+      },
       preview: m ? { width: 390, height: 1100 } : { width: 1440, height: 900 },
       body: settingsBody(m),
       logic: settingsLogic(),
@@ -561,9 +573,10 @@ const ghBody = (m) => {
 ${rootOpen(`min-height:${m ? 844 : 900}px`)}
 ${topBar(m, LINKS(m))}
 <main style="max-width:880px;margin:0 auto;padding:${m ? '24px 16px 56px' : '40px 24px 80px'}">
-  ${crumbs([['Skills', 'Main.dc.html'], ['Publish', LINKS(m).publish], ['Add from GitHub']])}
-  ${h1(m, 'Add skills from GitHub', 'margin-top:16px')}
-  <p style="margin:8px 0 32px;max-width:640px;color:var(--color-text-muted)">Paste a public GitHub repository or one skill folder. Each skill you add is checked like any publish, and you become its owner.</p>
+  ${crumbs([['Skills', 'Main.dc.html'], ['Publish']])}
+  ${h1(m, 'Publish a skill', 'margin-top:16px')}
+  ${sourceChoice(m, 'github')}
+  <p style="margin:24px 0 32px;max-width:640px;color:var(--color-text-muted)">Paste a public GitHub repository or one skill folder. Each skill you add is checked like any publish, and you become its curator: the owner who looks after it here.</p>
 
   <div style="display:flex;flex-direction:column;gap:${m ? 32 : 40}px">
     <section aria-labelledby="url-h">

@@ -169,7 +169,8 @@ ${BASE_METHODS}
       checkedAbs: sync ? sync.checkedAbs : '',
       syncCallout: isSynced && status !== 'ok',
       callout: callout,
-      showSyncNow: role === 'owner' && status !== 'owner_inactive',
+      showSyncNow: (role === 'owner' || role === 'admin') && status !== 'owner_inactive',
+      showTransfer: role === 'admin' && status === 'owner_inactive',
       syncNowDisabled: syncLeft <= 0,
       syncNowLeft: syncLeft + ' of 5 left today',
       syncNow: () => this._upd(key0, { syncLeft: Math.max(0, syncLeft - 1), syncToast: true }),
@@ -260,6 +261,9 @@ const headerBlock = (m) => `
       <button type="button" onClick="{{ syncNow }}" disabled="{{ syncNowDisabled }}" style="${S.btn};min-height:36px">${icon('refresh-cw', 16)}Sync now</button>
       <span style="font:400 12px/16px var(--font-sans);color:var(--color-text-muted)">{{ syncNowLeft }}</span>
     </div>
+    </sc-if>
+    <sc-if value="{{ showTransfer }}" hint-placeholder-val="{{ false }}">
+    <div style="flex:none;${m ? 'padding-left:28px' : ''}"><a href="#settings" style="${S.btn};min-height:36px">Transfer ownership</a></div>
     </sc-if>
   </div>
   </sc-if>

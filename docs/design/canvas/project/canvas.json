@@ -50,7 +50,7 @@
       "x": 0,
       "y": 7017,
       "w": 1440,
-      "h": 1859,
+      "h": 1987,
       "title": "Publish a new skill · desktop 1440",
       "expand": "fill",
       "is_interactive": true
@@ -59,14 +59,14 @@
       "x": 1520,
       "y": 7017,
       "w": 390,
-      "h": 2077,
+      "h": 2281,
       "title": "Publish a new skill · mobile 390",
       "expand": "fill",
       "is_interactive": true
     },
     "PublishVersion-Desktop.dc.html": {
       "x": 0,
-      "y": 9214,
+      "y": 9418,
       "w": 1440,
       "h": 1469,
       "title": "Publish a new version · desktop 1440",
@@ -75,7 +75,7 @@
     },
     "PublishVersion-Mobile.dc.html": {
       "x": 1520,
-      "y": 9214,
+      "y": 9418,
       "w": 390,
       "h": 1682,
       "title": "Publish a new version · mobile 390",
@@ -84,7 +84,7 @@
     },
     "CliActivate-Desktop.dc.html": {
       "x": 0,
-      "y": 11016,
+      "y": 11220,
       "w": 1440,
       "h": 900,
       "title": "CLI activate · desktop 1440",
@@ -93,7 +93,7 @@
     },
     "CliActivate-Mobile.dc.html": {
       "x": 1520,
-      "y": 11016,
+      "y": 11220,
       "w": 390,
       "h": 844,
       "title": "CLI activate · mobile 390",
@@ -102,25 +102,25 @@
     },
     "AddFromGitHub-Desktop.dc.html": {
       "x": 0,
-      "y": 12036,
+      "y": 12240,
       "w": 1440,
-      "h": 2326,
+      "h": 2486,
       "title": "Add from GitHub · desktop 1440",
       "expand": "fill",
       "is_interactive": true
     },
     "AddFromGitHub-Mobile.dc.html": {
       "x": 1520,
-      "y": 12036,
+      "y": 12240,
       "w": 390,
-      "h": 2876,
+      "h": 3160,
       "title": "Add from GitHub · mobile 390",
       "expand": "fill",
       "is_interactive": true
     },
     "MeCliSessions-Desktop.dc.html": {
       "x": 0,
-      "y": 15032,
+      "y": 15520,
       "w": 1440,
       "h": 900,
       "title": "Me: CLI sessions · desktop 1440",
@@ -129,7 +129,7 @@
     },
     "MeCliSessions-Mobile.dc.html": {
       "x": 1520,
-      "y": 15032,
+      "y": 15520,
       "w": 390,
       "h": 844,
       "title": "Me: CLI sessions · mobile 390",
@@ -138,7 +138,7 @@
     },
     "SettingsSync-Desktop.dc.html": {
       "x": 0,
-      "y": 16052,
+      "y": 16540,
       "w": 1440,
       "h": 960,
       "title": "Skill settings: GitHub source · desktop 1440",
@@ -147,7 +147,7 @@
     },
     "SettingsSync-Mobile.dc.html": {
       "x": 1520,
-      "y": 16052,
+      "y": 16540,
       "w": 390,
       "h": 1027,
       "title": "Skill settings: GitHub source · mobile 390",

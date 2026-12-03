@@ -144,7 +144,12 @@ button:disabled{opacity:0.5;cursor:not-allowed}
     </sc-if>
 
     <sc-if value="{{ stopped }}" hint-placeholder-val="{{ false }}">
-    <p style="margin:8px 0 0;font:400 14px/20px var(--font-sans);color:var(--color-text-muted)">{{ stoppedText }}</p>
+    <p style="margin:8px 0 0;font:400 14px/20px var(--font-sans)">{{ stoppedText }}</p>
+    <div style="margin-top:20px;padding-top:20px;border-top:1px solid var(--color-border)">
+      <h3 style="margin:0;font:600 16px/24px var(--font-sans);">Resume syncing</h3>
+      <p style="margin:4px 0 12px;font:400 14px/20px var(--font-sans);color:var(--color-text-muted)">{{ resumeText }}</p>
+      <button type="button" onClick="{{ resume }}" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-border-strong);background:var(--color-surface-raised);color:var(--color-text);font:500 14px/20px var(--font-sans);text-decoration:none;cursor:pointer;white-space:nowrap;"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>Resume syncing</button>
+    </div>
     </sc-if>
   </section>
 </main>
@@ -181,7 +186,7 @@ button:disabled{opacity:0.5;cursor:not-allowed}
 
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light","section":"Appearance"},"state":{"editor":"enum","options":["ok","blocked","sync-now-used-up","stop-syncing-dialog"],"default":"ok","section":"State"},"$preview":{"width":1440,"height":960}}'>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light","section":"Appearance"},"role":{"editor":"enum","options":["owner","admin"],"default":"owner","section":"Viewer"},"state":{"editor":"enum","options":["ok","blocked","sync-now-used-up","stop-syncing-dialog","stopped"],"default":"ok","section":"State"},"$preview":{"width":1440,"height":960}}'>
 const SEG_ON = "flex:1;min-height:32px;padding:0 10px;border:1px solid var(--color-text);border-radius:var(--radius-sm);background:var(--color-text);color:var(--color-bg);font:500 13px/16px var(--font-sans);cursor:pointer;";
 const SEG_OFF = "flex:1;min-height:32px;padding:0 10px;border:1px solid var(--color-border-strong);border-radius:var(--radius-sm);background:var(--color-bg);color:var(--color-text);font:500 13px/16px var(--font-sans);cursor:pointer;";
 const CHIP_ON = "display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px;border-radius:var(--radius-full);border:1px solid var(--color-text);background:var(--color-text);color:var(--color-bg);font:500 13px/16px var(--font-sans);white-space:nowrap;cursor:pointer;";
@@ -189,6 +194,7 @@ const CHIP_OFF = "display:inline-flex;align-items:center;gap:6px;min-height:32px
 const OK = {"name":"tdd","version":5,"repo":"mattpocock/skills","path":"skills/engineering/tdd","license":"MIT","repoUrl":"https://github.com/mattpocock/skills","folderUrl":"https://github.com/mattpocock/skills/tree/main/skills/engineering/tdd","sync":{"status":"ok","checkedRel":"3 hours ago","checkedAbs":"3 Dec 2026, 06:12 UTC"},"lastSha":"3f9c2e1"};
 const BLOCKED = {"name":"grill-me","version":3,"repo":"mattpocock/skills","path":"skills/engineering/grill-me","license":"MIT","repoUrl":"https://github.com/mattpocock/skills","folderUrl":"https://github.com/mattpocock/skills/tree/main/skills/engineering/grill-me","sync":{"status":"blocked","reason":"Possible secret in SKILL.md:42","blockedSha":"a8e5f17","checkedRel":"3 hours ago","checkedAbs":"3 Dec 2026, 06:12 UTC"},"lastSha":"c41f8e0"};
 const KEYS = ['menu', 'themeChoice', 'left', 'dialog', 'stopped', 'toast'];
+// Owners and admins both see Sync now and Stop syncing (decided 2026-12-03).
 
 class Component extends DCLogic {
 
@@ -228,7 +234,7 @@ class Component extends DCLogic {
     const blocked = d.sync.status === 'blocked';
     const left = live.left !== undefined ? live.left : (st === 'sync-now-used-up' ? 0 : 4);
     const dialog = live.dialog !== undefined ? live.dialog : st === 'stop-syncing-dialog';
-    const stopped = !!live.stopped;
+    const stopped = live.stopped !== undefined ? live.stopped : st === 'stopped';
     const toastText = live.toast || '';
     return Object.assign({}, top, {
       name: d.name,
@@ -247,19 +253,21 @@ class Component extends DCLogic {
       blockedAfter: 'v' + d.version + ' is the last good version and is still installable. The next sync tries again only after the folder changes upstream.',
       syncing: !stopped,
       stopped: stopped,
-      stoppedText: d.name + ' is no longer synced from ' + d.repo + '. It stays at v' + d.version + '. Publish new versions on the web or with the CLI.',
+      stoppedText: d.name + ' is no longer synced from ' + d.repo + '. It stays at v' + d.version + ' until its owner or a maintainer publishes a new version on the web or with the CLI.',
+      resumeText: 'Resume to follow ' + d.repo + ' again. The next upstream change is published as a new version after the usual checks.',
+      resume: () => this._upd(st, { left: left, stopped: false, dialog: false, toast: 'Syncing resumed. The next daily sync checks ' + d.repo + '.' }),
       left: left + ' of 5 left today',
       usedUp: left <= 0,
       syncNow: () => this._upd(st, { left: Math.max(0, left - 1), toast: 'Checking ' + d.repo + ' for changes to ' + d.name }),
       openStop: () => this._upd(st, { left: left, dialog: true, toast: '' }),
       dialogOpen: dialog && !stopped,
-      dialogText: d.name + ' freezes at its current version, v' + d.version + '. Future versions come only from its owner and maintainers, on the web or with the CLI.',
+      dialogText: d.name + ' freezes at its current version, v' + d.version + '. Future versions come only from its owner and maintainers, on the web or with the CLI. You can resume syncing later from this page.',
       cancel: () => this._upd(st, { left: left, dialog: false }),
       confirmStop: () => this._upd(st, { left: left, dialog: false, stopped: true, toast: 'Stopped syncing ' + d.name }),
       toastOn: !!toastText,
       toastText: toastText,
-      toastInfo: !!toastText && !stopped,
-      toastDone: !!toastText && stopped,
+      toastInfo: !!toastText && toastText.indexOf('Checking') === 0,
+      toastDone: !!toastText && toastText.indexOf('Checking') !== 0,
     });
   }
 }

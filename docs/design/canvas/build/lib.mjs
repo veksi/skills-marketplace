@@ -102,6 +102,29 @@ button:disabled{opacity:0.5;cursor:not-allowed}
 export const sourceBadge = (repoExpr, extra = '') =>
   `<span style="${S.pill};gap:6px;color:var(--color-text);${extra}">${icon('github', 12)}<span style="font-family:var(--font-mono)">${repoExpr}</span></span>`;
 
+/**
+ * Publish source picker (decided 2026-12-03): "Your own skill" (/publish) or
+ * "Public skill from GitHub" (/publish/github). Links styled as two option cards.
+ * selected: 'own' | 'github'.
+ */
+export function sourceChoice(m, selected) {
+  const opt = (key, href, ic, title, text) => {
+    const on = key === selected;
+    const style = `flex:1;min-width:0;display:flex;align-items:flex-start;gap:12px;padding:${m ? '14px 16px' : '16px 20px'};border-radius:var(--radius-lg);text-decoration:none;color:var(--color-text);${on ? 'border:2px solid var(--color-text);background:var(--color-surface);' : 'border:1px solid var(--color-border-strong);margin:1px;background:var(--color-bg);'}`;
+    const dot = `<span aria-hidden="true" style="flex:none;display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin-top:3px;border-radius:var(--radius-full);border:${on ? '5px solid var(--color-text)' : '1.5px solid var(--color-border-strong)'};background:var(--color-bg)"></span>`;
+    return `<a href="${href}" class="hoverable"${on ? ' aria-current="page"' : ''} style="${style}">${dot}<span style="min-width:0"><span style="display:flex;align-items:center;gap:8px;font:600 15px/22px var(--font-sans)">${icon(ic, 16)}${title}</span><span style="display:block;margin-top:2px;font:400 13px/18px var(--font-sans);color:var(--color-text-muted)">${text}</span></span></a>`;
+  };
+  const sfx = m ? 'Mobile' : 'Desktop';
+  return `
+<nav aria-label="What are you publishing?" style="margin-top:20px">
+  <div style="margin:0 0 8px;font:500 14px/20px var(--font-sans)">What are you publishing?</div>
+  <div style="display:flex;${m ? 'flex-direction:column;' : ''}gap:12px">
+    ${opt('own', `Publish-${sfx}.dc.html`, 'upload', 'Your own skill', 'Made at Infinum. Upload a folder or .zip, and you publish its new versions.')}
+    ${opt('github', `AddFromGitHub-${sfx}.dc.html`, 'github', 'Public skill from GitHub', 'Made by someone else. It updates automatically when its authors change it.')}
+  </div>
+</nav>`;
+}
+
 // ---------- Artboard shell ----------
 export function shell({ title, props, preview, body, logic }) {
   const dataProps = JSON.stringify({ ...props, $preview: preview })
