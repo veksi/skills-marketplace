@@ -2,6 +2,7 @@
 
 Status: confirmed 2026-12-03 (design grilling Q1–Q26)
 Updated 2026-12-03: agent publish, GitHub sync ([design](../superpowers/specs/2026-12-03-agent-publish-and-github-sync-design.md))
+Updated 2026-12-03: batch 4 review: publish source choice, admin sync actions, resume syncing
 Implements: [PRD](../specs/prd.md), [tech spec](../specs/tech-spec.md). Acceptance criteria are referenced by ID.
 Medium: Claude Design canvas artifact, Infinum theme (artifact `dde17e95-4485-4c92-9e87-8087a6887113`). Not Figma.
 
@@ -68,7 +69,8 @@ High-fidelity, clickable mocks of every v1 screen and state, realistic for Next.
 | Charts | Bar charts for installs per week and skills per team tag |
 | Skeletons, empty states, error states | Every list and page |
 | Source badge | Neutral pill with the GitHub icon and `owner/repo`, on synced skill cards and the skill page header (AC-SYNC-8) |
-| Sync status callout | Amber callout on synced skills when the status is `blocked`, `source_missing`, `license_changed` or `owner_inactive`: reason, last good version, and Sync now for the owner (AC-SYNC-5, AC-SYNC-7) |
+| Sync status callout | Amber callout on synced skills when the status is `blocked`, `source_missing`, `license_changed` or `owner_inactive`: reason, last good version, and Sync now for the owner and admins. For `owner_inactive` there is no Sync now; admins get "Transfer ownership" instead (AC-SYNC-5, AC-SYNC-7) |
+| Publish source choice | "What are you publishing?" above the publish flow: two option cards, "Your own skill" ("Made at Infinum. Upload a folder or .zip, and you publish its new versions.") and "Public skill from GitHub" ("Made by someone else. It updates automatically when its authors change it."). Each links to its route; the current one is selected (`aria-current`). Not shown when publishing a new version (AC-SYNC-1) |
 
 ## 7. Screens
 
@@ -117,7 +119,7 @@ High-fidelity, clickable mocks of every v1 screen and state, realistic for Next.
 
 ### 7.6 Publish `/publish` and new version `/skills/[name]/publish` — AC-PUB-1–12, AC-VER-1
 
-- Link "Add from GitHub" near the drop zone, to `/publish/github` (§7.13). New skill only.
+- New skill only: the Publish source choice (§6) sits under the page heading "Publish a skill", with "Your own skill" selected. "Public skill from GitHub" opens `/publish/github` (§7.13). This keeps in-house skills and skills from GitHub apart from the first step.
 - One page, top to bottom: drop zone → pre-check panel → parsed preview (name, description, file tree, "Will publish as version 1" or "version N") → fields → Publish.
 - Fields: tag chip input with the nine suggestions (new skill only), usage notes (Markdown, ≤ 10,000 chars, new skill only), changelog (required for version 2+, 1–500 chars, counter), checkbox "Contains no credentials, customer data, or confidential figures.", access notice "Every signed-in Infinum employee can read this skill. Anyone holding an install URL can download it."
 - Publish disabled while the browser check has blocking errors or the checkbox is unticked.
@@ -130,7 +132,8 @@ High-fidelity, clickable mocks of every v1 screen and state, realistic for Next.
 - Admin-only section "Transfer ownership": pick member by email → confirm dialog.
 - Danger zone: Unpublish → danger dialog, type the skill name. Text: the skill disappears from the catalog and downloads stop immediately; an admin can restore it within 30 days; after 30 days the skill, its versions and stats are deleted and the name becomes available.
 - States: saved toast, validation errors, max maintainers reached, admin view vs owner view.
-- Synced skill (AC-SYNC-7): section "GitHub source" with repo, path, license, status, "Sync now" with remaining count ("4 of 5 left today"), and "Stop syncing" → confirm dialog: the skill freezes at its current version and future versions come only from its owner and maintainers.
+- Synced skill (AC-SYNC-7), same for owner and admin: section "GitHub source" with repo, path, license, status, last checked, "Sync now" with remaining count ("4 of 5 left today"; when used up, disabled with "You can sync again after 00:00 UTC."), and "Stop syncing" → confirm dialog: the skill freezes at its current version, future versions come only from its owner and maintainers, and syncing can be resumed later from this page.
+- After Stop syncing the section says the skill is no longer synced and offers "Resume syncing": the next upstream change is published as a new version after the usual checks. States: ok, blocked, Sync now used up, stop syncing dialog, stopped.
 
 ### 7.8 Me `/me` — AC-TOK-2, AC-STAR-1
 
@@ -163,7 +166,8 @@ High-fidelity, clickable mocks of every v1 screen and state, realistic for Next.
 
 ### 7.13 Add from GitHub `/publish/github` — AC-SYNC-1–4
 
-- One page, top to bottom: URL input (repo or folder) → list of found skills → shared fields → Add.
+- Same heading as Publish, "Publish a skill", with the Publish source choice (§6) and "Public skill from GitHub" selected.
+- One page, top to bottom: URL input (repo or folder) → list of found skills → shared fields → Add. The intro says each added skill is checked like any publish and that the person adding it becomes its curator, the owner who looks after it here.
 - Found-skill row: checkbox, name, 1-line description, path, license pill, problem if any: "License not allowed: <id>", "Name is taken", "Marked unfinished upstream" (unchecked by default, can be checked). Rows with a blocking problem can't be checked.
 - Shared fields: tag chip input, usage notes, confidentiality checkbox, access notice (same as §7.6). Note: "These skills update automatically when their authors change them on GitHub, after the same checks as any publish."
 - States: empty; loading repository; no skills found; private or missing repository; every skill refused; partial success (result list: published with links, failed with reasons); full success (toast "Added 3 skills from mattpocock/skills", redirect to the catalog).
@@ -212,6 +216,7 @@ Not mocked because they have no screen: AC-INS-5–9, AC-TOK-3, AC-TOK-4, AC-DL-
 | Q25 | Unpublish requires typing the skill name |
 | Q26 | Disabled message has no contact detail |
 | Agent publish & GitHub sync | See `docs/superpowers/specs/2026-12-03-agent-publish-and-github-sync-design.md` |
+| Batch 4 review | Publish starts with "Your own skill" or "Public skill from GitHub" so in-house and synced skills stay apart (labels avoid "public/private": every skill is readable by all employees). Admins get "Transfer ownership" in the `owner_inactive` callout. Admin Sync now / Stop syncing and Resume syncing are in the PRD (AC-SYNC-7) |
 
 ## 13. Open items
 

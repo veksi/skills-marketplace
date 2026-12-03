@@ -2,6 +2,7 @@
 
 Status: draft for review
 Updated 2026-12-03: agent publish, GitHub sync ([design](../superpowers/specs/2026-12-03-agent-publish-and-github-sync-design.md))
+Updated 2026-12-03: publish source choice, admin sync actions, resume syncing (design batch 4 review)
 Date: 2026-12-03
 Inputs: decision record confirmed 2026-12-03 (grilling Q1–Q57), [public skill marketplaces](../research/public-skill-marketplaces.md), [plan assumptions fact check](../research/plan-assumptions-fact-check.md)
 Companion: [tech spec](./tech-spec.md)
@@ -72,7 +73,7 @@ An internal web catalog where any employee signs in with the company Google acco
 | Publish a new version from the CLI | | ✓ | ✓ | |
 | Add a skill from GitHub | ✓ | ✓ | ✓ | ✓ |
 | Edit tags, usage notes, maintainers | | | ✓ | |
-| Sync now, Stop syncing | | | ✓ | |
+| Sync now, Stop syncing, Resume syncing | | | ✓ | ✓ |
 | Unpublish | | | ✓ | ✓ (any skill) |
 | Restore within 30 days, transfer owner, disable user, view reports, audit log, stats | | | | ✓ |
 
@@ -182,13 +183,13 @@ Each criterion is testable. IDs are referenced by the tech spec and tests.
 
 ### GitHub-synced skills
 
-- **AC-SYNC-1** `/publish/github` accepts a public `github.com` repo URL or folder URL; a repo URL lists every folder with a `SKILL.md`, a folder URL lists only that folder; folders under `in-progress`, `draft`, `wip` or `experimental` are listed unchecked with "marked unfinished upstream". Private or missing repos show an error.
+- **AC-SYNC-1** Publish starts with the choice "What are you publishing?": "Your own skill" (`/publish`, upload) or "Public skill from GitHub" (`/publish/github`), so in-house and synced skills go through separate flows. `/publish/github` accepts a public `github.com` repo URL or folder URL; a repo URL lists every folder with a `SKILL.md`, a folder URL lists only that folder; folders under `in-progress`, `draft`, `wip` or `experimental` are listed unchecked with "marked unfinished upstream". Private or missing repos show an error.
 - **AC-SYNC-2** The license is the skill folder's license file if present, else the repository license. Only MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause, ISC, MPL-2.0, CC-BY-4.0, Unlicense and 0BSD are accepted; anything else refuses that skill with the license named.
 - **AC-SYNC-3** Each checked skill is published as version 1 through the normal checks with `channel: sync`; each succeeds or fails on its own and the result lists both. A taken name fails with "Name is taken"; there is no rename.
 - **AC-SYNC-4** The served zip includes the repository license as `LICENSE` when the folder has none. A `SKILL.md` linking to files outside its folder shows the warning "references files outside the skill folder" with the paths.
 - **AC-SYNC-5** The daily job creates a new version only when the folder's tree SHA changed and the checks pass, with changelog `Synced from <owner/repo>@<short sha>: <commit subject>`; success sets the status to `ok`. Otherwise the last good version stays live and the status becomes `blocked`, `source_missing`, `license_changed` or `owner_inactive` (owner disabled; cleared once the owner is active again, by re-enable or admin transfer). A failed upstream change is not retried until the folder changes again.
 - **AC-SYNC-6** On a synced skill, "Publish new version" is hidden; unknown frontmatter keys are warnings, not errors; secrets still block.
-- **AC-SYNC-7** The owner can Sync now (5 per skill per UTC day) and Stop syncing; after Stop syncing the skill behaves like an internal one.
+- **AC-SYNC-7** The owner or an admin can Sync now (5 per skill per UTC day, shared between them), Stop syncing and Resume syncing. After Stop syncing the skill behaves like an internal one and keeps its GitHub source on record. Resume syncing follows the source again: the next upstream change is published as a new version through the normal checks, on top of any versions published while it was stopped.
 - **AC-SYNC-8** Cards show a GitHub badge with the repo; the skill page shows "Synced from <owner/repo> · <license>", the last check time or a status callout, and version rows link the upstream commit.
 
 ### Operations
