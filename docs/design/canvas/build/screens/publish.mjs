@@ -360,6 +360,7 @@ ${topBar(m, LINKS(m))}
     <section aria-labelledby="add-h">
       ${stepHead(1, 'Add your skill').replace('<h2 ', '<h2 id="add-h" ')}
       ${dropZone(m)}
+      ${isNew ? `<p style="margin:12px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font:400 14px/20px var(--font-sans);color:var(--color-text-muted)">${icon('github', 16)}<span>Is the skill in a public GitHub repository?</span><a href="${m ? 'AddFromGitHub-Mobile.dc.html' : 'AddFromGitHub-Desktop.dc.html'}" style="color:var(--color-accent);font-weight:500">Add from GitHub</a></p>` : ''}
     </section>
     ${precheck}
     ${preview(m)}

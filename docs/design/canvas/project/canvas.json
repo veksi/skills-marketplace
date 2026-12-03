@@ -4,7 +4,7 @@
     "v": 1,
     "at": "2026-12-03T12:00:00Z"
   },
-  "title": "Infinum Skills · Batch 1: Catalog, Skill page, Publish",
+  "title": "Infinum Skills · Batches 1 + 4: Catalog, Skill page, Publish, CLI, GitHub sync",
   "launch": {
     "view": "canvas"
   },
@@ -14,7 +14,7 @@
       "x": 0,
       "y": 0,
       "w": 1440,
-      "h": 1417,
+      "h": 1481,
       "title": "Catalog · desktop 1440",
       "expand": "fill",
       "is_interactive": true
@@ -23,14 +23,14 @@
       "x": 1520,
       "y": 0,
       "w": 390,
-      "h": 3197,
+      "h": 3261,
       "title": "Catalog · mobile 390",
       "expand": "fill",
       "is_interactive": true
     },
     "Skill-Desktop.dc.html": {
       "x": 0,
-      "y": 3317,
+      "y": 3381,
       "w": 1440,
       "h": 2186,
       "title": "Skill page + Install panel · desktop 1440",
@@ -39,34 +39,34 @@
     },
     "Skill-Mobile.dc.html": {
       "x": 1520,
-      "y": 3317,
+      "y": 3381,
       "w": 390,
-      "h": 3536,
+      "h": 3516,
       "title": "Skill page + Install panel · mobile 390",
       "expand": "fill",
       "is_interactive": true
     },
     "Publish-Desktop.dc.html": {
       "x": 0,
-      "y": 6973,
+      "y": 7017,
       "w": 1440,
-      "h": 1827,
+      "h": 1859,
       "title": "Publish a new skill · desktop 1440",
       "expand": "fill",
       "is_interactive": true
     },
     "Publish-Mobile.dc.html": {
       "x": 1520,
-      "y": 6973,
+      "y": 7017,
       "w": 390,
-      "h": 2021,
+      "h": 2077,
       "title": "Publish a new skill · mobile 390",
       "expand": "fill",
       "is_interactive": true
     },
     "PublishVersion-Desktop.dc.html": {
       "x": 0,
-      "y": 9114,
+      "y": 9214,
       "w": 1440,
       "h": 1469,
       "title": "Publish a new version · desktop 1440",
@@ -75,10 +75,82 @@
     },
     "PublishVersion-Mobile.dc.html": {
       "x": 1520,
-      "y": 9114,
+      "y": 9214,
       "w": 390,
-      "h": 1681,
+      "h": 1682,
       "title": "Publish a new version · mobile 390",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "CliActivate-Desktop.dc.html": {
+      "x": 0,
+      "y": 11016,
+      "w": 1440,
+      "h": 900,
+      "title": "CLI activate · desktop 1440",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "CliActivate-Mobile.dc.html": {
+      "x": 1520,
+      "y": 11016,
+      "w": 390,
+      "h": 844,
+      "title": "CLI activate · mobile 390",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "AddFromGitHub-Desktop.dc.html": {
+      "x": 0,
+      "y": 12036,
+      "w": 1440,
+      "h": 2326,
+      "title": "Add from GitHub · desktop 1440",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "AddFromGitHub-Mobile.dc.html": {
+      "x": 1520,
+      "y": 12036,
+      "w": 390,
+      "h": 2876,
+      "title": "Add from GitHub · mobile 390",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "MeCliSessions-Desktop.dc.html": {
+      "x": 0,
+      "y": 15032,
+      "w": 1440,
+      "h": 900,
+      "title": "Me: CLI sessions · desktop 1440",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "MeCliSessions-Mobile.dc.html": {
+      "x": 1520,
+      "y": 15032,
+      "w": 390,
+      "h": 844,
+      "title": "Me: CLI sessions · mobile 390",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "SettingsSync-Desktop.dc.html": {
+      "x": 0,
+      "y": 16052,
+      "w": 1440,
+      "h": 960,
+      "title": "Skill settings: GitHub source · desktop 1440",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "SettingsSync-Mobile.dc.html": {
+      "x": 1520,
+      "y": 16052,
+      "w": 390,
+      "h": 1027,
+      "title": "Skill settings: GitHub source · mobile 390",
       "expand": "fill",
       "is_interactive": true
     }
@@ -91,7 +163,15 @@
     "Publish-Desktop.dc.html",
     "Publish-Mobile.dc.html",
     "PublishVersion-Desktop.dc.html",
-    "PublishVersion-Mobile.dc.html"
+    "PublishVersion-Mobile.dc.html",
+    "CliActivate-Desktop.dc.html",
+    "CliActivate-Mobile.dc.html",
+    "AddFromGitHub-Desktop.dc.html",
+    "AddFromGitHub-Mobile.dc.html",
+    "MeCliSessions-Desktop.dc.html",
+    "MeCliSessions-Mobile.dc.html",
+    "SettingsSync-Desktop.dc.html",
+    "SettingsSync-Mobile.dc.html"
   ],
   "notes": {},
   "designSystems": [

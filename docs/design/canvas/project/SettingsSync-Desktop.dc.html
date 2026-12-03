@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Skill settings, GitHub source, desktop</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}
+*,*::before,*::after{box-sizing:border-box}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px}
+button:hover:not(:disabled),a.hoverable:hover{filter:brightness(0.97)}
+button:disabled{opacity:0.5;cursor:not-allowed}
+.navlink:hover{background:var(--color-surface)}
+.card:hover{border-color:var(--color-border-strong)}
+.card-link{color:inherit;text-decoration:none}
+.card-link::after{content:"";position:absolute;inset:0;border-radius:var(--radius-lg)}
+.card-link:focus-visible{outline:none}
+.card:focus-within{outline:2px solid var(--color-focus);outline-offset:2px}
+.card .star{position:relative;z-index:1}
+.tipwrap{position:relative;display:inline-flex}
+.tip{display:none;position:absolute;left:0;top:calc(100% + 6px);z-index:30;width:280px;padding:10px 12px;border:1px solid var(--color-border-strong);border-radius:var(--radius-md);background:var(--color-surface-raised);color:var(--color-text);font:400 13px/18px var(--font-sans);white-space:normal}
+.tipwrap:hover .tip,.tipwrap:focus-within .tip{display:block}
+.mono-wrap{overflow-wrap:anywhere;word-break:break-all}
+@media (prefers-reduced-motion:no-preference){@keyframes dcpulse{0%,100%{opacity:1}50%{opacity:0.5}}.skel{animation:dcpulse 1.6s ease-in-out infinite}}
+.skel{background:var(--color-border);border-radius:var(--radius-sm)}
+::placeholder{color:var(--color-text-muted);opacity:1}
+</style>
+</helmet>
+
+<div data-theme="{{ theme }}" style="position:relative;width:100%;background:var(--color-bg);color:var(--color-text);font:400 16px/24px var(--font-sans);min-height:900px">
+
+<header style="position:relative;z-index:20;border-bottom:1px solid var(--color-border);background:var(--color-bg)">
+  <div style="position:relative;max-width:1280px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;gap:24px">
+    <a href="Main.dc.html" style="color:var(--color-text);text-decoration:none;font:600 18px/24px var(--font-sans);letter-spacing:-0.01em">Infinum Skills</a>
+    <nav aria-label="Main" style="margin-left:auto;display:flex;align-items:center;gap:8px">
+      <a href="#guides" class="navlink" style="display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:var(--radius-md);color:var(--color-text);text-decoration:none;font:500 14px/20px var(--font-sans)">Guides</a>
+      <a href="Publish-Desktop.dc.html" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);background:var(--color-accent);color:var(--color-accent-contrast);font:500 14px/20px var(--font-sans);text-decoration:none;cursor:pointer;white-space:nowrap;"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M5 12h14"/><path d="M12 5v14"/></svg>Publish</a>
+      <button type="button" aria-label="Account menu" aria-haspopup="true" aria-expanded="{{ menuOpen }}" onClick="{{ toggleMenu }}" style="display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 8px 0 4px;border-radius:var(--radius-full);border:1px solid var(--color-border);background:var(--color-bg);cursor:pointer">
+        <span aria-hidden="true" style="flex:none;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:var(--radius-full);border:1px solid var(--color-border-strong);background:var(--color-surface);color:var(--color-text);font:600 12px/1 var(--font-sans);letter-spacing:0.02em">AH</span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;color:var(--color-text-muted)"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+    </nav>
+    <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+    <div role="menu" aria-label="Account" style="position:absolute;right:24px;top:60px;width:288px;padding:8px;border:1px solid var(--color-border-strong);border-radius:var(--radius-lg);background:var(--color-surface-raised);z-index:30">
+      
+<div style="display:flex;align-items:center;gap:12px;padding:8px 12px 12px">
+  <span aria-hidden="true" style="flex:none;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:var(--radius-full);border:1px solid var(--color-border-strong);background:var(--color-surface);color:var(--color-text);font:600 12px/1 var(--font-sans);letter-spacing:0.02em">AH</span>
+  <div style="min-width:0">
+    <div style="font:600 14px/20px var(--font-sans)">Ana Horvat</div>
+    <div style="font:400 13px/18px var(--font-sans);color:var(--color-text-muted);overflow-wrap:anywhere">ana.horvat@infinum.com</div>
+  </div>
+</div>
+      <div style="height:1px;margin:0 0 8px;background:var(--color-border)"></div>
+      
+<a href="#me" class="navlink" style="display:flex;align-items:center;min-height:40px;padding:0 12px;border-radius:var(--radius-md);color:var(--color-text);text-decoration:none;font:500 14px/20px var(--font-sans)">Me</a>
+
+<sc-if value="{{ showAdmin }}" hint-placeholder-val="{{ false }}">
+<a href="#admin" class="navlink" style="display:flex;align-items:center;min-height:40px;padding:0 12px;border-radius:var(--radius-md);color:var(--color-text);text-decoration:none;font:500 14px/20px var(--font-sans)">Admin</a>
+</sc-if>
+<div style="padding:8px 12px 4px">
+  <div style="margin:0 0 8px;font:500 12px/16px var(--font-sans);color:var(--color-text-muted)" id="theme-label">Theme</div>
+  <div role="group" aria-labelledby="theme-label" style="display:flex;gap:6px">
+    <button type="button" aria-pressed="{{ themeSystem.pressed }}" onClick="{{ themeSystem.set }}" style="{{ themeSystem.style }}">System</button>
+    <button type="button" aria-pressed="{{ themeLight.pressed }}" onClick="{{ themeLight.set }}" style="{{ themeLight.style }}">Light</button>
+    <button type="button" aria-pressed="{{ themeDark.pressed }}" onClick="{{ themeDark.set }}" style="{{ themeDark.style }}">Dark</button>
+  </div>
+</div>
+<div style="height:1px;margin:8px 0;background:var(--color-border)"></div>
+<a href="#login" class="navlink" style="display:flex;align-items:center;min-height:40px;padding:0 12px;border-radius:var(--radius-md);color:var(--color-text);text-decoration:none;font:500 14px/20px var(--font-sans)">Sign out</a>
+    </div>
+    </sc-if>
+  </div>
+</header>
+<main style="max-width:880px;margin:0 auto;padding:40px 24px 80px">
+  
+<nav aria-label="Breadcrumb" style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;font:400 14px/20px var(--font-sans);color:var(--color-text-muted)">
+  <a href="Main.dc.html" style="color:var(--color-text-muted)">Skills</a><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="m9 18 6-6-6-6"/></svg><a href="Skill-Desktop.dc.html" style="color:var(--color-text-muted);font-family:var(--font-mono)">{{ name }}</a><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="m9 18 6-6-6-6"/></svg><span aria-current="page" style="color:var(--color-text)">Settings</span>
+</nav>
+  <h1 style="margin:0;font:600 28px/36px var(--font-sans);letter-spacing:-0.01em;;margin-top:16px;overflow-wrap:anywhere">Settings for <span style="font-family:var(--font-mono)">{{ name }}</span></h1>
+  <div style="height:32px"></div>
+
+  <section aria-labelledby="gh-h" style="border:1px solid var(--color-border);border-radius:var(--radius-lg);background:var(--color-surface-raised);padding:24px">
+    <div style="display:flex;align-items:center;gap:10px"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><h2 id="gh-h" style="margin:0;font:600 20px/28px var(--font-sans);">GitHub source</h2></div>
+
+    <sc-if value="{{ syncing }}" hint-placeholder-val="{{ true }}">
+    <p style="margin:8px 0 16px;color:var(--color-text-muted);font:400 14px/20px var(--font-sans)">This skill is synced from GitHub. The daily sync publishes a new version when the folder changes upstream, after the same checks as any publish.</p>
+    <dl style="margin:0">
+      
+  <div style="display:grid;grid-template-columns:160px minmax(0,1fr);gap:16px;padding:12px 0;border-top:1px solid var(--color-border);font:400 14px/20px var(--font-sans)">
+    <dt style="color:var(--color-text-muted)">Repository</dt><dd style="margin:0;min-width:0;overflow-wrap:anywhere"><a href="{{ repoUrl }}" style="display:inline-flex;text-decoration:none"><span style="display:inline-flex;align-items:center;min-height:24px;padding:0 8px;border-radius:var(--radius-full);border:1px solid var(--color-border);background:var(--color-surface);color:var(--color-text-muted);font:500 12px/16px var(--font-sans);white-space:nowrap;;gap:6px;color:var(--color-text);"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><span style="font-family:var(--font-mono)">{{ repo }}</span></span></a></dd>
+  </div>
+      
+  <div style="display:grid;grid-template-columns:160px minmax(0,1fr);gap:16px;padding:12px 0;border-top:1px solid var(--color-border);font:400 14px/20px var(--font-sans)">
+    <dt style="color:var(--color-text-muted)">Path</dt><dd style="margin:0;min-width:0;overflow-wrap:anywhere"><a href="{{ folderUrl }}" style="font-family:var(--font-mono)">{{ path }}</a></dd>
+  </div>
+      
+  <div style="display:grid;grid-template-columns:160px minmax(0,1fr);gap:16px;padding:12px 0;border-top:1px solid var(--color-border);font:400 14px/20px var(--font-sans)">
+    <dt style="color:var(--color-text-muted)">License</dt><dd style="margin:0;min-width:0;overflow-wrap:anywhere">{{ license }}</dd>
+  </div>
+      
+  <div style="display:grid;grid-template-columns:160px minmax(0,1fr);gap:16px;padding:12px 0;border-top:1px solid var(--color-border);font:400 14px/20px var(--font-sans)">
+    <dt style="color:var(--color-text-muted)">Status</dt><dd style="margin:0;min-width:0;overflow-wrap:anywhere"><sc-if value="{{ isOk }}" hint-placeholder-val="{{ true }}"><span style="display:inline-flex;align-items:flex-start;gap:6px"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:2px;color:var(--color-success)"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span>{{ statusOk }}</span></span></sc-if><sc-if value="{{ isBlocked }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;gap:6px;color:var(--color-warning);font-weight:600"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>Blocked</span></sc-if></dd>
+  </div>
+      
+  <div style="display:grid;grid-template-columns:160px minmax(0,1fr);gap:16px;padding:12px 0;border-top:1px solid var(--color-border);font:400 14px/20px var(--font-sans)">
+    <dt style="color:var(--color-text-muted)">Last checked</dt><dd style="margin:0;min-width:0;overflow-wrap:anywhere"><time title="{{ checkedAbs }}">{{ checkedRel }}</time></dd>
+  </div>
+    </dl>
+
+    <sc-if value="{{ isBlocked }}" hint-placeholder-val="{{ false }}">
+    <div role="status" style="display:flex;gap:10px;margin-top:8px;padding:16px;border:1px solid var(--color-warning);border-radius:var(--radius-md);background:var(--color-warning-surface)">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px;color:var(--color-warning)"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+      <div style="min-width:0">
+        <div style="font:600 14px/20px var(--font-sans);color:var(--color-warning)">{{ blockedTitle }}</div>
+        <p style="margin:4px 0 0;font:400 14px/20px var(--font-sans)">{{ blockedText }}</p>
+        <p style="margin:4px 0 0;font:400 14px/20px var(--font-sans)">{{ blockedAfter }}</p>
+      </div>
+    </div>
+    </sc-if>
+
+    <div style="display:flex;gap:32px;margin-top:20px;padding-top:20px;border-top:1px solid var(--color-border)">
+      <div style="flex:1;min-width:0">
+        <h3 style="margin:0;font:600 16px/24px var(--font-sans);">Sync now</h3>
+        <p style="margin:4px 0 12px;font:400 14px/20px var(--font-sans);color:var(--color-text-muted)">Check GitHub for changes now instead of waiting for the daily sync.</p>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px">
+          <button type="button" onClick="{{ syncNow }}" disabled="{{ usedUp }}" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-border-strong);background:var(--color-surface-raised);color:var(--color-text);font:500 14px/20px var(--font-sans);text-decoration:none;cursor:pointer;white-space:nowrap;"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>Sync now</button>
+          <span style="font:400 13px/18px var(--font-sans);color:var(--color-text-muted)">{{ left }}</span>
+        </div>
+        <sc-if value="{{ usedUp }}" hint-placeholder-val="{{ false }}"><p style="margin:6px 0 0;font:400 13px/18px var(--font-sans);color:var(--color-text-muted);">You can sync again after 00:00 UTC. The daily sync still runs.</p></sc-if>
+      </div>
+      <div style="flex:1;min-width:0">
+        <h3 style="margin:0;font:600 16px/24px var(--font-sans);">Stop syncing</h3>
+        <p style="margin:4px 0 12px;font:400 14px/20px var(--font-sans);color:var(--color-text-muted)">Keep the skill at its current version and publish new versions yourself.</p>
+        <button type="button" aria-haspopup="dialog" onClick="{{ openStop }}" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-border-strong);background:var(--color-surface-raised);color:var(--color-text);font:500 14px/20px var(--font-sans);text-decoration:none;cursor:pointer;white-space:nowrap;">Stop syncing</button>
+      </div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ stopped }}" hint-placeholder-val="{{ false }}">
+    <p style="margin:8px 0 0;font:400 14px/20px var(--font-sans);color:var(--color-text-muted)">{{ stoppedText }}</p>
+    </sc-if>
+  </section>
+</main>
+
+<sc-if value="{{ dialogOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;left:0;right:0;top:0;height:900px;z-index:50;display:flex;align-items:center;justify-content:center;background:var(--color-scrim)">
+  <div role="dialog" aria-modal="true" aria-labelledby="stop-h" style="width:480px;padding:24px;border:1px solid var(--color-border-strong);border-radius:var(--radius-lg);background:var(--color-surface-raised)">
+    
+    <h2 id="stop-h" style="margin:0;font:600 20px/28px var(--font-sans);">Stop syncing <span style="font-family:var(--font-mono)">{{ name }}</span>?</h2>
+    <p style="margin:8px 0 0;color:var(--color-text-muted);font:400 14px/20px var(--font-sans)">{{ dialogText }}</p>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:24px">
+      <button type="button" onClick="{{ cancel }}" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-border-strong);background:var(--color-surface-raised);color:var(--color-text);font:500 14px/20px var(--font-sans);text-decoration:none;cursor:pointer;white-space:nowrap;">Cancel</button>
+      <button type="button" onClick="{{ confirmStop }}" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);background:var(--color-accent);color:var(--color-accent-contrast);font:500 14px/20px var(--font-sans);text-decoration:none;cursor:pointer;white-space:nowrap;">Stop syncing</button>
+    </div>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{ toastInfo }}" hint-placeholder-val="{{ false }}">
+<div role="status" aria-live="polite" style="position:absolute;right:24px;top:812px;width:380px;z-index:60;display:flex;align-items:center;gap:12px;padding:12px 16px;border:1px solid var(--color-border-strong);border-radius:var(--radius-md);background:var(--color-surface-raised);color:var(--color-text);font:500 14px/20px var(--font-sans)">
+  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;color:var(--color-text-muted)"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+  <span style="flex:1;min-width:0">{{ toastText }}</span>
+  
+</div>
+</sc-if>
+
+<sc-if value="{{ toastDone }}" hint-placeholder-val="{{ false }}">
+<div role="status" aria-live="polite" style="position:absolute;right:24px;top:812px;width:380px;z-index:60;display:flex;align-items:center;gap:12px;padding:12px 16px;border:1px solid var(--color-border-strong);border-radius:var(--radius-md);background:var(--color-surface-raised);color:var(--color-text);font:500 14px/20px var(--font-sans)">
+  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;color:var(--color-success)"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+  <span style="flex:1;min-width:0">{{ toastText }}</span>
+  
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light","section":"Appearance"},"state":{"editor":"enum","options":["ok","blocked","sync-now-used-up","stop-syncing-dialog"],"default":"ok","section":"State"},"$preview":{"width":1440,"height":960}}'>
+const SEG_ON = "flex:1;min-height:32px;padding:0 10px;border:1px solid var(--color-text);border-radius:var(--radius-sm);background:var(--color-text);color:var(--color-bg);font:500 13px/16px var(--font-sans);cursor:pointer;";
+const SEG_OFF = "flex:1;min-height:32px;padding:0 10px;border:1px solid var(--color-border-strong);border-radius:var(--radius-sm);background:var(--color-bg);color:var(--color-text);font:500 13px/16px var(--font-sans);cursor:pointer;";
+const CHIP_ON = "display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px;border-radius:var(--radius-full);border:1px solid var(--color-text);background:var(--color-text);color:var(--color-bg);font:500 13px/16px var(--font-sans);white-space:nowrap;cursor:pointer;";
+const CHIP_OFF = "display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px;border-radius:var(--radius-full);border:1px solid var(--color-border-strong);background:var(--color-bg);color:var(--color-text);font:500 13px/16px var(--font-sans);white-space:nowrap;cursor:pointer;";
+const OK = {"name":"tdd","version":5,"repo":"mattpocock/skills","path":"skills/engineering/tdd","license":"MIT","repoUrl":"https://github.com/mattpocock/skills","folderUrl":"https://github.com/mattpocock/skills/tree/main/skills/engineering/tdd","sync":{"status":"ok","checkedRel":"3 hours ago","checkedAbs":"3 Dec 2026, 06:12 UTC"},"lastSha":"3f9c2e1"};
+const BLOCKED = {"name":"grill-me","version":3,"repo":"mattpocock/skills","path":"skills/engineering/grill-me","license":"MIT","repoUrl":"https://github.com/mattpocock/skills","folderUrl":"https://github.com/mattpocock/skills/tree/main/skills/engineering/grill-me","sync":{"status":"blocked","reason":"Possible secret in SKILL.md:42","blockedSha":"a8e5f17","checkedRel":"3 hours ago","checkedAbs":"3 Dec 2026, 06:12 UTC"},"lastSha":"c41f8e0"};
+const KEYS = ['menu', 'themeChoice', 'left', 'dialog', 'stopped', 'toast'];
+
+class Component extends DCLogic {
+
+  _live(key) { const s = this.state || {}; return s._for === key ? s : {}; }
+  _upd(key, o) {
+    const clear = {};
+    KEYS.forEach((k) => { clear[k] = undefined; });
+    this.setState(Object.assign(clear, this._live(key), o, { _for: key }));
+  }
+  _top(p, key, live, menuKeys) {
+    const role = p.role || 'member';
+    const menuOpen = live.menu !== undefined ? live.menu : menuKeys.indexOf(key) >= 0;
+    const choice = live.themeChoice || 'system';
+    const theme = choice === 'system' ? (p.theme || 'light') : choice;
+    const seg = (v) => ({
+      pressed: choice === v,
+      style: choice === v ? SEG_ON : SEG_OFF,
+      set: () => this._upd(key, { themeChoice: v }),
+    });
+    return {
+      theme: theme,
+      menuOpen: menuOpen,
+      toggleMenu: () => this._upd(key, { menu: !menuOpen }),
+      showAdmin: role === 'admin',
+      themeSystem: seg('system'),
+      themeLight: seg('light'),
+      themeDark: seg('dark'),
+    };
+  }
+
+  renderVals() {
+    const p = this.props;
+    const st = p.state || 'ok';
+    const live = this._live(st);
+    const top = this._top(p, st, live, []);
+    const d = st === 'blocked' ? BLOCKED : OK;
+    const blocked = d.sync.status === 'blocked';
+    const left = live.left !== undefined ? live.left : (st === 'sync-now-used-up' ? 0 : 4);
+    const dialog = live.dialog !== undefined ? live.dialog : st === 'stop-syncing-dialog';
+    const stopped = !!live.stopped;
+    const toastText = live.toast || '';
+    return Object.assign({}, top, {
+      name: d.name,
+      repo: d.repo,
+      repoUrl: d.repoUrl,
+      path: d.path,
+      folderUrl: d.folderUrl,
+      license: d.license,
+      checkedRel: d.sync.checkedRel,
+      checkedAbs: d.sync.checkedAbs,
+      isOk: !blocked,
+      isBlocked: blocked,
+      statusOk: 'Up to date. v' + d.version + ' matches commit ' + d.lastSha + '.',
+      blockedTitle: 'Sync blocked',
+      blockedText: 'The upstream change ' + d.sync.blockedSha + ' was not published: ' + d.sync.reason + '.',
+      blockedAfter: 'v' + d.version + ' is the last good version and is still installable. The next sync tries again only after the folder changes upstream.',
+      syncing: !stopped,
+      stopped: stopped,
+      stoppedText: d.name + ' is no longer synced from ' + d.repo + '. It stays at v' + d.version + '. Publish new versions on the web or with the CLI.',
+      left: left + ' of 5 left today',
+      usedUp: left <= 0,
+      syncNow: () => this._upd(st, { left: Math.max(0, left - 1), toast: 'Checking ' + d.repo + ' for changes to ' + d.name }),
+      openStop: () => this._upd(st, { left: left, dialog: true, toast: '' }),
+      dialogOpen: dialog && !stopped,
+      dialogText: d.name + ' freezes at its current version, v' + d.version + '. Future versions come only from its owner and maintainers, on the web or with the CLI.',
+      cancel: () => this._upd(st, { left: left, dialog: false }),
+      confirmStop: () => this._upd(st, { left: left, dialog: false, stopped: true, toast: 'Stopped syncing ' + d.name }),
+      toastOn: !!toastText,
+      toastText: toastText,
+      toastInfo: !!toastText && !stopped,
+      toastDone: !!toastText && stopped,
+    });
+  }
+}
+</script>
+</body>
+</html>

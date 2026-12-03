@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Add from GitHub, desktop</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}
+*,*::before,*::after{box-sizing:border-box}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px}
+button:hover:not(:disabled),a.hoverable:hover{filter:brightness(0.97)}
+button:disabled{opacity:0.5;cursor:not-allowed}
+.navlink:hover{background:var(--color-surface)}
+.card:hover{border-color:var(--color-border-strong)}
+.card-link{color:inherit;text-decoration:none}
+.card-link::after{content:"";position:absolute;inset:0;border-radius:var(--radius-lg)}
+.card-link:focus-visible{outline:none}
+.card:focus-within{outline:2px solid var(--color-focus);outline-offset:2px}
+.card .star{position:relative;z-index:1}
+.tipwrap{position:relative;display:inline-flex}
+.tip{display:none;position:absolute;left:0;top:calc(100% + 6px);z-index:30;width:280px;padding:10px 12px;border:1px solid var(--color-border-strong);border-radius:var(--radius-md);background:var(--color-surface-raised);color:var(--color-text);font:400 13px/18px var(--font-sans);white-space:normal}
+.tipwrap:hover .tip,.tipwrap:focus-within .tip{display:block}
+.mono-wrap{overflow-wrap:anywhere;word-break:break-all}
+@media (prefers-reduced-motion:no-preference){@keyframes dcpulse{0%,100%{opacity:1}50%{opacity:0.5}}.skel{animation:dcpulse 1.6s ease-in-out infinite}}
+.skel{background:var(--color-border);border-radius:var(--radius-sm)}
+::placeholder{color:var(--color-text-muted);opacity:1}
+</style>
+</helmet>
+
+<div data-theme="{{ theme }}" style="position:relative;width:100%;background:var(--color-bg);color:var(--color-text);font:400 16px/24px var(--font-sans);min-height:900px">
+
+<header style="position:relative;z-index:20;border-bottom:1px solid var(--color-border);background:var(--color-bg)">
+  <div style="position:relative;max-width:1280px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;gap:24px">
+    <a href="Main.dc.html" style="color:var(--color-text);text-decoration:none;font:600 18px/24px var(--font-sans);letter-spacing:-0.01em">Infinum Skills</a>
+    <nav aria-label="Main" style="margin-left:auto;display:flex;align-items:center;gap:8px">
+      <a href="#guides" class="navlink" style="display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:var(--radius-md);color:var(--color-text);text-decoration:none;font:500 14px/20px var(--font-sans)">Guides</a>
+      <a href="Publish-Desktop.dc.html" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);background:var(--color-accent);color:var(--color-accent-contrast);font:500 14px/20px var(--font-sans);text-decoration:none;cursor:pointer;white-space:nowrap;"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M5 12h14"/><path d="M12 5v14"/></svg>Publish</a>
+      <button type="button" aria-label="Account menu" aria-haspopup="true" aria-expanded="{{ menuOpen }}" onClick="{{ toggleMenu }}" style="display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 8px 0 4px;border-radius:var(--radius-full);border:1px solid var(--color-border);background:var(--color-bg);cursor:pointer">
+        <span aria-hidden="true" style="flex:none;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:var(--radius-full);border:1px solid var(--color-border-strong);background:var(--color-surface);color:var(--color-text);font:600 12px/1 var(--font-sans);letter-spacing:0.02em">AH</span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;color:var(--color-text-muted)"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+    </nav>
+    <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+    <div role="menu" aria-label="Account" style="position:absolute;right:24px;top:60px;width:288px;padding:8px;border:1px solid var(--color-border-strong);border-radius:var(--radius-lg);background:var(--color-surface-raised);z-index:30">
+      
+<div style="display:flex;align-items:center;gap:12px;padding:8px 12px 12px">
+  <span aria-hidden="true" style="flex:none;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:var(--radius-full);border:1px solid var(--color-border-strong);background:var(--color-surface);color:var(--color-text);font:600 12px/1 var(--font-sans);letter-spacing:0.02em">AH</span>
+  <div style="min-width:0">
+    <div style="font:600 14px/20px var(--font-sans)">Ana Horvat</div>
+    <div style="font:400 13px/18px var(--font-sans);color:var(--color-text-muted);overflow-wrap:anywhere">ana.horvat@infinum.com</div>
+  </div>
+</div>
+      <div style="height:1px;margin:0 0 8px;background:var(--color-border)"></div>
+      
+<a href="#me" class="navlink" style="display:flex;align-items:center;min-height:40px;padding:0 12px;border-radius:var(--radius-md);color:var(--color-text);text-decoration:none;font:500 14px/20px var(--font-sans)">Me</a>
+
+<sc-if value="{{ showAdmin }}" hint-placeholder-val="{{ false }}">
+<a href="#admin" class="navlink" style="display:flex;align-items:center;min-height:40px;padding:0 12px;border-radius:var(--radius-md);color:var(--color-text);text-decoration:none;font:500 14px/20px var(--font-sans)">Admin</a>
+</sc-if>
+<div style="padding:8px 12px 4px">
+  <div style="margin:0 0 8px;font:500 12px/16px var(--font-sans);color:var(--color-text-muted)" id="theme-label">Theme</div>
+  <div role="group" aria-labelledby="theme-label" style="display:flex;gap:6px">
+    <button type="button" aria-pressed="{{ themeSystem.pressed }}" onClick="{{ themeSystem.set }}" style="{{ themeSystem.style }}">System</button>
+    <button type="button" aria-pressed="{{ themeLight.pressed }}" onClick="{{ themeLight.set }}" style="{{ themeLight.style }}">Light</button>
+    <button type="button" aria-pressed="{{ themeDark.pressed }}" onClick="{{ themeDark.set }}" style="{{ themeDark.style }}">Dark</button>
+  </div>
+</div>
+<div style="height:1px;margin:8px 0;background:var(--color-border)"></div>
+<a href="#login" class="navlink" style="display:flex;align-items:center;min-height:40px;padding:0 12px;border-radius:var(--radius-md);color:var(--color-text);text-decoration:none;font:500 14px/20px var(--font-sans)">Sign out</a>
+    </div>
+    </sc-if>
+  </div>
+</header>
+<main style="max-width:880px;margin:0 auto;padding:40px 24px 80px">
+  
+<nav aria-label="Breadcrumb" style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;font:400 14px/20px var(--font-sans);color:var(--color-text-muted)">
+  <a href="Main.dc.html" style="color:var(--color-text-muted)">Skills</a><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="m9 18 6-6-6-6"/></svg><a href="Publish-Desktop.dc.html" style="color:var(--color-text-muted)">Publish</a><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="m9 18 6-6-6-6"/></svg><span aria-current="page" style="color:var(--color-text)">Add from GitHub</span>
+</nav>
+  <h1 style="margin:0;font:600 28px/36px var(--font-sans);letter-spacing:-0.01em;;margin-top:16px">Add skills from GitHub</h1>
+  <p style="margin:8px 0 32px;max-width:640px;color:var(--color-text-muted)">Paste a public GitHub repository or one skill folder. Each skill you add is checked like any publish, and you become its owner.</p>
+
+  <div style="display:flex;flex-direction:column;gap:40px">
+    <section aria-labelledby="url-h">
+      
+<div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;margin-bottom:12px">
+  <h2 id="url-h" style="margin:0;font:600 20px/28px var(--font-sans);"><span style="color:var(--color-text-muted);font-weight:500;margin-right:8px">1</span>Repository or folder</h2>
+</div>
+      <label for="gh-url" style="display:block;margin:0 0 6px;font:500 14px/20px var(--font-sans);">GitHub URL</label>
+      <div style="display:flex;gap:8px">
+        <div style="position:relative;flex:1;min-width:0">
+          <span style="position:absolute;left:12px;top:0;bottom:0;display:flex;align-items:center;color:var(--color-text-muted);pointer-events:none"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></span>
+          <input id="gh-url" type="text" placeholder="https://github.com/owner/repo" value="{{ url }}" onChange="{{ setUrl }}" aria-invalid="{{ urlInvalid }}" aria-describedby="gh-url-hint" style="height:40px;width:100%;padding:0 12px;border:1px solid var(--color-border-strong);border-radius:var(--radius-md);background:var(--color-bg);color:var(--color-text);font:400 14px/20px var(--font-sans);padding-left:40px;font-family:var(--font-mono);font-size:13px;{{ urlStyle }}">
+        </div>
+        <sc-if value="{{ notLoading }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ find }}" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-border-strong);background:var(--color-surface-raised);color:var(--color-text);font:500 14px/20px var(--font-sans);text-decoration:none;cursor:pointer;white-space:nowrap;"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>Find skills</button></sc-if>
+        <sc-if value="{{ isLoading }}" hint-placeholder-val="{{ false }}"><button type="button" disabled="{{ isLoading }}" aria-busy="true" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-border-strong);background:var(--color-surface-raised);color:var(--color-text);font:500 14px/20px var(--font-sans);text-decoration:none;cursor:pointer;white-space:nowrap;"><span class="skel" style="display:inline-block;width:16px;height:16px;border-radius:var(--radius-full)"></span>Finding skills&hellip;</button></sc-if>
+      </div>
+      <p id="gh-url-hint" style="margin:6px 0 0;font:400 13px/18px var(--font-sans);color:var(--color-text-muted);">A repository (github.com/owner/repo) lists every skill in it. A folder URL (&hellip;/tree/main/path) adds just that skill. Public repositories on github.com only.</p>
+      <sc-if value="{{ isMissing }}" hint-placeholder-val="{{ false }}">
+      <div role="alert" style="display:flex;gap:10px;margin-top:12px;padding:16px;border:1px solid var(--color-danger);border-radius:var(--radius-md);background:var(--color-danger-surface)">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px;color:var(--color-danger)"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+        <div style="min-width:0">
+          <div style="font:600 14px/20px var(--font-sans);color:var(--color-danger)">Can&rsquo;t read this repository</div>
+          <p style="margin:4px 0 0;font:400 14px/20px var(--font-sans);overflow-wrap:anywhere">It is private, doesn&rsquo;t exist, or the URL is wrong. Only public repositories on github.com can be added.</p>
+        </div>
+      </div>
+      </sc-if>
+    </section>
+
+    <sc-if value="{{ isLoading }}" hint-placeholder-val="{{ false }}">
+    <section aria-labelledby="found-h" aria-busy="true">
+      
+<div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;margin-bottom:12px">
+  <h2 id="found-h" style="margin:0;font:600 20px/28px var(--font-sans);"><span style="color:var(--color-text-muted);font-weight:500;margin-right:8px">2</span>Skills found</h2>
+</div>
+      <div role="status" style="display:flex;align-items:center;gap:10px;margin-bottom:12px;font:500 14px/20px var(--font-sans);color:var(--color-text-muted)"><span class="skel" style="display:inline-block;width:18px;height:18px;border-radius:var(--radius-full)"></span>Reading mattpocock/skills&hellip;</div>
+      <div style="border:1px solid var(--color-border);border-radius:var(--radius-lg);overflow:hidden" aria-hidden="true">
+        <div style="display:flex;gap:12px;padding:16px;"><div class="skel" style="width:18px;height:18px"></div><div style="flex:1;display:flex;flex-direction:column;gap:8px"><div class="skel" style="height:16px;width:30%"></div><div class="skel" style="height:14px;width:80%"></div></div></div><div style="display:flex;gap:12px;padding:16px;border-top:1px solid var(--color-border)"><div class="skel" style="width:18px;height:18px"></div><div style="flex:1;display:flex;flex-direction:column;gap:8px"><div class="skel" style="height:16px;width:22%"></div><div class="skel" style="height:14px;width:70%"></div></div></div><div style="display:flex;gap:12px;padding:16px;border-top:1px solid var(--color-border)"><div class="skel" style="width:18px;height:18px"></div><div style="flex:1;display:flex;flex-direction:column;gap:8px"><div class="skel" style="height:16px;width:36%"></div><div class="skel" style="height:14px;width:76%"></div></div></div><div style="display:flex;gap:12px;padding:16px;border-top:1px solid var(--color-border)"><div class="skel" style="width:18px;height:18px"></div><div style="flex:1;display:flex;flex-direction:column;gap:8px"><div class="skel" style="height:16px;width:26%"></div><div class="skel" style="height:14px;width:64%"></div></div></div>
+      </div>
+    </section>
+    </sc-if>
+
+    <sc-if value="{{ noSkills }}" hint-placeholder-val="{{ false }}">
+    <section aria-labelledby="none-h">
+      
+<div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;margin-bottom:12px">
+  <h2 id="none-h" style="margin:0;font:600 20px/28px var(--font-sans);"><span style="color:var(--color-text-muted);font-weight:500;margin-right:8px">2</span>Skills found</h2>
+</div>
+      <div style="display:flex;flex-direction:column;gap:8px;padding:24px;border:1px dashed var(--color-border-strong);border-radius:var(--radius-lg)">
+        <h3 style="margin:0;font:600 16px/24px var(--font-sans);">No skills found</h3>
+        <p style="margin:0;color:var(--color-text-muted);font:400 14px/20px var(--font-sans);overflow-wrap:anywhere">There is no folder with a SKILL.md file in <span style="font-family:var(--font-mono);color:var(--color-text)">{{ noSkillsRepo }}</span>. Check the URL, or paste the URL of the skill folder itself.</p>
+      </div>
+    </section>
+    </sc-if>
+
+    <sc-if value="{{ hasList }}" hint-placeholder-val="{{ true }}">
+    <section aria-labelledby="list-h">
+      
+<div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;margin-bottom:12px">
+  <h2 id="list-h" style="margin:0;font:600 20px/28px var(--font-sans);"><span style="color:var(--color-text-muted);font-weight:500;margin-right:8px">2</span>Skills found</h2><span style="font:400 13px/18px var(--font-sans);color:var(--color-text-muted)">{{ foundLabel }} &middot; {{ selectedLabel }}</span>
+</div>
+      <sc-if value="{{ allRefused }}" hint-placeholder-val="{{ false }}">
+      <div role="alert" style="display:flex;align-items:center;gap:8px;margin-bottom:12px;color:var(--color-danger);font:600 14px/20px var(--font-sans)"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg><span>None of these skills can be added. Each one is refused for the reason shown.</span></div>
+      </sc-if>
+      <div role="group" aria-labelledby="list-h" style="border:1px solid var(--color-border);border-radius:var(--radius-lg);overflow:hidden">
+        <sc-for list="{{ rows }}" as="r" hint-placeholder-count="12">
+        <label style="display:flex;align-items:flex-start;gap:12px;padding:14px 16px;border-top:1px solid var(--color-border);margin-top:-1px;cursor:pointer">
+          <input type="checkbox" checked="{{ r.checked }}" disabled="{{ r.disabled }}" onChange="{{ r.toggle }}" aria-label="{{ r.aria }}" style="flex:none;width:18px;height:18px;margin:1px 0 0;accent-color:var(--color-accent)">
+          <span style="flex:1;min-width:0">
+            <span style="display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px">
+              <span style="font:500 14px/20px var(--font-mono);overflow-wrap:anywhere;{{ r.nameStyle }}">{{ r.name }}</span>
+              <span style="display:inline-flex;align-items:center;min-height:24px;padding:0 8px;border-radius:var(--radius-full);border:1px solid var(--color-border);background:var(--color-surface);color:var(--color-text-muted);font:500 12px/16px var(--font-sans);white-space:nowrap;">{{ r.license }}</span>
+              <sc-if value="{{ r.isBlocking }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;gap:4px;min-height:24px;padding:0 8px;border-radius:var(--radius-full);border:1px solid var(--color-danger);background:var(--color-danger-surface);color:var(--color-danger);font:500 12px/16px var(--font-sans);white-space:nowrap"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>{{ r.problem }}</span></sc-if>
+              <sc-if value="{{ r.isUnfinished }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;gap:4px;min-height:24px;padding:0 8px;border-radius:var(--radius-full);border:1px solid var(--color-warning);background:var(--color-warning-surface);color:var(--color-warning);font:500 12px/16px var(--font-sans);white-space:nowrap"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>{{ r.problem }}</span></sc-if>
+            </span>
+            <span style="display:block;margin-top:2px;font:400 14px/20px var(--font-sans);color:var(--color-text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.desc }}</span>
+            <span style="display:block;margin-top:2px;font:400 12px/16px var(--font-mono);color:var(--color-text-muted);overflow-wrap:anywhere">{{ r.path }}</span>
+          </span>
+        </label>
+        </sc-for>
+      </div>
+      <p style="margin:6px 0 0;font:400 13px/18px var(--font-sans);color:var(--color-text-muted);">Folders under in-progress, draft, wip or experimental are left unticked. You can still add them.</p>
+    </section>
+    </sc-if>
+
+    <sc-if value="{{ isPartial }}" hint-placeholder-val="{{ false }}">
+    <section aria-labelledby="result-h">
+      
+<div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;margin-bottom:12px">
+  <h2 id="result-h" style="margin:0;font:600 20px/28px var(--font-sans);"><span style="color:var(--color-text-muted);font-weight:500;margin-right:8px">2</span>Result</h2>
+</div>
+      <div role="status" style="display:flex;align-items:center;gap:8px;margin-bottom:12px;font:600 16px/24px var(--font-sans)">{{ partialTitle }}</div>
+      <div style="border:1px solid var(--color-border);border-radius:var(--radius-lg);overflow:hidden">
+        <sc-for list="{{ added }}" as="a" hint-placeholder-count="3">
+        <div style="display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 16px;border-top:1px solid var(--color-border);margin-top:-1px">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;color:var(--color-success)"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+          <a href="Skill-Desktop.dc.html" style="font:500 14px/20px var(--font-mono);color:var(--color-text);overflow-wrap:anywhere">{{ a.name }}</a>
+          <span style="margin-left:auto;font:400 13px/18px var(--font-sans);color:var(--color-text-muted);white-space:nowrap">Published v1</span>
+        </div>
+        </sc-for>
+        <sc-for list="{{ failed }}" as="f" hint-placeholder-count="1">
+        <div style="display:flex;align-items:flex-start;gap:10px;padding:14px 16px;border-top:1px solid var(--color-border);background:var(--color-danger-surface)">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px;color:var(--color-danger)"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+          <div style="min-width:0">
+            <div style="font:500 14px/20px var(--font-mono);overflow-wrap:anywhere">{{ f.name }}</div>
+            <div style="margin-top:2px;font:400 14px/20px var(--font-sans)">Not added: {{ f.reason }}</div>
+          </div>
+        </div>
+        </sc-for>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px">
+        <a href="Main.dc.html" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);background:var(--color-accent);color:var(--color-accent-contrast);font:500 14px/20px var(--font-sans);text-decoration:none;cursor:pointer;white-space:nowrap;">Go to the catalog</a>
+        <button type="button" onClick="{{ retry }}" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-border-strong);background:var(--color-surface-raised);color:var(--color-text);font:500 14px/20px var(--font-sans);text-decoration:none;cursor:pointer;white-space:nowrap;">Back to the list</button>
+      </div>
+    </section>
+    </sc-if>
+
+    <sc-if value="{{ showFields }}" hint-placeholder-val="{{ true }}">
+    <section aria-labelledby="details-h">
+      
+<div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;margin-bottom:12px">
+  <h2 id="details-h" style="margin:0;font:600 20px/28px var(--font-sans);"><span style="color:var(--color-text-muted);font-weight:500;margin-right:8px">3</span>Details for every skill you add</h2>
+</div>
+      <div style="display:flex;flex-direction:column;gap:24px">
+        <div>
+          <div style="display:flex;align-items:baseline;justify-content:space-between"><label for="gh-tags" style="display:block;margin:0 0 6px;font:500 14px/20px var(--font-sans);">Tags</label><span style="font:400 12px/16px var(--font-sans);color:var(--color-text-muted)">{{ tagCount }}</span></div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-height:44px;padding:6px 8px;border:1px solid var(--color-border-strong);border-radius:var(--radius-md);background:var(--color-bg)">
+            <sc-for list="{{ selectedTags }}" as="t" hint-placeholder-count="2">
+              <span style="display:inline-flex;align-items:center;min-height:24px;padding:0 8px;border-radius:var(--radius-full);border:1px solid var(--color-border);background:var(--color-surface);color:var(--color-text-muted);font:500 12px/16px var(--font-sans);white-space:nowrap;;min-height:28px;padding:0 2px 0 10px;gap:2px;color:var(--color-text)">{{ t.label }}<button type="button" aria-label="{{ t.aria }}" onClick="{{ t.remove }}" disabled="{{ fieldsLocked }}" style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;padding:0;border:0;background:transparent;cursor:pointer"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></span>
+            </sc-for>
+            <input id="gh-tags" type="text" placeholder="Add a tag" disabled="{{ fieldsLocked }}" style="flex:1;min-width:96px;height:28px;padding:0 4px;border:0;outline:0;background:transparent;font:400 14px/20px var(--font-sans)">
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px">
+            <sc-for list="{{ tagChips }}" as="c" hint-placeholder-count="9">
+              <button type="button" aria-pressed="{{ c.pressed }}" onClick="{{ c.toggle }}" disabled="{{ c.disabled }}" style="{{ c.style }};min-height:28px;padding:0 10px;font-size:12px">{{ c.label }}</button>
+            </sc-for>
+          </div>
+          <p style="margin:6px 0 0;font:400 13px/18px var(--font-sans);color:var(--color-text-muted);">Applied to every skill you add. Lowercase, with hyphens. Up to 5.</p>
+        </div>
+        <div>
+          <div style="display:flex;align-items:baseline;justify-content:space-between"><label for="gh-usage" style="display:block;margin:0 0 6px;font:500 14px/20px var(--font-sans);">Usage notes <span style="color:var(--color-text-muted);font-weight:400">(optional)</span></label><span style="font:400 12px/16px var(--font-sans);color:var(--color-text-muted)">{{ usageCount }}</span></div>
+          <textarea id="gh-usage" rows="4" disabled="{{ fieldsLocked }}" placeholder="Tell people when and how to use these skills. Markdown is supported." value="{{ usage }}" onChange="{{ setUsage }}" style="height:40px;width:100%;padding:0 12px;border:1px solid var(--color-border-strong);border-radius:var(--radius-md);background:var(--color-bg);color:var(--color-text);font:400 14px/20px var(--font-sans);height:104px;padding:10px 12px;resize:vertical"></textarea>
+        </div>
+        <label style="display:flex;align-items:flex-start;gap:12px;cursor:pointer;font:500 14px/20px var(--font-sans)">
+          <input type="checkbox" checked="{{ confirm }}" onChange="{{ toggleConfirm }}" disabled="{{ fieldsLocked }}" style="flex:none;width:18px;height:18px;margin:1px 0 0;accent-color:var(--color-accent)">
+          <span>Contains no credentials, customer data, or confidential figures.</span>
+        </label>
+        <div style="display:flex;flex-direction:column;gap:8px;padding:12px 16px;border-radius:var(--radius-md);background:var(--color-surface);border:1px solid var(--color-border);font:400 14px/20px var(--font-sans)">
+          <div style="display:flex;align-items:flex-start;gap:10px"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px;color:var(--color-text-muted)"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg><span>Every signed-in Infinum employee can read this skill. Anyone holding an install URL can download it.</span></div>
+          <div style="display:flex;align-items:flex-start;gap:10px"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px;color:var(--color-text-muted)"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg><span>These skills update automatically when their authors change them on GitHub, after the same checks as any publish.</span></div>
+        </div>
+      </div>
+    </section>
+    </sc-if>
+
+    <sc-if value="{{ showAddBar }}" hint-placeholder-val="{{ true }}">
+    <div style="display:flex;align-items:center;gap:12px;padding-top:24px;border-top:1px solid var(--color-border)">
+      <button type="button" onClick="{{ add }}" disabled="{{ cannotAdd }}" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);background:var(--color-accent);color:var(--color-accent-contrast);font:500 14px/20px var(--font-sans);text-decoration:none;cursor:pointer;white-space:nowrap;;min-height:44px;padding:0 24px">{{ addLabel }}</button>
+      <sc-if value="{{ hasHint }}" hint-placeholder-val="{{ false }}"><span style="font:400 14px/20px var(--font-sans);color:var(--color-text-muted)">{{ hint }}</span></sc-if>
+    </div>
+    </sc-if>
+  </div>
+</main>
+
+<sc-if value="{{ successToast }}" hint-placeholder-val="{{ false }}">
+<div role="status" aria-live="polite" style="position:absolute;right:24px;top:812px;width:380px;z-index:60;display:flex;align-items:center;gap:12px;padding:12px 16px;border:1px solid var(--color-border-strong);border-radius:var(--radius-md);background:var(--color-surface-raised);color:var(--color-text);font:500 14px/20px var(--font-sans)">
+  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;color:var(--color-success)"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+  <span style="flex:1;min-width:0">{{ successText }}</span>
+  <a href="Main.dc.html" style="color:var(--color-accent);font:500 14px/20px var(--font-sans);white-space:nowrap">View catalog</a>
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light","section":"Appearance"},"role":{"editor":"enum","options":["member","maintainer","owner","admin"],"default":"member","section":"Viewer"},"state":{"editor":"enum","options":["empty","loading","no-skills","private-or-missing","all-refused","preview","partial-success","success"],"default":"preview","section":"State"},"$preview":{"width":1440,"height":2326}}'>
+const SEG_ON = "flex:1;min-height:32px;padding:0 10px;border:1px solid var(--color-text);border-radius:var(--radius-sm);background:var(--color-text);color:var(--color-bg);font:500 13px/16px var(--font-sans);cursor:pointer;";
+const SEG_OFF = "flex:1;min-height:32px;padding:0 10px;border:1px solid var(--color-border-strong);border-radius:var(--radius-sm);background:var(--color-bg);color:var(--color-text);font:500 13px/16px var(--font-sans);cursor:pointer;";
+const CHIP_ON = "display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px;border-radius:var(--radius-full);border:1px solid var(--color-text);background:var(--color-text);color:var(--color-bg);font:500 13px/16px var(--font-sans);white-space:nowrap;cursor:pointer;";
+const CHIP_OFF = "display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px;border-radius:var(--radius-full);border:1px solid var(--color-border-strong);background:var(--color-bg);color:var(--color-text);font:500 13px/16px var(--font-sans);white-space:nowrap;cursor:pointer;";
+const PREVIEW = {"repo":"mattpocock/skills","url":"https://github.com/mattpocock/skills","skills":[{"name":"tdd","path":"skills/engineering/tdd","desc":"Build features test-first in a red-green-refactor loop: one failing test, the smallest change that passes, then clean up.","license":"MIT","problem":""},{"name":"grill-me","path":"skills/engineering/grill-me","desc":"Interview the user relentlessly about a plan or design until every branch of the decision tree is resolved.","license":"MIT","problem":""},{"name":"handoff","path":"skills/engineering/handoff","desc":"Write a handoff note for the next agent session: what was done, what is left, and the files that matter.","license":"MIT","problem":""},{"name":"write-a-prd","path":"skills/engineering/write-a-prd","desc":"Turn a conversation about a feature into a product requirements document with user stories.","license":"MIT","problem":""},{"name":"prd-to-issues","path":"skills/engineering/prd-to-issues","desc":"Break a PRD into independently grabbable issues, each a thin vertical slice.","license":"MIT","problem":""},{"name":"improve-codebase-architecture","path":"skills/engineering/improve-codebase-architecture","desc":"Find places where modules can be made deeper and easier to test, and propose the refactors.","license":"MIT","problem":""},{"name":"setup-pre-commit","path":"skills/engineering/setup-pre-commit","desc":"Set up pre-commit hooks for formatting, linting and type checks in a JavaScript project.","license":"MIT","problem":""},{"name":"git-guardrails","path":"skills/engineering/git-guardrails","desc":"Stop the agent from running destructive git commands such as force pushes and hard resets.","license":"MIT","problem":""},{"name":"edit-article","path":"skills/writing/edit-article","desc":"Edit an article for structure, clarity and flow, section by section.","license":"MIT","problem":""},{"name":"release-notes","path":"skills/writing/release-notes","desc":"Draft release notes from the commits since the last tag.","license":"MIT","problem":"taken"},{"name":"obsidian-vault","path":"skills/in-progress/obsidian-vault","desc":"Search and write notes in an Obsidian vault with wikilinks.","license":"MIT","problem":"unfinished"},{"name":"scaffold-exercises","path":"skills/in-progress/scaffold-exercises","desc":"Create exercise folders with problem and solution files for a course.","license":"MIT","problem":"unfinished"}]};
+const REFUSED = {"repo":"octo-example/agent-skills","url":"https://github.com/octo-example/agent-skills","skills":[{"name":"pdf-forms","path":"pdf-forms","desc":"Fill in PDF forms from structured data and flatten the result.","license":"GPL-3.0","problem":"license"},{"name":"slide-builder","path":"slide-builder","desc":"Build a slide deck from an outline using the company template.","license":"None","problem":"license"},{"name":"figma-diff","path":"figma-diff","desc":"Compare two Figma versions and list what changed.","license":"MIT","problem":"taken"}]};
+const NO_SKILLS = {"url":"https://github.com/octo-example/dotfiles","repo":"octo-example/dotfiles"};
+const MISSING = {"url":"https://github.com/mattpocock/skilz"};
+const PARTIAL = {"added":["tdd","grill-me","handoff"],"failed":[{"name":"improve-codebase-architecture","reason":"Unpacked size is 6.2 MB. The limit is 5 MB."}]};
+const TEAM = ["ios","android","frontend","backend","design","pm","po","management","hr"];
+const KEYS = ['menu', 'themeChoice', 'view', 'url', 'checked', 'tags', 'usage', 'confirm'];
+const URLS = { empty: '', loading: PREVIEW.url, 'no-skills': NO_SKILLS.url, 'private-or-missing': MISSING.url, 'all-refused': REFUSED.url, preview: PREVIEW.url, 'partial-success': PREVIEW.url, success: PREVIEW.url };
+const blocking = (s) => s.problem === 'taken' || s.problem === 'license';
+const DEFAULT_CHECKED = PREVIEW.skills.filter((s) => !s.problem).map((s) => s.name);
+const CHECKED = { preview: DEFAULT_CHECKED, success: PARTIAL.added, 'all-refused': [] };
+const TAGS = { preview: ['backend', 'frontend'], success: ['backend', 'frontend'], 'all-refused': [] };
+
+class Component extends DCLogic {
+
+  _live(key) { const s = this.state || {}; return s._for === key ? s : {}; }
+  _upd(key, o) {
+    const clear = {};
+    KEYS.forEach((k) => { clear[k] = undefined; });
+    this.setState(Object.assign(clear, this._live(key), o, { _for: key }));
+  }
+  _top(p, key, live, menuKeys) {
+    const role = p.role || 'member';
+    const menuOpen = live.menu !== undefined ? live.menu : menuKeys.indexOf(key) >= 0;
+    const choice = live.themeChoice || 'system';
+    const theme = choice === 'system' ? (p.theme || 'light') : choice;
+    const seg = (v) => ({
+      pressed: choice === v,
+      style: choice === v ? SEG_ON : SEG_OFF,
+      set: () => this._upd(key, { themeChoice: v }),
+    });
+    return {
+      theme: theme,
+      menuOpen: menuOpen,
+      toggleMenu: () => this._upd(key, { menu: !menuOpen }),
+      showAdmin: role === 'admin',
+      themeSystem: seg('system'),
+      themeLight: seg('light'),
+      themeDark: seg('dark'),
+    };
+  }
+
+  renderVals() {
+    const p = this.props;
+    const st = p.state || 'preview';
+    const live = this._live(st);
+    const top = this._top(p, st, live, []);
+    const view = live.view || st;
+    const keep = (o) => Object.assign({ view: view }, o);
+    const url = live.url !== undefined ? live.url : URLS[st];
+    const D = view === 'all-refused' ? REFUSED : PREVIEW;
+    const checked = live.checked || CHECKED[view] || DEFAULT_CHECKED;
+    const tags = live.tags || TAGS[view] || [];
+    const usage = live.usage !== undefined ? live.usage : '';
+    const confirm = live.confirm !== undefined ? live.confirm : view === 'success';
+    const locked = view === 'success';
+
+    const toggle = (name) => () => {
+      const next = checked.indexOf(name) >= 0 ? checked.filter((x) => x !== name) : checked.concat([name]);
+      this._upd(st, keep({ checked: next }));
+    };
+    const rows = D.skills.map((s) => {
+      const isBlocking = blocking(s);
+      const on = !isBlocking && checked.indexOf(s.name) >= 0;
+      return {
+        name: s.name,
+        desc: s.desc,
+        path: s.path,
+        license: s.license,
+        checked: on,
+        disabled: isBlocking || locked,
+        toggle: toggle(s.name),
+        aria: 'Add ' + s.name,
+        isBlocking: isBlocking,
+        isUnfinished: s.problem === 'unfinished',
+        problem: s.problem === 'taken' ? 'Name is taken' : s.problem === 'license' ? 'License not allowed: ' + s.license : s.problem === 'unfinished' ? 'Marked unfinished upstream' : '',
+        nameStyle: isBlocking ? 'color:var(--color-text-muted)' : 'color:var(--color-text)',
+      };
+    });
+    const nSel = rows.filter((r) => r.checked).length;
+    const nOk = rows.filter((r) => !r.isBlocking).length;
+    const hasList = view === 'preview' || view === 'all-refused' || view === 'success';
+    const allRefused = nOk === 0;
+    const canAdd = view === 'preview' && nSel > 0 && confirm;
+
+    const tagToggle = (t) => () => {
+      const next = tags.indexOf(t) >= 0 ? tags.filter((x) => x !== t) : (tags.length < 5 ? tags.concat([t]) : tags);
+      this._upd(st, keep({ tags: next }));
+    };
+    let hint = '';
+    if (view === 'empty' || view === 'private-or-missing' || view === 'no-skills') hint = 'Paste a GitHub URL and find skills first.';
+    else if (view === 'loading') hint = 'Reading the repository.';
+    else if (view === 'all-refused') hint = 'None of these skills can be added.';
+    else if (view === 'preview' && nSel === 0) hint = 'Select at least one skill.';
+    else if (view === 'preview' && !confirm) hint = 'Tick the confirmation to add.';
+
+    return Object.assign({}, top, {
+      url: url,
+      setUrl: (e) => this._upd(st, keep({ url: e.target.value })),
+      find: () => this._upd(st, { view: 'preview', url: url || PREVIEW.url }),
+      isLoading: view === 'loading',
+      notLoading: view !== 'loading',
+      isMissing: view === 'private-or-missing',
+      urlInvalid: view === 'private-or-missing',
+      urlStyle: view === 'private-or-missing' ? 'border-color:var(--color-danger)' : '',
+      missingUrl: MISSING.url,
+      noSkills: view === 'no-skills',
+      noSkillsRepo: NO_SKILLS.repo,
+      hasList: hasList,
+      repo: D.repo,
+      rows: rows,
+      foundLabel: rows.length + ' skills found in ' + D.repo,
+      selectedLabel: allRefused ? 'None can be added' : nSel + ' selected',
+      allRefused: view === 'all-refused',
+      showFields: hasList,
+      isPartial: view === 'partial-success',
+      partialTitle: 'Added ' + PARTIAL.added.length + ' of ' + (PARTIAL.added.length + PARTIAL.failed.length) + ' skills',
+      added: PARTIAL.added.map((n) => ({ name: n, label: n + ' v1' })),
+      failed: PARTIAL.failed,
+      retry: () => this._upd(st, { view: 'preview' }),
+      tagChips: TEAM.map((t) => ({ label: t, pressed: tags.indexOf(t) >= 0, style: tags.indexOf(t) >= 0 ? CHIP_ON : CHIP_OFF, toggle: tagToggle(t), disabled: locked || allRefused || (tags.length >= 5 && tags.indexOf(t) < 0) })),
+      selectedTags: tags.map((t) => ({ label: t, aria: 'Remove tag ' + t, remove: tagToggle(t) })),
+      tagCount: tags.length + ' / 5',
+      fieldsLocked: locked || allRefused,
+      usage: usage,
+      setUsage: (e) => this._upd(st, keep({ usage: e.target.value.slice(0, 10000) })),
+      usageCount: usage.length.toLocaleString('en-US') + ' / 10,000',
+      confirm: confirm,
+      toggleConfirm: () => this._upd(st, keep({ confirm: !confirm })),
+      addLabel: 'Add ' + nSel + (nSel === 1 ? ' skill' : ' skills'),
+      cannotAdd: !canAdd,
+      add: () => this._upd(st, { view: 'success', checked: checked, tags: tags, confirm: true }),
+      hint: hint,
+      hasHint: !!hint,
+      showAddBar: view !== 'partial-success',
+      successToast: view === 'success',
+      successText: 'Added ' + nSel + (nSel === 1 ? ' skill' : ' skills') + ' from ' + D.repo,
+    });
+  }
+}
+</script>
+</body>
+</html>

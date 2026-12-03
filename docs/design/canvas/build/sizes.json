@@ -1,10 +1,18 @@
 {
-  "Main.dc.html": 1417,
-  "Catalog-Mobile.dc.html": 3197,
+  "Main.dc.html": 1481,
+  "Catalog-Mobile.dc.html": 3261,
   "Skill-Desktop.dc.html": 2186,
-  "Skill-Mobile.dc.html": 3536,
-  "Publish-Desktop.dc.html": 1827,
-  "Publish-Mobile.dc.html": 2021,
+  "Skill-Mobile.dc.html": 3516,
+  "Publish-Desktop.dc.html": 1859,
+  "Publish-Mobile.dc.html": 2077,
   "PublishVersion-Desktop.dc.html": 1469,
-  "PublishVersion-Mobile.dc.html": 1681
+  "PublishVersion-Mobile.dc.html": 1682,
+  "CliActivate-Desktop.dc.html": 900,
+  "CliActivate-Mobile.dc.html": 844,
+  "AddFromGitHub-Desktop.dc.html": 2326,
+  "AddFromGitHub-Mobile.dc.html": 2876,
+  "MeCliSessions-Desktop.dc.html": 900,
+  "MeCliSessions-Mobile.dc.html": 844,
+  "SettingsSync-Desktop.dc.html": 960,
+  "SettingsSync-Mobile.dc.html": 1027
 }

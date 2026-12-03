@@ -56,10 +56,22 @@ const RAW = [
   S('job-ad-rewriter', 'Rewrite a job ad in inclusive, plain language and remove requirements that are not actually needed.', ['hr', 'hiring'], 'filip', 13, 69, 2, 20, 62),
   S('performance-budget', 'Set a performance budget for a web page and check a build against it, with the heaviest assets first.', ['frontend', 'performance'], 'luka', 23, 138, 3, 8, 77),
   S('deploy-helper', 'Walk a deploy step by step: pre-checks, migration, rollout and verification, with rollback commands ready.', ['backend', 'management'], 'tomislav', 8, 47, 4, 2, 40),
+  // GitHub-synced (brief section 8): curated from mattpocock/skills
+  S('tdd', 'Build features test-first in a red-green-refactor loop: one failing test, the smallest change that passes, then clean up.', ['backend', 'frontend', 'testing'], 'luka', 41, 233, 5, 1, 64),
+  S('grill-me', 'Interview the user relentlessly about a plan or design until every branch of the decision tree is resolved.', ['pm', 'po', 'planning'], 'sara', 22, 118, 3, 3, 64),
+  S('handoff', 'Write a handoff note for the next agent session: what was done, what is left, and the files that matter.', ['management', 'pm'], 'nikola', 12, 57, 2, 5, 64),
 ];
+
+// GitHub-synced skills (brief section 8, AC-SYNC-*). Absent = internal skill.
+export const SOURCE = {
+  tdd: { repo: 'mattpocock/skills', path: 'skills/engineering/tdd' },
+  'grill-me': { repo: 'mattpocock/skills', path: 'skills/engineering/grill-me' },
+  handoff: { repo: 'mattpocock/skills', path: 'skills/engineering/handoff' },
+};
 
 export const SKILLS = RAW.map((s) => ({
   ...s,
+  source: SOURCE[s.name] ? SOURCE[s.name].repo : '',
   ownerName: PEOPLE[s.owner].name,
   ownerInitials: PEOPLE[s.owner].initials,
   email: PEOPLE[s.owner].email,
@@ -84,6 +96,12 @@ const li = (text) => ({ kind: 'li', text });
 const code = (text) => ({ kind: 'code', text });
 
 const ver = (v, days, who, changelog) => ({ v, date: fmt(days), publisher: PEOPLE[who].name, changelog });
+// Synced version: changelog per AC-SYNC-5, plus the upstream commit link (AC-SYNC-8).
+const sver = (v, days, who, sha, subject) => ({
+  ...ver(v, days, who, `Synced from mattpocock/skills@${sha}: ${subject}`),
+  sha,
+  commitUrl: `https://github.com/mattpocock/skills/commit/${sha}`,
+});
 
 export const DETAIL = {
   'figma-diff': {
@@ -249,6 +267,115 @@ export const DETAIL = {
     versions: [ver(1, 30, 'sara', 'First version.')],
     zipSize: '2 KB',
   },
+  // ---- GitHub-synced (AC-SYNC-5..8). Keyed by the `skill` tweak value. ----
+  'synced-ok': {
+    name: 'tdd',
+    skillIndex: 'tdd',
+    owner: 'luka',
+    maintainers: ['tomislav'],
+    usage: [
+      p('Ask for a feature or a bug fix and say "use tdd". The agent writes one failing test, makes it pass with the smallest change, then refactors before the next test.'),
+      li('Works in any language with a test runner the agent can call.'),
+      li('Curated from GitHub by Luka. Updates arrive automatically after the usual checks.'),
+    ],
+    badge: false,
+    warnings: [
+      { rule: 'Files outside the skill folder', where: 'SKILL.md:18', text: 'SKILL.md references files outside the skill folder. They are not part of this skill: ../../shared/testing-principles.md', snippet: 'See [testing principles](../../shared/testing-principles.md).' },
+    ],
+    body: [
+      h('When to use'),
+      p('Use this skill for new behaviour or a bug fix where a test can describe the expected result.'),
+      h('Loop'),
+      li('Red: write one test that fails for the right reason.'),
+      li('Green: make the smallest change that passes it.'),
+      li('Refactor: clean up with the tests green, then pick the next test.'),
+    ],
+    frontmatter: [
+      ['name', 'tdd'],
+      ['description', 'Build features test-first in a red-green-refactor loop: one failing test, the smallest change that passes, then clean up.'],
+    ],
+    files: [
+      { path: 'SKILL.md', size: '3.4 KB', text: true },
+      { path: 'LICENSE', size: '1.1 KB', text: true },
+    ],
+    versions: [
+      sver(5, 1, 'luka', '3f9c2e1', 'Tighten the refactor step'),
+      sver(4, 12, 'luka', 'b72d0a4', 'Add guidance for flaky tests'),
+      sver(3, 27, 'luka', '51e8c9f', 'Prefer integration tests at module boundaries'),
+      sver(2, 41, 'luka', 'e04a7b3', 'Clarify when to stop refactoring'),
+      sver(1, 64, 'luka', '9ac13d2', 'Add tdd skill'),
+    ],
+    zipSize: '3 KB',
+    sync: { status: 'ok', checkedRel: '3 hours ago', checkedAbs: '3 Dec 2026, 06:12 UTC' },
+  },
+  'synced-blocked': {
+    name: 'grill-me',
+    skillIndex: 'grill-me',
+    owner: 'sara',
+    maintainers: [],
+    usage: [
+      p('Describe the plan or design you want stress-tested. The agent asks one question at a time and keeps going until every open decision has an answer.'),
+    ],
+    badge: false,
+    warnings: [],
+    body: [
+      h('What it does'),
+      p('Interviews you about a plan, one question at a time, walking each branch of the decision tree until nothing is left open.'),
+      h('Rules'),
+      li('Ask one question at a time and wait for the answer.'),
+      li('Offer a recommended answer with each question.'),
+      li('Stop only when every branch is resolved.'),
+    ],
+    frontmatter: [
+      ['name', 'grill-me'],
+      ['description', 'Interview the user relentlessly about a plan or design until every branch of the decision tree is resolved.'],
+    ],
+    files: [
+      { path: 'SKILL.md', size: '1.2 KB', text: true },
+      { path: 'LICENSE', size: '1.1 KB', text: true },
+    ],
+    versions: [
+      sver(3, 3, 'sara', 'c41f8e0', 'Offer a recommended answer with each question'),
+      sver(2, 30, 'sara', '7d2b6a9', 'Ask one question at a time'),
+      sver(1, 64, 'sara', '9ac13d2', 'Add grill-me skill'),
+    ],
+    zipSize: '2 KB',
+    sync: { status: 'blocked', reason: 'Possible secret in SKILL.md:42', blockedSha: 'a8e5f17', checkedRel: '3 hours ago', checkedAbs: '3 Dec 2026, 06:12 UTC' },
+  },
+  'owner-inactive': {
+    name: 'handoff',
+    skillIndex: 'handoff',
+    owner: 'nikola',
+    maintainers: ['maja'],
+    usage: null,
+    badge: false,
+    warnings: [
+      { rule: 'Unknown frontmatter key', where: 'SKILL.md:4', text: 'The key `argument-hint` is not in the accepted list. Synced skills keep unknown keys as a warning.', snippet: 'argument-hint: [focus area]' },
+    ],
+    body: [
+      h('Output'),
+      p('A Markdown note the next session can read first: goal, what changed, what is left, open questions and the files that matter.'),
+      h('Steps'),
+      li('Summarise the goal of the session in one sentence.'),
+      li('List what was done and what is left, in order.'),
+      li('Name the files and commands the next session needs.'),
+    ],
+    frontmatter: [
+      ['name', 'handoff'],
+      ['description', 'Write a handoff note for the next agent session: what was done, what is left, and the files that matter.'],
+      ['argument-hint', '[focus area]'],
+    ],
+    files: [
+      { path: 'SKILL.md', size: '1.8 KB', text: true },
+      { path: 'LICENSE', size: '1.1 KB', text: true },
+    ],
+    versions: [
+      sver(2, 5, 'nikola', 'f19b3c6', 'Add open questions section'),
+      sver(1, 64, 'nikola', '9ac13d2', 'Add handoff skill'),
+    ],
+    zipSize: '2 KB',
+    sync: { status: 'owner_inactive', checkedRel: '3 hours ago', checkedAbs: '3 Dec 2026, 06:12 UTC' },
+  },
 };
 
 // Enrich detail records with people and catalog numbers.
@@ -266,6 +393,10 @@ for (const d of Object.values(DETAIL)) {
   d.ownerInitials = PEOPLE[d.owner].initials;
   d.maintainerList = d.maintainers.map((k) => ({ name: PEOPLE[k].name, initials: PEOPLE[k].initials }));
   d.versionCount = d.versions.length;
+  const src = SOURCE[d.skillIndex];
+  if (src) {
+    d.source = { ...src, license: 'MIT', repoUrl: `https://github.com/${src.repo}`, folderUrl: `https://github.com/${src.repo}/tree/main/${src.path}` };
+  }
 }
 if (DETAIL['release-notes'].versions.length !== 10) throw new Error('release-notes needs 10 versions');
 
@@ -299,4 +430,58 @@ export const PUBLISH = {
   ],
   changelogSample: 'Group alerts by service and mark gaps longer than 10 minutes.',
   usageSample: 'Paste a chat export or alert list. The skill orders events by time and marks where the record has gaps.',
+};
+
+// ---------- Batch 4: agent publish + GitHub sync (brief sections 7.7, 7.8, 7.12, 7.13, 8) ----------
+export const CLI_LOGIN = `npx -y ${APP}/cli/infinum-skills.tgz login`;
+
+// One maintainer's CLI sessions (publish tokens). Today is 3 Dec 2026; tokens expire 30 days after issue.
+export const CLI_SESSIONS = [
+  { host: 'vedran-mbp', created: fmt(23), lastUsed: 'Today, 09:41', lastUsedAbs: '3 Dec 2026, 09:41', expires: fmt(-7) },
+  { host: 'vedran-studio', created: fmt(8), lastUsed: '6 days ago', lastUsedAbs: fmt(6), expires: fmt(-22) },
+];
+
+export const ACTIVATE = { code: 'ABCD-EFGH', host: 'vedran-mbp' };
+
+// Add from GitHub preview for mattpocock/skills: 12 folders, two under in-progress/, one name taken.
+// Folder names and descriptions are mock data.
+const gh = (name, path, desc, problem = '') => ({ name, path, desc, license: 'MIT', problem });
+export const GH_PREVIEW = {
+  repo: 'mattpocock/skills',
+  url: 'https://github.com/mattpocock/skills',
+  skills: [
+    gh('tdd', 'skills/engineering/tdd', SKILLS.find((s) => s.name === 'tdd').desc),
+    gh('grill-me', 'skills/engineering/grill-me', SKILLS.find((s) => s.name === 'grill-me').desc),
+    gh('handoff', 'skills/engineering/handoff', SKILLS.find((s) => s.name === 'handoff').desc),
+    gh('write-a-prd', 'skills/engineering/write-a-prd', 'Turn a conversation about a feature into a product requirements document with user stories.'),
+    gh('prd-to-issues', 'skills/engineering/prd-to-issues', 'Break a PRD into independently grabbable issues, each a thin vertical slice.'),
+    gh('improve-codebase-architecture', 'skills/engineering/improve-codebase-architecture', 'Find places where modules can be made deeper and easier to test, and propose the refactors.'),
+    gh('setup-pre-commit', 'skills/engineering/setup-pre-commit', 'Set up pre-commit hooks for formatting, linting and type checks in a JavaScript project.'),
+    gh('git-guardrails', 'skills/engineering/git-guardrails', 'Stop the agent from running destructive git commands such as force pushes and hard resets.'),
+    gh('edit-article', 'skills/writing/edit-article', 'Edit an article for structure, clarity and flow, section by section.'),
+    gh('release-notes', 'skills/writing/release-notes', 'Draft release notes from the commits since the last tag.', 'taken'),
+    gh('obsidian-vault', 'skills/in-progress/obsidian-vault', 'Search and write notes in an Obsidian vault with wikilinks.', 'unfinished'),
+    gh('scaffold-exercises', 'skills/in-progress/scaffold-exercises', 'Create exercise folders with problem and solution files for a course.', 'unfinished'),
+  ],
+};
+if (GH_PREVIEW.skills.length !== 12) throw new Error('GH_PREVIEW needs 12 folders');
+
+// "Every skill refused" example: a different (invented) repository.
+export const GH_REFUSED = {
+  repo: 'octo-example/agent-skills',
+  url: 'https://github.com/octo-example/agent-skills',
+  skills: [
+    { name: 'pdf-forms', path: 'pdf-forms', desc: 'Fill in PDF forms from structured data and flatten the result.', license: 'GPL-3.0', problem: 'license' },
+    { name: 'slide-builder', path: 'slide-builder', desc: 'Build a slide deck from an outline using the company template.', license: 'None', problem: 'license' },
+    { name: 'figma-diff', path: 'figma-diff', desc: 'Compare two Figma versions and list what changed.', license: 'MIT', problem: 'taken' },
+  ],
+};
+
+export const GH_NO_SKILLS = { url: 'https://github.com/octo-example/dotfiles', repo: 'octo-example/dotfiles' };
+export const GH_MISSING = { url: 'https://github.com/mattpocock/skilz' };
+
+// Partial success: 4 checked, 3 added, 1 failed.
+export const GH_PARTIAL = {
+  added: ['tdd', 'grill-me', 'handoff'],
+  failed: [{ name: 'improve-codebase-architecture', reason: 'Unpacked size is 6.2 MB. The limit is 5 MB.' }],
 };

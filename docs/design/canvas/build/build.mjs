@@ -87,6 +87,20 @@ if (existsSync(join(here, 'screens/publish.mjs'))) {
   screens.push({ file: 'PublishVersion-Mobile.dc.html', title: 'Publish a new version · mobile 390', w: 390, h: 2600, row: 3, html: publishBoard(true, 'version').html });
 }
 
+if (existsSync(join(here, 'screens/batch4.mjs'))) {
+  const b4 = await import('./screens/batch4.mjs');
+  const pairs = [
+    ['CliActivate', 'CLI activate', b4.cliActivateBoard, 900, 844],
+    ['AddFromGitHub', 'Add from GitHub', b4.addFromGitHubBoard, 2200, 3000],
+    ['MeCliSessions', 'Me: CLI sessions', b4.meCliSessionsBoard, 900, 844],
+    ['SettingsSync', 'Skill settings: GitHub source', b4.settingsSyncBoard, 900, 1100],
+  ];
+  pairs.forEach(([base, title, fn, hd, hm], i) => {
+    screens.push({ file: `${base}-Desktop.dc.html`, title: `${title} · desktop 1440`, w: 1440, h: hd, row: 4 + i, html: fn(false).html });
+    screens.push({ file: `${base}-Mobile.dc.html`, title: `${title} · mobile 390`, w: 390, h: hm, row: 4 + i, html: fn(true).html });
+  });
+}
+
 // Measured heights (written by preview/measure.mjs) override the estimates.
 const sizesPath = join(here, 'sizes.json');
 const sizes = existsSync(sizesPath) ? JSON.parse(readFileSync(sizesPath, 'utf8')) : {};
@@ -120,7 +134,7 @@ for (const s of screens) {
 const canvas = {
   v: 3,
   createdOnFiles: { v: 1, at: '2026-12-03T12:00:00Z' },
-  title: 'Infinum Skills · Batch 1: Catalog, Skill page, Publish',
+  title: 'Infinum Skills · Batches 1 + 4: Catalog, Skill page, Publish, CLI, GitHub sync',
   launch: { view: 'canvas' },
   pages: [],
   boards,

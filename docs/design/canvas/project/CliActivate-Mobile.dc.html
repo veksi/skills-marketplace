@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CLI activate, mobile</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}
+*,*::before,*::after{box-sizing:border-box}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px}
+button:hover:not(:disabled),a.hoverable:hover{filter:brightness(0.97)}
+button:disabled{opacity:0.5;cursor:not-allowed}
+.navlink:hover{background:var(--color-surface)}
+.card:hover{border-color:var(--color-border-strong)}
+.card-link{color:inherit;text-decoration:none}
+.card-link::after{content:"";position:absolute;inset:0;border-radius:var(--radius-lg)}
+.card-link:focus-visible{outline:none}
+.card:focus-within{outline:2px solid var(--color-focus);outline-offset:2px}
+.card .star{position:relative;z-index:1}
+.tipwrap{position:relative;display:inline-flex}
+.tip{display:none;position:absolute;left:0;top:calc(100% + 6px);z-index:30;width:280px;padding:10px 12px;border:1px solid var(--color-border-strong);border-radius:var(--radius-md);background:var(--color-surface-raised);color:var(--color-text);font:400 13px/18px var(--font-sans);white-space:normal}
+.tipwrap:hover .tip,.tipwrap:focus-within .tip{display:block}
+.mono-wrap{overflow-wrap:anywhere;word-break:break-all}
+@media (prefers-reduced-motion:no-preference){@keyframes dcpulse{0%,100%{opacity:1}50%{opacity:0.5}}.skel{animation:dcpulse 1.6s ease-in-out infinite}}
+.skel{background:var(--color-border);border-radius:var(--radius-sm)}
+::placeholder{color:var(--color-text-muted);opacity:1}
+</style>
+</helmet>
+
+<div data-theme="{{ theme }}" style="position:relative;width:100%;background:var(--color-bg);color:var(--color-text);font:400 16px/24px var(--font-sans);min-height:844px">
+
+<header style="position:relative;z-index:20;border-bottom:1px solid var(--color-border);background:var(--color-bg)">
+  <div style="height:56px;padding:0 16px;display:flex;align-items:center;gap:12px">
+    <a href="Main.dc.html" style="color:var(--color-text);text-decoration:none;font:600 17px/24px var(--font-sans);letter-spacing:-0.01em">Infinum Skills</a>
+    <div style="margin-left:auto;display:flex;align-items:center;gap:8px">
+      <a href="Publish-Mobile.dc.html" aria-label="Publish a skill" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);background:var(--color-accent);color:var(--color-accent-contrast);font:500 14px/20px var(--font-sans);text-decoration:none;cursor:pointer;white-space:nowrap;;padding:0;width:40px"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M5 12h14"/><path d="M12 5v14"/></svg></a>
+      <button type="button" aria-label="Open menu" aria-haspopup="dialog" aria-expanded="{{ menuOpen }}" onClick="{{ toggleMenu }}" style="display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border-radius:var(--radius-full);border:1px solid var(--color-border);background:var(--color-bg);cursor:pointer">
+        <span aria-hidden="true" style="flex:none;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:var(--radius-full);border:1px solid var(--color-border-strong);background:var(--color-surface);color:var(--color-text);font:600 12px/1 var(--font-sans);letter-spacing:0.02em">AH</span>
+      </button>
+    </div>
+  </div>
+</header>
+<main style="display:flex;justify-content:center;padding:32px 16px 56px">
+
+<sc-if value="{{ isPending }}" hint-placeholder-val="{{ true }}">
+<section aria-labelledby="act-h" style="border:1px solid var(--color-border);border-radius:var(--radius-lg);background:var(--color-surface-raised);width:100%;max-width:480px;padding:24px;display:flex;flex-direction:column;gap:16px">
+  <div style="display:flex;align-items:center;gap:8px;font:500 13px/18px var(--font-sans);color:var(--color-text-muted)"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>Infinum Skills CLI</div>
+  <h1 id="act-h" style="margin:0;font:600 28px/36px var(--font-sans);letter-spacing:-0.01em;;font-size:24px;line-height:32px;margin:0">Sign in the CLI</h1>
+  <p style="margin:0;color:var(--color-text-muted);font:400 14px/20px var(--font-sans)">Check that this code matches the one in your terminal.</p>
+  <div aria-label="Code" style="padding:20px 12px;border:1px solid var(--color-border-strong);border-radius:var(--radius-md);background:var(--color-surface);text-align:center;font:600 32px/1.2 var(--font-mono);letter-spacing:0.08em">{{ code }}</div>
+  <div style="display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--color-border);border-radius:var(--radius-md);font:400 14px/20px var(--font-sans)">
+    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;color:var(--color-text-muted)"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"/></svg><span style="color:var(--color-text-muted)">Machine</span><span style="margin-left:auto;font-family:var(--font-mono);overflow-wrap:anywhere">{{ host }}</span>
+  </div>
+  <p style="margin:0;font:500 16px/24px var(--font-sans)">{{ question }}</p>
+  <p style="margin:0;font:400 13px/18px var(--font-sans);color:var(--color-text-muted)">The CLI can only publish new versions. It can&rsquo;t download skills, change settings or publish new skills. Access lasts 30 days. You can revoke it any time in <a href="MeCliSessions-Mobile.dc.html" style="color:var(--color-accent)">CLI sessions</a>.</p>
+  <div style="display:flex;gap:8px;margin-top:4px;flex-direction:column-reverse">
+    <button type="button" onClick="{{ deny }}" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-border-strong);background:var(--color-surface-raised);color:var(--color-text);font:500 14px/20px var(--font-sans);text-decoration:none;cursor:pointer;white-space:nowrap;;">Deny</button>
+    <button type="button" onClick="{{ allow }}" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);background:var(--color-accent);color:var(--color-accent-contrast);font:500 14px/20px var(--font-sans);text-decoration:none;cursor:pointer;white-space:nowrap;;">Allow</button>
+  </div>
+</section>
+</sc-if>
+
+<sc-if value="{{ isApproved }}" hint-placeholder-val="{{ false }}">
+<section role="status" aria-labelledby="ok-h" style="border:1px solid var(--color-border);border-radius:var(--radius-lg);background:var(--color-surface-raised);width:100%;max-width:480px;padding:24px;display:flex;flex-direction:column;gap:16px">
+  <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;color:var(--color-success)"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+  <h1 id="ok-h" style="margin:0;font:600 28px/36px var(--font-sans);letter-spacing:-0.01em;;font-size:24px;line-height:32px;margin:0">CLI signed in</h1>
+  <p style="margin:0;font:500 16px/24px var(--font-sans)">You can return to your terminal.</p>
+  <p style="margin:0;font:400 14px/20px var(--font-sans);color:var(--color-text-muted)">{{ approvedNote }}</p>
+  <a href="MeCliSessions-Mobile.dc.html" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-border-strong);background:var(--color-surface-raised);color:var(--color-text);font:500 14px/20px var(--font-sans);text-decoration:none;cursor:pointer;white-space:nowrap;;align-self:flex-start">Manage CLI sessions</a>
+</section>
+</sc-if>
+
+<sc-if value="{{ isDenied }}" hint-placeholder-val="{{ false }}">
+<section role="status" aria-labelledby="no-h" style="border:1px solid var(--color-border);border-radius:var(--radius-lg);background:var(--color-surface-raised);width:100%;max-width:480px;padding:24px;display:flex;flex-direction:column;gap:16px">
+  <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;color:var(--color-text-muted)"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>
+  <h1 id="no-h" style="margin:0;font:600 28px/36px var(--font-sans);letter-spacing:-0.01em;;font-size:24px;line-height:32px;margin:0">Access denied</h1>
+  <p style="margin:0;font:400 14px/20px var(--font-sans);color:var(--color-text-muted)">{{ deniedNote }}</p>
+  <a href="Main.dc.html" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-border-strong);background:var(--color-surface-raised);color:var(--color-text);font:500 14px/20px var(--font-sans);text-decoration:none;cursor:pointer;white-space:nowrap;;align-self:flex-start">Back to the catalog</a>
+</section>
+</sc-if>
+
+<sc-if value="{{ isExpired }}" hint-placeholder-val="{{ false }}">
+<section role="alert" aria-labelledby="exp-h" style="border:1px solid var(--color-border);border-radius:var(--radius-lg);background:var(--color-surface-raised);width:100%;max-width:480px;padding:24px;display:flex;flex-direction:column;gap:16px">
+  <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;color:var(--color-warning)"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+  <h1 id="exp-h" style="margin:0;font:600 28px/36px var(--font-sans);letter-spacing:-0.01em;;font-size:24px;line-height:32px;margin:0">Code expired</h1>
+  <p style="margin:0;font:500 16px/24px var(--font-sans)">This code has expired. Run login again.</p>
+  <p style="margin:0;font:400 14px/20px var(--font-sans);color:var(--color-text-muted)">Codes work for 10 minutes. Run this in your terminal to get a new one:</p>
+  
+<div style="display:flex;align-items:stretch;gap:8px;flex-wrap:wrap">
+  <code class="mono-wrap" style="flex:1;min-width:0;padding:10px 12px;border:1px solid var(--color-border);border-radius:var(--radius-md);background:var(--color-surface);font:400 13px/20px var(--font-mono)">{{ loginCmd }}</code>
+  <button type="button" onClick="{{ copyLogin }}" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-border-strong);background:var(--color-surface-raised);color:var(--color-text);font:500 14px/20px var(--font-sans);text-decoration:none;cursor:pointer;white-space:nowrap;;min-width:96px"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>{{ copyLabel }}</button>
+</div>
+</section>
+</sc-if>
+
+</main>
+
+<sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;left:0;right:0;top:0;height:844px;z-index:50;display:flex;flex-direction:column;justify-content:flex-end;background:var(--color-scrim)">
+  <div role="dialog" aria-modal="true" aria-label="Menu" style="padding:12px 12px 24px;border-radius:16px 16px 0 0;border:1px solid var(--color-border-strong);border-bottom:0;background:var(--color-surface-raised)">
+    <div style="display:flex;align-items:center;justify-content:flex-end;padding:0 4px 4px">
+      <button type="button" aria-label="Close menu" onClick="{{ toggleMenu }}" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 12px;border-radius:var(--radius-md);border:1px solid transparent;background:transparent;color:var(--color-text);font:500 14px/20px var(--font-sans);text-decoration:none;cursor:pointer;white-space:nowrap;;padding:0;width:40px"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    </div>
+    
+<div style="display:flex;align-items:center;gap:12px;padding:8px 12px 12px">
+  <span aria-hidden="true" style="flex:none;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:var(--radius-full);border:1px solid var(--color-border-strong);background:var(--color-surface);color:var(--color-text);font:600 12px/1 var(--font-sans);letter-spacing:0.02em">AH</span>
+  <div style="min-width:0">
+    <div style="font:600 14px/20px var(--font-sans)">Ana Horvat</div>
+    <div style="font:400 13px/18px var(--font-sans);color:var(--color-text-muted);overflow-wrap:anywhere">ana.horvat@infinum.com</div>
+  </div>
+</div>
+    <div style="height:1px;margin:0 0 8px;background:var(--color-border)"></div>
+    
+<a href="#me" class="navlink" style="display:flex;align-items:center;min-height:40px;padding:0 12px;border-radius:var(--radius-md);color:var(--color-text);text-decoration:none;font:500 14px/20px var(--font-sans)">Me</a>
+<a href="#guides" class="navlink" style="display:flex;align-items:center;min-height:40px;padding:0 12px;border-radius:var(--radius-md);color:var(--color-text);text-decoration:none;font:500 14px/20px var(--font-sans)">Guides</a>
+<sc-if value="{{ showAdmin }}" hint-placeholder-val="{{ false }}">
+<a href="#admin" class="navlink" style="display:flex;align-items:center;min-height:40px;padding:0 12px;border-radius:var(--radius-md);color:var(--color-text);text-decoration:none;font:500 14px/20px var(--font-sans)">Admin</a>
+</sc-if>
+<div style="padding:8px 12px 4px">
+  <div style="margin:0 0 8px;font:500 12px/16px var(--font-sans);color:var(--color-text-muted)" id="theme-label">Theme</div>
+  <div role="group" aria-labelledby="theme-label" style="display:flex;gap:6px">
+    <button type="button" aria-pressed="{{ themeSystem.pressed }}" onClick="{{ themeSystem.set }}" style="{{ themeSystem.style }}">System</button>
+    <button type="button" aria-pressed="{{ themeLight.pressed }}" onClick="{{ themeLight.set }}" style="{{ themeLight.style }}">Light</button>
+    <button type="button" aria-pressed="{{ themeDark.pressed }}" onClick="{{ themeDark.set }}" style="{{ themeDark.style }}">Dark</button>
+  </div>
+</div>
+<div style="height:1px;margin:8px 0;background:var(--color-border)"></div>
+<a href="#login" class="navlink" style="display:flex;align-items:center;min-height:40px;padding:0 12px;border-radius:var(--radius-md);color:var(--color-text);text-decoration:none;font:500 14px/20px var(--font-sans)">Sign out</a>
+  </div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light","section":"Appearance"},"role":{"editor":"enum","options":["member","maintainer","owner","admin"],"default":"member","section":"Viewer"},"state":{"editor":"enum","options":["pending","approved","denied","expired"],"default":"pending","section":"State"},"$preview":{"width":390,"height":844}}'>
+const SEG_ON = "flex:1;min-height:32px;padding:0 10px;border:1px solid var(--color-text);border-radius:var(--radius-sm);background:var(--color-text);color:var(--color-bg);font:500 13px/16px var(--font-sans);cursor:pointer;";
+const SEG_OFF = "flex:1;min-height:32px;padding:0 10px;border:1px solid var(--color-border-strong);border-radius:var(--radius-sm);background:var(--color-bg);color:var(--color-text);font:500 13px/16px var(--font-sans);cursor:pointer;";
+const CHIP_ON = "display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px;border-radius:var(--radius-full);border:1px solid var(--color-text);background:var(--color-text);color:var(--color-bg);font:500 13px/16px var(--font-sans);white-space:nowrap;cursor:pointer;";
+const CHIP_OFF = "display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px;border-radius:var(--radius-full);border:1px solid var(--color-border-strong);background:var(--color-bg);color:var(--color-text);font:500 13px/16px var(--font-sans);white-space:nowrap;cursor:pointer;";
+const A = {"code":"ABCD-EFGH","host":"vedran-mbp"};
+const LOGIN = "npx -y https://skills.infinum.com/cli/infinum-skills.tgz login";
+const KEYS = ['menu', 'themeChoice', 'view', 'copied'];
+
+class Component extends DCLogic {
+
+  _live(key) { const s = this.state || {}; return s._for === key ? s : {}; }
+  _upd(key, o) {
+    const clear = {};
+    KEYS.forEach((k) => { clear[k] = undefined; });
+    this.setState(Object.assign(clear, this._live(key), o, { _for: key }));
+  }
+  _top(p, key, live, menuKeys) {
+    const role = p.role || 'member';
+    const menuOpen = live.menu !== undefined ? live.menu : menuKeys.indexOf(key) >= 0;
+    const choice = live.themeChoice || 'system';
+    const theme = choice === 'system' ? (p.theme || 'light') : choice;
+    const seg = (v) => ({
+      pressed: choice === v,
+      style: choice === v ? SEG_ON : SEG_OFF,
+      set: () => this._upd(key, { themeChoice: v }),
+    });
+    return {
+      theme: theme,
+      menuOpen: menuOpen,
+      toggleMenu: () => this._upd(key, { menu: !menuOpen }),
+      showAdmin: role === 'admin',
+      themeSystem: seg('system'),
+      themeLight: seg('light'),
+      themeDark: seg('dark'),
+    };
+  }
+
+
+  _copy(key, text) {
+    return () => {
+      try { if (typeof navigator !== 'undefined' && navigator.clipboard) Promise.resolve(navigator.clipboard.writeText(text)).catch(function () {}); } catch (e) { /* mock */ }
+      this._upd(key, { copied: true });
+      clearTimeout(this._t);
+      this._t = setTimeout(() => this._upd(key, { copied: false }), 2000);
+    };
+  }
+  renderVals() {
+    const p = this.props;
+    const st = p.state || 'pending';
+    const live = this._live(st);
+    const top = this._top(p, st, live, []);
+    const view = live.view || st;
+    return Object.assign({}, top, {
+      isPending: view === 'pending',
+      isApproved: view === 'approved',
+      isDenied: view === 'denied',
+      isExpired: view === 'expired',
+      code: A.code,
+      host: A.host,
+      question: 'Allow the Infinum Skills CLI on ' + A.host + ' to publish new versions of skills you own or maintain?',
+      approvedNote: 'The CLI on ' + A.host + ' can publish new versions until 2 Jan 2027.',
+      deniedNote: 'The CLI on ' + A.host + ' was not signed in and got no access. You can close this tab.',
+      allow: () => this._upd(st, { view: 'approved' }),
+      deny: () => this._upd(st, { view: 'denied' }),
+      loginCmd: LOGIN,
+      copyLogin: this._copy(st, LOGIN),
+      copyLabel: live.copied ? 'Copied' : 'Copy',
+    });
+  }
+}
+</script>
+</body>
+</html>

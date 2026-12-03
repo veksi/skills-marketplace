@@ -1,6 +1,6 @@
 import { SKILLS, DEFAULT_STARRED, TEAM_TAGS } from '../data.mjs';
 import {
-  S, icon, avatar, topBar, mobileMenuSheet, shell, rootOpen,
+  S, icon, avatar, sourceBadge, topBar, mobileMenuSheet, shell, rootOpen,
   themeProp, roleProp, stateProp, BASE_METHODS, BASE_CONSTS,
 } from '../lib.mjs';
 
@@ -10,7 +10,7 @@ const LINKS = (m) => ({
 });
 
 const LOGIC = () => `${BASE_CONSTS}
-const SKILLS = ${JSON.stringify(SKILLS.map(({ name, desc, tags, stars, downloads, version, age, created, rel, abs, ownerName, ownerInitials, email }) => ({ name, desc, tags, stars, downloads, version, age, created, rel, abs, ownerName, ownerInitials, email })))};
+const SKILLS = ${JSON.stringify(SKILLS.map(({ name, desc, tags, stars, downloads, version, age, created, rel, abs, ownerName, ownerInitials, email, source }) => ({ name, desc, tags, stars, downloads, version, age, created, rel, abs, ownerName, ownerInitials, email, source })))};
 const DEFAULT_STARRED = ${JSON.stringify(DEFAULT_STARRED)};
 const TEAM = ${JSON.stringify(TEAM_TAGS)};
 const EXTRA = (function () {
@@ -69,7 +69,7 @@ ${BASE_METHODS}
       if (tags.length && !s.tags.some((t) => tags.indexOf(t) >= 0)) return false;
       if (starredOnly && starred.indexOf(s.name) < 0) return false;
       if (q) {
-        const hay = (s.name + ' ' + s.desc + ' ' + s.ownerName + ' ' + s.email + ' ' + s.tags.join(' ')).toLowerCase();
+        const hay = (s.name + ' ' + s.desc + ' ' + s.ownerName + ' ' + s.email + ' ' + s.tags.join(' ') + ' ' + s.source).toLowerCase();
         if (hay.indexOf(q) < 0) return false;
       }
       return true;
@@ -95,6 +95,9 @@ ${BASE_METHODS}
         starLabel: (on ? 'Unstar ' : 'Star ') + s.name,
         toggle: toggleStar(s.name),
         tagList: s.tags.map((t) => ({ t: t })),
+        hasSource: !!s.source,
+        source: s.source,
+        sourceLabel: 'Synced from GitHub: ' + s.source,
       };
     });
 
@@ -184,6 +187,7 @@ const skillCard = (m) => `
       {{ c.stars }}
     </button>
   </div>
+  <sc-if value="{{ c.hasSource }}" hint-placeholder-val="{{ false }}"><div title="{{ c.sourceLabel }}" style="display:flex;margin-top:-4px">${sourceBadge('{{ c.source }}')}</div></sc-if>
   <p style="margin:0;min-height:40px;font:400 14px/20px var(--font-sans);color:var(--color-text-muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">{{ c.desc }}</p>
   <div style="display:flex;flex-wrap:wrap;gap:6px">
     <sc-for list="{{ c.tagList }}" as="t" hint-placeholder-count="2"><span style="${S.pill}">{{ t.t }}</span></sc-for>

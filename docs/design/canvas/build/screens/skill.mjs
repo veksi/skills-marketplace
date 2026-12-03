@@ -1,6 +1,6 @@
 import { APP, TOKEN, DETAIL } from '../data.mjs';
 import {
-  S, icon, avatar, topBar, mobileMenuSheet, toast, shell, rootOpen,
+  S, icon, avatar, sourceBadge, topBar, mobileMenuSheet, toast, shell, rootOpen,
   themeProp, roleProp, stateProp, BASE_METHODS, BASE_CONSTS,
 } from '../lib.mjs';
 
@@ -27,7 +27,14 @@ const AGENTS = [
   { id: 'gemini-cli', label: 'Gemini CLI' },
   { id: 'github-copilot', label: 'GitHub Copilot' },
 ];
-const KEYS = ['menu', 'themeChoice', 'tab', 'agents', 'copied', 'failed', 'reveal', 'openVersion', 'report', 'reason', 'sent', 'starred'];
+const KEYS = ['menu', 'themeChoice', 'tab', 'agents', 'copied', 'failed', 'reveal', 'openVersion', 'report', 'reason', 'sent', 'starred', 'syncLeft', 'syncToast'];
+// Sync status callout copy (brief section 6, AC-SYNC-5). {sha} {reason} {v} are filled in below.
+const SYNC_STATUS = {
+  blocked: { title: 'Sync blocked', text: 'The upstream change {sha} was not published: {reason}.', after: 'The next sync tries again only after the folder changes upstream.' },
+  source_missing: { title: 'Source missing', text: 'The skill folder or its repository is no longer on GitHub.', after: 'Syncing resumes if the folder comes back.' },
+  license_changed: { title: 'License changed', text: 'The upstream license is no longer one of the allowed licenses, so new versions are not published.', after: 'Syncing resumes if the license is allowed again.' },
+  owner_inactive: { title: 'Sync paused', text: 'The owner\u2019s account is disabled, so new upstream versions are not published.', after: 'Syncing resumes when the owner is active again or an admin transfers ownership.' },
+};
 const SAMPLE_REASON = 'The usage notes tell people to paste their API key into the prompt.';
 
 class Component extends DCLogic {
@@ -89,10 +96,28 @@ ${BASE_METHODS}
       pinned: 'npx skills add "' + APP + '/dl/' + d.name + '/' + v.v + '/' + (reveal ? TOKEN : MASK) + '.zip" -g -a claude-code -a cursor',
       copyPinned: copyNow('npx skills add "' + APP + '/dl/' + d.name + '/' + v.v + '/' + TOKEN + '.zip" -g -a claude-code -a cursor'),
       zipLabel: 'Download zip (' + 'v' + v.v + ')',
+      hasCommit: !!v.sha,
+      sha: v.sha || '',
+      commitUrl: v.commitUrl || '',
+      commitLabel: v.sha ? 'Upstream commit ' + v.sha + ' on GitHub' : '',
     }));
     const blocks = (arr) => (arr || []).map((b) => ({ isH: b.kind === 'h', isP: b.kind === 'p', isLi: b.kind === 'li', isCode: b.kind === 'code', text: strip(b.text) }));
     const nWarn = d.warnings.length;
     const reasonLen = reason.length;
+
+    // GitHub-synced skill (AC-SYNC-5..8)
+    const src = d.source || null;
+    const sync = d.sync || null;
+    const isSynced = !!src;
+    const status = sync ? sync.status : 'ok';
+    const st0 = SYNC_STATUS[status];
+    const syncLeft = live.syncLeft !== undefined ? live.syncLeft : 4;
+    const callout = st0 ? {
+      title: st0.title,
+      text: st0.text.replace('{sha}', sync.blockedSha || '').replace('{reason}', sync.reason || ''),
+      lastGood: 'v' + d.version + ' is the last good version and is still installable. ' + st0.after,
+      checked: 'Last checked ' + sync.checkedRel + '.',
+    } : { title: '', text: '', lastGood: '', checked: '' };
 
     return Object.assign({}, top, {
       isLoading: st === 'loading',
@@ -131,9 +156,25 @@ ${BASE_METHODS}
       starLabel: starredNow ? 'Starred' : 'Star',
       toggleStar: () => this._upd(key0, { starred: !starredNow }),
       downloads: d.downloads,
-      showPublishVersion: role === 'owner' || role === 'maintainer',
+      showPublishVersion: !isSynced && (role === 'owner' || role === 'maintainer'),
       showSettings: role === 'owner' || role === 'admin',
-      showActions: role !== 'member',
+      showActions: (!isSynced && role === 'maintainer') || role === 'owner' || role === 'admin',
+      isSynced: isSynced,
+      sourceRepo: src ? src.repo : '',
+      sourceUrl: src ? src.folderUrl : '',
+      sourceRepoUrl: src ? src.repoUrl : '',
+      sourceLicense: src ? src.license : '',
+      syncOk: isSynced && status === 'ok',
+      checkedRel: sync ? sync.checkedRel : '',
+      checkedAbs: sync ? sync.checkedAbs : '',
+      syncCallout: isSynced && status !== 'ok',
+      callout: callout,
+      showSyncNow: role === 'owner' && status !== 'owner_inactive',
+      syncNowDisabled: syncLeft <= 0,
+      syncNowLeft: syncLeft + ' of 5 left today',
+      syncNow: () => this._upd(key0, { syncLeft: Math.max(0, syncLeft - 1), syncToast: true }),
+      syncToast: !!live.syncToast,
+      syncToastText: src ? 'Checking ' + src.repo + ' for changes to ' + d.name : '',
       // install panel
       tabs: { prompt: tabObj('prompt'), command: tabObj('command'), zip: tabObj('zip') },
       tabPrompt: tab === 'prompt',
@@ -179,8 +220,15 @@ const headerBlock = (m) => `
     <div style="min-width:0;flex:1">
       <h1 style="margin:0;font:600 ${m ? 24 : 30}px/${m ? 32 : 38}px var(--font-mono);letter-spacing:-0.01em;overflow-wrap:anywhere">{{ name }}</h1>
       <div style="margin-top:6px;font:400 14px/20px var(--font-sans);color:var(--color-text-muted)">{{ version }} &middot; updated <time title="{{ dateAbs }}">{{ dateRel }}</time></div>
+      <sc-if value="{{ isSynced }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:4px;font:400 14px/20px var(--font-sans);color:var(--color-text-muted)">
+        <span>Synced from <a href="{{ sourceRepoUrl }}" style="color:var(--color-text);font-family:var(--font-mono)">{{ sourceRepo }}</a> &middot; {{ sourceLicense }}</span>
+        <sc-if value="{{ syncOk }}" hint-placeholder-val="{{ false }}"><span>&middot; Checked <time title="{{ checkedAbs }}">{{ checkedRel }}</time></span></sc-if>
+      </div>
+      </sc-if>
       <p style="margin:12px 0 0;max-width:720px;font:400 ${m ? 16 : 18}px/${m ? 24 : 28}px var(--font-sans)">{{ description }}</p>
       <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px">
+        <sc-if value="{{ isSynced }}" hint-placeholder-val="{{ false }}"><a href="{{ sourceUrl }}" title="Source folder on GitHub" style="display:inline-flex;text-decoration:none">${sourceBadge('{{ sourceRepo }}', 'min-height:28px')}</a></sc-if>
         <sc-if value="{{ hasWarnings }}" hint-placeholder-val="{{ true }}">
           <a href="#warnings" style="display:inline-flex;align-items:center;gap:6px;min-height:28px;padding:0 10px;border-radius:var(--radius-full);border:1px solid var(--color-warning);background:var(--color-warning-surface);color:var(--color-warning);font:600 12px/16px var(--font-sans);text-decoration:none">${icon('triangle-alert', 14)}{{ warningsLabel }}</a>
         </sc-if>
@@ -196,6 +244,25 @@ const headerBlock = (m) => `
     </div>
     </sc-if>
   </div>
+  <sc-if value="{{ syncCallout }}" hint-placeholder-val="{{ false }}">
+  <div role="status" style="display:flex;${m ? 'flex-direction:column;' : ''}align-items:flex-start;gap:12px;margin-top:20px;max-width:880px;padding:16px;border:1px solid var(--color-warning);border-radius:var(--radius-md);background:var(--color-warning-surface)">
+    <div style="display:flex;gap:10px;flex:1;min-width:0">
+      ${icon('triangle-alert', 18, 'margin-top:1px;color:var(--color-warning)')}
+      <div style="min-width:0">
+        <div style="font:600 14px/20px var(--font-sans);color:var(--color-warning)">{{ callout.title }}</div>
+        <p style="margin:4px 0 0;font:400 14px/20px var(--font-sans);overflow-wrap:anywhere">{{ callout.text }}</p>
+        <p style="margin:4px 0 0;font:400 14px/20px var(--font-sans)">{{ callout.lastGood }}</p>
+        <p style="margin:4px 0 0;font:400 13px/18px var(--font-sans);color:var(--color-text-muted)">{{ callout.checked }}</p>
+      </div>
+    </div>
+    <sc-if value="{{ showSyncNow }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex;flex-direction:column;align-items:${m ? 'flex-start;padding-left:28px' : 'flex-end'};gap:4px;flex:none">
+      <button type="button" onClick="{{ syncNow }}" disabled="{{ syncNowDisabled }}" style="${S.btn};min-height:36px">${icon('refresh-cw', 16)}Sync now</button>
+      <span style="font:400 12px/16px var(--font-sans);color:var(--color-text-muted)">{{ syncNowLeft }}</span>
+    </div>
+    </sc-if>
+  </div>
+  </sc-if>
 </div>`;
 
 const copyBlock = `
@@ -376,13 +443,18 @@ const mainSections = (m) => {
     <div style="border:1px solid var(--color-border);border-radius:var(--radius-lg);overflow:hidden">
       <sc-for list="{{ versions }}" as="v" hint-placeholder-count="4">
       <div style="border-top:1px solid var(--color-border)">
-        <button type="button" aria-expanded="{{ v.expanded }}" onClick="{{ v.toggle }}" style="display:flex;align-items:flex-start;gap:12px;width:100%;min-height:56px;padding:12px 16px;border:0;background:transparent;text-align:left;cursor:pointer">
+        <div style="display:flex;align-items:flex-start">
+        <button type="button" aria-expanded="{{ v.expanded }}" onClick="{{ v.toggle }}" style="display:flex;align-items:flex-start;gap:12px;flex:1;min-width:0;min-height:56px;padding:12px 16px;border:0;background:transparent;text-align:left;cursor:pointer">
           ${icon('chevron-right', 16, 'margin-top:3px;color:var(--color-text-muted)')}
           <span style="flex:1;min-width:0">
             <span style="display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px"><span style="font:600 14px/20px var(--font-mono)">{{ v.v }}</span><span style="font:400 13px/20px var(--font-sans);color:var(--color-text-muted)">{{ v.date }} &middot; {{ v.publisher }}</span></span>
-            <span style="display:block;margin-top:2px;font:400 14px/20px var(--font-sans)">{{ v.changelog }}</span>
+            <span style="display:block;margin-top:2px;font:400 14px/20px var(--font-sans);overflow-wrap:anywhere">{{ v.changelog }}</span>
           </span>
         </button>
+        <sc-if value="{{ v.hasCommit }}" hint-placeholder-val="{{ false }}">
+        <a href="{{ v.commitUrl }}" aria-label="{{ v.commitLabel }}" title="{{ v.commitLabel }}" style="flex:none;display:inline-flex;align-items:center;gap:4px;min-height:32px;margin:12px 12px 0 0;padding:0 8px;border:1px solid var(--color-border);border-radius:var(--radius-sm);color:var(--color-text-muted);text-decoration:none;font:400 12px/16px var(--font-mono)">${icon('git-commit', 14)}{{ v.sha }}</a>
+        </sc-if>
+        </div>
         <sc-if value="{{ v.open }}" hint-placeholder-val="{{ false }}">
         <div style="padding:0 16px 16px 44px;display:flex;flex-direction:column;gap:8px">
           <div style="font:500 12px/16px var(--font-sans);color:var(--color-text-muted)">Pinned to this version</div>
@@ -478,6 +550,7 @@ ${reportDialog(m)}
 ${toast(m, 'copiedToast', 'success', 'Copied to clipboard')}
 ${toast(m, 'failedToast', 'error', 'Couldn&rsquo;t copy. Select the text manually.', `<button type="button" onClick="{{ closeFailed }}" aria-label="Dismiss" style="${S.btnGhost};padding:0;width:32px;min-height:32px">${icon('x', 16)}</button>`)}
 ${toast(m, 'sentToast', 'success', 'Report sent to admins')}
+${toast(m, 'syncToast', 'info', '{{ syncToastText }}')}
 ${m ? mobileMenuSheet() : ''}
 </div>`;
 
@@ -491,7 +564,7 @@ export function skillBoard(m) {
         ...themeProp,
         ...roleProp,
         ...stateProp(states),
-        skill: { editor: 'enum', options: ['figma-diff', 'deploy-helper', 'release-notes', 'estimate-sanity-check'], default: 'figma-diff', section: 'Skill' },
+        skill: { editor: 'enum', options: ['figma-diff', 'deploy-helper', 'release-notes', 'estimate-sanity-check', 'synced-ok', 'synced-blocked', 'owner-inactive'], default: 'figma-diff', section: 'Skill' },
         installView: { editor: 'enum', options: install, default: 'agent-prompt', section: 'Install panel' },
       },
       preview: m ? { width: 390, height: 4200 } : { width: 1440, height: 2600 },

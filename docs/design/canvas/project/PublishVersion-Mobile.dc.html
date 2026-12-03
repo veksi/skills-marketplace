@@ -97,6 +97,7 @@ button:disabled{opacity:0.5;cursor:not-allowed}
   <button type="button" disabled="{{ locked }}" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-border-strong);background:var(--color-surface-raised);color:var(--color-text);font:500 14px/20px var(--font-sans);text-decoration:none;cursor:pointer;white-space:nowrap;;min-height:36px">Replace</button>
 </div>
 </sc-if>
+      
     </section>
     
 <sc-if value="{{ hasFiles }}" hint-placeholder-val="{{ true }}">
@@ -268,7 +269,7 @@ button:disabled{opacity:0.5;cursor:not-allowed}
 </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light","section":"Appearance"},"role":{"editor":"enum","options":["member","maintainer","owner","admin"],"default":"member","section":"Viewer"},"state":{"editor":"enum","options":["empty","dragging","reading","passed","failed","uploading","rejected","success"],"default":"passed","section":"State"},"$preview":{"width":390,"height":1681}}'>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light","section":"Appearance"},"role":{"editor":"enum","options":["member","maintainer","owner","admin"],"default":"member","section":"Viewer"},"state":{"editor":"enum","options":["empty","dragging","reading","passed","failed","uploading","rejected","success"],"default":"passed","section":"State"},"$preview":{"width":390,"height":1682}}'>
 const SEG_ON = "flex:1;min-height:32px;padding:0 10px;border:1px solid var(--color-text);border-radius:var(--radius-sm);background:var(--color-text);color:var(--color-bg);font:500 13px/16px var(--font-sans);cursor:pointer;";
 const SEG_OFF = "flex:1;min-height:32px;padding:0 10px;border:1px solid var(--color-border-strong);border-radius:var(--radius-sm);background:var(--color-bg);color:var(--color-text);font:500 13px/16px var(--font-sans);cursor:pointer;";
 const CHIP_ON = "display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px;border-radius:var(--radius-full);border:1px solid var(--color-text);background:var(--color-text);color:var(--color-bg);font:500 13px/16px var(--font-sans);white-space:nowrap;cursor:pointer;";
