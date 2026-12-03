@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Catalog · mobile · light — Infinum Skills</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 100%">
+<dc-import name="Main" theme="{{theme}}" state="{{state}}" hint-size="100%,2000px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light","section":"Mock"},"state":{"editor":"enum","options":["success","loading","empty","no-results","starred-empty","error","end-of-list","tags-popover","filters-sheet","avatar-menu"],"default":"success","section":"Mock"},"$preview":{"width":390,"height":2000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { theme: this.props.theme ?? 'light', state: this.props.state ?? 'success' };
+  }
+}
+</script>
+</body>
+</html>

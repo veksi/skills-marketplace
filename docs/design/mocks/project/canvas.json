@@ -1,0 +1,178 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-03T11:58:09Z"
+  },
+  "title": "Skills Marketplace",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "Main.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 2000,
+      "title": "Catalog · desktop · light",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Catalog-dark.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 2000,
+      "title": "Catalog · desktop · dark",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Catalog-mobile.dc.html": {
+      "x": 3040,
+      "y": 0,
+      "w": 390,
+      "h": 2000,
+      "title": "Catalog · mobile · light",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Catalog-mobile-dark.dc.html": {
+      "x": 3510,
+      "y": 0,
+      "w": 390,
+      "h": 2000,
+      "title": "Catalog · mobile · dark",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Skill.dc.html": {
+      "x": 0,
+      "y": 2420,
+      "w": 1440,
+      "h": 2000,
+      "title": "Skill page · desktop · light",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Skill-dark.dc.html": {
+      "x": 1520,
+      "y": 2420,
+      "w": 1440,
+      "h": 2000,
+      "title": "Skill page · desktop · dark",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Skill-mobile.dc.html": {
+      "x": 3040,
+      "y": 2420,
+      "w": 390,
+      "h": 2000,
+      "title": "Skill page · mobile · light",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Skill-mobile-dark.dc.html": {
+      "x": 3510,
+      "y": 2420,
+      "w": 390,
+      "h": 2000,
+      "title": "Skill page · mobile · dark",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Publish.dc.html": {
+      "x": 0,
+      "y": 4840,
+      "w": 1440,
+      "h": 2000,
+      "title": "Publish · new skill · desktop · light",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Publish-version.dc.html": {
+      "x": 1520,
+      "y": 4840,
+      "w": 1440,
+      "h": 2000,
+      "title": "Publish · new version · desktop · light",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Publish-dark.dc.html": {
+      "x": 3040,
+      "y": 4840,
+      "w": 1440,
+      "h": 2000,
+      "title": "Publish · new skill · desktop · dark",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Publish-mobile.dc.html": {
+      "x": 4560,
+      "y": 4840,
+      "w": 390,
+      "h": 2000,
+      "title": "Publish · new skill · mobile · light",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Publish-mobile-dark.dc.html": {
+      "x": 5030,
+      "y": 4840,
+      "w": 390,
+      "h": 2000,
+      "title": "Publish · new skill · mobile · dark",
+      "expand": "fill",
+      "is_interactive": true
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Catalog-dark.dc.html",
+    "Catalog-mobile.dc.html",
+    "Catalog-mobile-dark.dc.html",
+    "Skill.dc.html",
+    "Skill-dark.dc.html",
+    "Skill-mobile.dc.html",
+    "Skill-mobile-dark.dc.html",
+    "Publish.dc.html",
+    "Publish-version.dc.html",
+    "Publish-dark.dc.html",
+    "Publish-mobile.dc.html",
+    "Publish-mobile-dark.dc.html"
+  ],
+  "notes": {
+    "row0": {
+      "x": 0,
+      "y": -300,
+      "text": "Catalog",
+      "kind": "title1",
+      "maxW": 4000
+    },
+    "row1": {
+      "x": 0,
+      "y": 2120,
+      "text": "Skill page + Install panel",
+      "kind": "title1",
+      "maxW": 4000
+    },
+    "row2": {
+      "x": 0,
+      "y": 4540,
+      "text": "Publish",
+      "kind": "title1",
+      "maxW": 4000
+    },
+    "howto": {
+      "x": -560,
+      "y": -300,
+      "w": 440,
+      "size": "m",
+      "fill": "gray",
+      "text": "Every frame has Tweaks: theme, state, and per screen role / install tab (Skill) or mode / error set (Publish). Frames are clickable in Play. Toasts, dialogs and sheets are drawn inside the first viewport (900 px desktop, 844 px mobile) so they show on a tall frame. Token values are provisional until mapped to the Infinum Design system."
+    }
+  },
+  "designSystems": []
+}

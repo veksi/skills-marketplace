@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Catalog — Infinum Skills</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+/* Tokens: copy of docs/design/tokens.css (provisional Infinum values). */
+body{margin:0}
+.app{
+--color-bg:#ffffff;--color-surface:#f7f7f7;--color-surface-raised:#f0f0f0;--color-border:#e2e2e2;--color-border-strong:#bcbcbc;
+--color-text:#111111;--color-text-muted:#5e5e5e;--color-accent:#d63027;--color-accent-hover:#b8261e;--color-accent-contrast:#ffffff;--color-accent-surface:#fdecea;
+--color-success:#1d7a3a;--color-success-surface:#e8f5ec;--color-warning:#8a5a00;--color-warning-border:#e9b949;--color-warning-surface:#fff6e0;
+--color-danger:#b3261e;--color-danger-border:#f5c6c3;--color-danger-surface:#fdecea;--color-focus:#d63027;--color-overlay:rgba(17,17,17,.48);
+--font-sans:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--font-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+--radius-sm:4px;--radius-md:6px;--radius-lg:8px;
+position:relative;container-type:inline-size;min-height:100vh;background:var(--color-bg);color:var(--color-text);
+font-family:var(--font-sans);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.app[data-theme="dark"]{
+--color-bg:#111111;--color-surface:#1a1a1a;--color-surface-raised:#262626;--color-border:#2e2e2e;--color-border-strong:#4a4a4a;
+--color-text:#f7f7f7;--color-text-muted:#a8a8a8;--color-accent:#f0645a;--color-accent-hover:#f4837b;--color-accent-contrast:#111111;--color-accent-surface:#3a1a18;
+--color-success:#5fcf86;--color-success-surface:#12301d;--color-warning:#f5bd55;--color-warning-border:#7a5a14;--color-warning-surface:#2b220f;
+--color-danger:#ff7b72;--color-danger-border:#6e2a25;--color-danger-surface:#34161a;--color-focus:#f0645a;--color-overlay:rgba(0,0,0,.64);color-scheme:dark}
+.app *,.app *::before,.app *::after{box-sizing:border-box}
+.app a{color:var(--color-accent);text-underline-offset:2px}
+.app a:hover{color:var(--color-accent-hover)}
+.app h1,.app h2,.app h3,.app h4,.app p{margin:0}
+.app :focus-visible{outline:2px solid var(--color-focus);outline-offset:2px;border-radius:var(--radius-sm)}
+.wrap{width:100%;max-width:1344px;margin:0 auto;padding:0 32px}
+.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.i20{width:20px;height:20px}
+.i24{width:24px;height:24px}
+.i-fill{fill:currentColor}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-border-strong);background:var(--color-bg);color:var(--color-text);font:inherit;font-size:14px;font-weight:600;line-height:1;cursor:pointer;text-decoration:none;white-space:nowrap}
+.app a.btn{color:var(--color-text)}
+.btn:hover{background:var(--color-surface-raised)}
+.btn-primary,.app a.btn-primary{background:var(--color-accent);border-color:var(--color-accent);color:var(--color-accent-contrast)}
+.btn-primary:hover,.app a.btn-primary:hover{background:var(--color-accent-hover);border-color:var(--color-accent-hover);color:var(--color-accent-contrast)}
+.btn-ghost{background:transparent;border-color:transparent}
+.btn-danger{background:var(--color-danger);border-color:var(--color-danger);color:var(--color-bg)}
+.btn-sm{height:32px;padding:0 12px;font-size:13px}
+.btn-icon{width:40px;padding:0}
+.btn-sm.btn-icon{width:32px}
+.btn[disabled],.btn[aria-disabled="true"]{opacity:.45;cursor:not-allowed}
+.btn-primary[disabled]:hover{background:var(--color-accent)}
+.linkbtn{background:none;border:0;padding:0;font:inherit;color:var(--color-accent);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.card{background:var(--color-bg);border:1px solid var(--color-border);border-radius:var(--radius-lg)}
+.panel{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg)}
+.chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--color-border-strong);background:var(--color-bg);color:var(--color-text);font:inherit;font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap}
+.chip:hover{border-color:var(--color-text)}
+.chip[aria-pressed="true"]{background:var(--color-text);border-color:var(--color-text);color:var(--color-bg)}
+.tag{display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:999px;background:var(--color-surface-raised);color:var(--color-text);font-size:12px;font-weight:500;white-space:nowrap}
+.pill{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 8px;border-radius:999px;border:1px solid var(--color-border-strong);background:var(--color-bg);color:var(--color-text);font-size:12px;font-weight:600;white-space:nowrap}
+.pill-warn{border-color:var(--color-warning-border);background:var(--color-warning-surface);color:var(--color-warning)}
+.app a.pill-warn{color:var(--color-warning);text-decoration:none}
+.muted{color:var(--color-text-muted)}
+.small{font-size:14px;line-height:20px}
+.xs{font-size:12px;line-height:16px}
+.strong{font-weight:600}
+.mono{font-family:var(--font-mono);font-size:13px;line-height:20px}
+.code{font-family:var(--font-mono);font-size:13px;line-height:20px;padding:1px 5px;border-radius:var(--radius-sm);background:var(--color-surface-raised)}
+.field{display:flex;flex-direction:column;gap:6px}
+.label{font-size:14px;font-weight:600}
+.hint{font-size:13px;line-height:18px;color:var(--color-text-muted)}
+.input{height:40px;width:100%;padding:0 12px;border:1px solid var(--color-border-strong);border-radius:var(--radius-md);background:var(--color-bg);color:var(--color-text);font:inherit;font-size:15px}
+.input::placeholder{color:var(--color-text-muted)}
+textarea.input{height:auto;min-height:120px;padding:10px 12px;line-height:22px;resize:vertical}
+.select-wrap{position:relative;display:inline-flex}
+.select-wrap .i{position:absolute;right:12px;top:12px;pointer-events:none;color:var(--color-text-muted)}
+.select{appearance:none;height:40px;width:100%;padding:0 36px 0 12px;border:1px solid var(--color-border-strong);border-radius:var(--radius-md);background:var(--color-bg);color:var(--color-text);font:inherit;font-size:14px;font-weight:500;cursor:pointer}
+.check{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:15px}
+.check input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--color-accent);flex:none}
+.skel{display:block;background:var(--color-surface-raised);border-radius:var(--radius-sm);animation:dcpulse 1.4s ease-in-out infinite}
+@keyframes dcpulse{50%{opacity:.5}}
+.spin{animation:dcspin .9s linear infinite}
+@keyframes dcspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.skel,.spin{animation:none}}
+.avatar{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:999px;background:var(--color-surface-raised);color:var(--color-text);font-size:10px;font-weight:700;flex:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.divider{height:1px;background:var(--color-border);border:0;margin:0}
+/* Top bar */
+.topbar{height:64px;border-bottom:1px solid var(--color-border);background:var(--color-bg);position:relative;z-index:30}
+.topbar-in{height:100%;display:flex;align-items:center;gap:24px}
+.app a.wordmark{display:inline-flex;align-items:center;gap:10px;color:var(--color-text);text-decoration:none;font-size:18px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+.wm-mark{width:10px;height:10px;border-radius:999px;background:var(--color-accent)}
+.app a.navlink{color:var(--color-text);text-decoration:none;font-size:14px;font-weight:600;padding:8px 4px}
+.app a.navlink:hover{color:var(--color-accent)}
+.avatar-btn{width:40px;height:40px;border-radius:999px;border:1px solid var(--color-border-strong);background:var(--color-surface-raised);color:var(--color-text);font:inherit;font-size:13px;font-weight:700;cursor:pointer;flex:none}
+.menu{position:absolute;right:32px;top:60px;width:264px;padding:8px;background:var(--color-bg);border:1px solid var(--color-border-strong);border-radius:var(--radius-lg);z-index:40}
+.menu-item{display:flex;align-items:center;gap:10px;width:100%;height:40px;padding:0 10px;border:0;border-radius:var(--radius-md);background:none;color:var(--color-text);font:inherit;font-size:14px;font-weight:500;text-decoration:none;cursor:pointer}
+.app a.menu-item{color:var(--color-text)}
+.menu-item:hover,.app a.menu-item:hover{background:var(--color-surface-raised);color:var(--color-text)}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;padding:2px;border:1px solid var(--color-border-strong);border-radius:var(--radius-md);background:var(--color-surface)}
+.seg button{height:32px;border:0;border-radius:4px;background:none;color:var(--color-text);font:inherit;font-size:13px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.seg button[aria-checked="true"]{background:var(--color-bg);box-shadow:inset 0 0 0 1px var(--color-border-strong);font-weight:600}
+/* Overlays: drawn inside the first viewport (900 px desktop, 844 px mobile) so they show on a tall artboard */
+.backdrop{position:absolute;inset:0;background:var(--color-overlay);z-index:50}
+.dialog{position:absolute;left:50%;top:180px;transform:translateX(-50%);width:min(520px,calc(100% - 32px));padding:24px;background:var(--color-bg);border:1px solid var(--color-border);border-radius:var(--radius-lg);z-index:60;display:flex;flex-direction:column;gap:16px}
+.toasts{position:absolute;right:24px;top:740px;width:380px;display:flex;flex-direction:column;gap:8px;z-index:70}
+.toast{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:var(--radius-lg);background:var(--color-text);color:var(--color-bg);font-size:14px;line-height:20px}
+.toast .linkbtn{color:inherit;font-weight:600}
+.toast-error{background:var(--color-danger-surface);color:var(--color-text);border:1px solid var(--color-danger-border)}
+.toast-error .linkbtn{color:var(--color-danger)}
+.toast-close{margin-left:auto;background:none;border:0;padding:0;color:inherit;cursor:pointer;display:inline-flex}
+/* Callouts */
+.callout{display:flex;gap:12px;padding:14px 16px;border-radius:var(--radius-lg);border:1px solid var(--color-border);font-size:14px;line-height:20px}
+.callout-warn{background:var(--color-warning-surface);border-color:var(--color-warning-border)}
+.callout-warn .i{color:var(--color-warning)}
+.callout-danger{background:var(--color-danger-surface);border-color:var(--color-danger-border)}
+.callout-danger .i{color:var(--color-danger)}
+.callout-ok{background:var(--color-success-surface);border-color:transparent}
+.callout-ok .i{color:var(--color-success)}
+.snippet{display:block;margin-top:8px;padding:8px 10px;border-radius:var(--radius-sm);background:var(--color-bg);border:1px solid var(--color-border);font-family:var(--font-mono);font-size:12px;line-height:18px;white-space:pre-wrap;word-break:break-all}
+/* Copy block */
+.copy{border:1px solid var(--color-border-strong);border-radius:var(--radius-md);background:var(--color-surface);overflow:hidden}
+.copy-text{display:block;padding:12px;font-family:var(--font-mono);font-size:13px;line-height:20px;white-space:pre-wrap;word-break:break-all;color:var(--color-text);user-select:all}
+.copy-bar{display:flex;align-items:center;gap:8px;padding:8px;border-top:1px solid var(--color-border);background:var(--color-bg)}
+/* Responsive helpers: switch at Tailwind md (768 px) */
+.m-only{display:none!important}
+@container (max-width:767px){
+.wrap{padding:0 16px}
+.d-only{display:none!important}
+.m-only{display:revert!important}
+.menu{left:0;right:0;top:64px;width:auto;border-radius:0;border-left:0;border-right:0;padding:12px 16px 16px}
+.toasts{left:16px;right:16px;width:auto;top:700px}
+.dialog{top:96px}
+}
+</style>
+
+<style>
+.page{padding:40px 0 80px}
+.h1{font-size:32px;line-height:40px;font-weight:700;letter-spacing:-.02em}
+.search{position:relative;flex:1 1 320px;min-width:0}
+.search .i{position:absolute;left:12px;top:12px;color:var(--color-text-muted)}
+.search .input{padding-left:38px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.scard{position:relative;display:flex;flex-direction:column;gap:12px;padding:20px;min-height:216px}
+.scard:hover{border-color:var(--color-border-strong)}
+.app a.scard-link{color:var(--color-text);text-decoration:none;font-size:17px;font-weight:600;line-height:24px}
+.scard-link::after{content:"";position:absolute;inset:0;border-radius:var(--radius-lg)}
+.app .scard-link:focus-visible{outline:none}
+.scard-link:focus-visible::after{outline:2px solid var(--color-focus);outline-offset:2px}
+.clamp2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;line-height:20px;color:var(--color-text-muted)}
+.scard-foot{margin-top:auto;display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;font-size:13px;line-height:18px;color:var(--color-text-muted)}
+.star-btn{position:relative;z-index:2;display:inline-flex;align-items:center;gap:6px;height:32px;min-width:32px;padding:0 10px;border:1px solid var(--color-border);border-radius:999px;background:var(--color-bg);color:var(--color-text);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.star-btn:hover{border-color:var(--color-border-strong)}
+.star-btn[aria-pressed="true"]{color:var(--color-accent);border-color:var(--color-accent)}
+.star-btn[aria-pressed="true"] .i{fill:currentColor}
+.ver{font-family:var(--font-mono);font-size:12px;line-height:24px;color:var(--color-text-muted)}
+.state{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:72px 24px;border:1px dashed var(--color-border-strong);border-radius:var(--radius-lg)}
+.state-icon{width:48px;height:48px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;background:var(--color-surface-raised);color:var(--color-text)}
+.popover{position:absolute;top:44px;right:0;width:320px;padding:12px;background:var(--color-bg);border:1px solid var(--color-border-strong);border-radius:var(--radius-lg);z-index:20;display:flex;flex-direction:column;gap:10px}
+.taglist{display:flex;flex-direction:column;gap:2px;max-height:280px;overflow:auto}
+.taglist .check{padding:6px 4px;font-size:14px;align-items:center}
+.taglist .check input{margin:0}
+.sheet{position:absolute;left:0;right:0;top:288px;height:556px;padding:20px 16px 16px;background:var(--color-bg);border-radius:16px 16px 0 0;z-index:60;display:flex;flex-direction:column;gap:20px}
+.loadrow{display:flex;align-items:center;justify-content:center;gap:10px;padding:28px 0;color:var(--color-text-muted);font-size:14px}
+@container (max-width:767px){
+.page{padding:24px 0 48px}
+.h1{font-size:26px;line-height:32px}
+.grid{grid-template-columns:minmax(0,1fr);gap:12px}
+.scard{min-height:0;padding:16px}
+.state{padding:48px 20px}
+}
+</style>
+</helmet>
+<div class="app" data-theme="{{theme}}">
+<header class="topbar">
+<div class="wrap topbar-in">
+<a class="wordmark" href="Main.dc.html"><span class="wm-mark" aria-hidden="true"></span>Infinum Skills</a>
+<div class="d-only"><nav aria-label="Main"><a class="navlink" href="#guides">Guides</a></nav></div>
+<div style="flex: 1 1 auto"></div>
+<div class="d-only"><a class="btn btn-primary" href="Publish.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>Publish</a></div>
+<div class="m-only"><a class="btn btn-primary btn-icon" href="Publish.dc.html" aria-label="Publish a skill"><svg class="i i20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></a></div>
+<button class="avatar-btn" type="button" aria-label="Account menu for Josip Matić" aria-haspopup="menu" aria-expanded="{{tb.menuExpanded}}" onClick="{{tb.toggleMenu}}">JM</button>
+</div>
+<sc-if value="{{tb.menuOpen}}" hint-placeholder-val="{{ false }}">
+<div class="menu" role="menu" aria-label="Account" style="right: calc(max(0px, (100% - 1344px) / 2) + 32px)">
+<div style="padding: 6px 10px 12px">
+<p class="small strong">Josip Matić</p>
+<p class="xs muted">josip.matic@infinum.com</p>
+</div>
+<div class="m-only"><a class="menu-item" role="menuitem" href="#guides"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>Guides</a></div>
+<a class="menu-item" role="menuitem" href="#me"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>Me</a>
+<sc-if value="{{tb.isAdmin}}" hint-placeholder-val="{{ false }}">
+<a class="menu-item" role="menuitem" href="#admin"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path></svg>Admin</a>
+</sc-if>
+<hr class="divider" style="margin: 8px 0">
+<div style="padding: 4px 10px 8px">
+<p class="xs muted strong" id="theme-label" style="margin-bottom: 6px">Theme</p>
+<div class="seg" role="radiogroup" aria-labelledby="theme-label">
+<button type="button" role="radio" aria-checked="{{tb.isSystem}}" onClick="{{tb.pickSystem}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"></rect><line x1="8" x2="16" y1="21" y2="21"></line><line x1="12" x2="12" y1="17" y2="21"></line></svg>System</button>
+<button type="button" role="radio" aria-checked="{{tb.isLight}}" onClick="{{tb.pickLight}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>Light</button>
+<button type="button" role="radio" aria-checked="{{tb.isDark}}" onClick="{{tb.pickDark}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>Dark</button>
+</div>
+</div>
+<hr class="divider" style="margin: 8px 0">
+<a class="menu-item" role="menuitem" href="#sign-out"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" x2="9" y1="12" y2="12"></line></svg>Sign out</a>
+</div>
+</sc-if>
+</header>
+
+<main class="page">
+<div class="wrap">
+
+<div style="display: flex; flex-direction: column; gap: 6px; margin-bottom: 24px">
+<h1 class="h1">Skills</h1>
+<p class="muted">Find a skill, read what it does, and install it in your agent in one step.</p>
+</div>
+
+<sc-if value="{{showFilters}}" hint-placeholder-val="{{ true }}">
+<section aria-label="Search and filters" style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px">
+
+<div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap">
+<div class="search">
+<label class="sr" for="q">Search skills</label>
+<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+<input class="input" id="q" type="search" placeholder="Search by name, description or author" value="{{q}}" onChange="{{onSearch}}">
+</div>
+<div class="d-only">
+<button class="chip" type="button" style="height: 40px" aria-pressed="{{starredPressed}}" onClick="{{toggleStarred}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>Starred</button>
+</div>
+<div class="m-only">
+<button class="btn" type="button" aria-haspopup="dialog" onClick="{{openSheet}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><line x1="21" x2="14" y1="4" y2="4"></line><line x1="10" x2="3" y1="4" y2="4"></line><line x1="21" x2="12" y1="12" y2="12"></line><line x1="8" x2="3" y1="12" y2="12"></line><line x1="21" x2="16" y1="20" y2="20"></line><line x1="12" x2="3" y1="20" y2="20"></line><line x1="14" x2="14" y1="2" y2="6"></line><line x1="8" x2="8" y1="10" y2="14"></line><line x1="16" x2="16" y1="18" y2="22"></line></svg>{{filtersLabel}}</button>
+</div>
+<div class="select-wrap" style="flex: 0 1 220px">
+<label class="sr" for="sort">Sort</label>
+<select class="select" id="sort" onChange="{{onSort}}">
+<option value="updated" selected="{{sortSel.updated}}">Recently updated</option>
+<option value="newest" selected="{{sortSel.newest}}">Newest</option>
+<option value="stars" selected="{{sortSel.stars}}">Most stars</option>
+<option value="downloads" selected="{{sortSel.downloads}}">Most downloads</option>
+</select>
+<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+</div>
+</div>
+
+<div class="d-only">
+<div role="group" aria-label="Filter by team tag" style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center">
+<sc-for list="{{teamChips}}" as="c" hint-placeholder-count="9">
+<button class="chip" type="button" aria-pressed="{{c.pressed}}" onClick="{{c.toggle}}">{{c.t}}</button>
+</sc-for>
+<div style="position: relative">
+<button class="chip" type="button" aria-haspopup="dialog" aria-expanded="{{popoverExpanded}}" onClick="{{togglePopover}}">More tags{{moreCount}}<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+<sc-if value="{{popoverOpen}}" hint-placeholder-val="{{ false }}">
+<div class="popover" role="dialog" aria-label="All tags" style="left: 0; right: auto">
+<div class="search" style="flex: none">
+<label class="sr" for="tagq">Search tags</label>
+<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+<input class="input" id="tagq" type="search" placeholder="Search tags" value="{{tagQ}}" onChange="{{onTagSearch}}">
+</div>
+<p class="xs muted">Shows skills with any of the selected tags.</p>
+<div class="taglist">
+<sc-for list="{{allTags}}" as="t" hint-placeholder-count="12">
+<label class="check"><input type="checkbox" checked="{{t.checked}}" onChange="{{t.toggle}}"><span style="flex: 1">{{t.t}}</span><span class="xs muted">{{t.count}}</span></label>
+</sc-for>
+</div>
+<div style="display: flex; justify-content: space-between; padding-top: 8px; border-top: 1px solid var(--color-border)">
+<button class="btn btn-ghost btn-sm" type="button" onClick="{{clearTags}}">Clear tags</button>
+<button class="btn btn-sm" type="button" onClick="{{togglePopover}}">Done</button>
+</div>
+</div>
+</sc-if>
+</div>
+</div>
+</div>
+
+<sc-if value="{{hasActive}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center">
+<span class="small muted">Filters:</span>
+<sc-if value="{{starredOnly}}" hint-placeholder-val="{{ false }}">
+<button class="chip" type="button" style="height: 28px; font-size: 13px" onClick="{{toggleStarred}}" aria-label="Remove filter: Starred">Starred<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+</sc-if>
+<sc-for list="{{activeTags}}" as="a" hint-placeholder-count="2">
+<button class="chip" type="button" style="height: 28px; font-size: 13px" onClick="{{a.remove}}" aria-label="Remove filter: {{a.t}}">{{a.t}}<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+</sc-for>
+<button class="linkbtn small" type="button" onClick="{{clearAll}}">Clear all</button>
+</div>
+</sc-if>
+</section>
+</sc-if>
+
+<p class="small muted" role="status" style="margin-bottom: 16px">{{countLine}}</p>
+
+<sc-if value="{{showGrid}}" hint-placeholder-val="{{ true }}">
+<div class="grid">
+<sc-for list="{{cards}}" as="k" hint-placeholder-count="12">
+<article class="card scard">
+<div style="display: flex; justify-content: space-between; gap: 12px; align-items: flex-start">
+<h2 style="font-size: inherit; line-height: inherit"><a class="scard-link" href="Skill.dc.html">{{k.name}}</a></h2>
+<span class="ver">v{{k.v}}</span>
+</div>
+<p class="clamp2">{{k.desc}}</p>
+<div style="display: flex; gap: 6px; flex-wrap: wrap">
+<sc-for list="{{k.tags}}" as="t" hint-placeholder-count="2"><span class="tag">{{t}}</span></sc-for>
+</div>
+<div class="scard-foot">
+<span style="display: inline-flex; align-items: center; gap: 8px; min-width: 0"><span class="avatar" aria-hidden="true">{{k.initials}}</span><span style="color: var(--color-text); white-space: nowrap">{{k.owner}}</span></span>
+<time datetime="{{k.iso}}" title="{{k.abs}}" style="white-space: nowrap">{{k.rel}}</time>
+<span style="flex: 1 1 auto"></span>
+<span style="display: inline-flex; align-items: center; gap: 4px" title="Downloads"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg>{{k.dl}}<span class="sr"> downloads</span></span>
+<button class="star-btn" type="button" aria-pressed="{{k.pressed}}" aria-label="{{k.starLabel}}" onClick="{{k.toggle}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>{{k.stars}}</button>
+</div>
+</article>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{showMore}}" hint-placeholder-val="{{ false }}">
+<div class="loadrow" role="status"><svg class="i i20 spin" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.219-8.56"></path></svg>Loading more skills…</div>
+</sc-if>
+
+<sc-if value="{{showEnd}}" hint-placeholder-val="{{ false }}">
+<div class="loadrow"><span style="height: 1px; width: 48px; background: var(--color-border-strong)"></span>{{endLine}}<span style="height: 1px; width: 48px; background: var(--color-border-strong)"></span></div>
+</sc-if>
+
+<sc-if value="{{showSkeleton}}" hint-placeholder-val="{{ false }}">
+<div class="grid" aria-busy="true" aria-label="Loading skills">
+<sc-for list="{{skeletons}}" as="s" hint-placeholder-count="6">
+<div class="card scard" aria-hidden="true">
+<div style="display: flex; justify-content: space-between"><span class="skel" style="width: 55%; height: 22px"></span><span class="skel" style="width: 24px; height: 18px"></span></div>
+<span class="skel" style="width: 100%; height: 14px"></span>
+<span class="skel" style="width: 80%; height: 14px"></span>
+<div style="display: flex; gap: 6px"><span class="skel" style="width: 56px; height: 24px; border-radius: 999px"></span><span class="skel" style="width: 64px; height: 24px; border-radius: 999px"></span></div>
+<div style="display: flex; gap: 12px; margin-top: auto; align-items: center"><span class="skel" style="width: 24px; height: 24px; border-radius: 999px"></span><span class="skel" style="width: 40%; height: 14px"></span><span style="flex: 1"></span><span class="skel" style="width: 56px; height: 32px; border-radius: 999px"></span></div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{showEmptyCatalog}}" hint-placeholder-val="{{ false }}">
+<div class="state">
+<span class="state-icon"><svg class="i i24" viewBox="0 0 24 24" aria-hidden="true"><path d="m7.5 4.27 9 5.15"></path><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path><path d="m3.3 7 8.7 5 8.7-5"></path><path d="M12 22V12"></path></svg></span>
+<h2 style="font-size: 20px; line-height: 28px; font-weight: 700">No skills yet</h2>
+<p class="muted" style="max-width: 520px">A skill is a folder with a <span class="code">SKILL.md</span> file that teaches an agent one job. Publish the first one and everyone at Infinum can install it.</p>
+<div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 4px">
+<a class="btn btn-primary" href="Publish.dc.html">Publish the first skill</a>
+<a class="btn" href="https://github.com/anthropics/skills/tree/main/skills/skill-creator" target="_blank" rel="noopener noreferrer">See Anthropic’s skill-creator example<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg><span class="sr"> (opens in a new tab)</span></a>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{showNoResults}}" hint-placeholder-val="{{ false }}">
+<div class="state">
+<span class="state-icon"><svg class="i i24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg></span>
+<h2 style="font-size: 20px; line-height: 28px; font-weight: 700">No skills match</h2>
+<p class="muted" style="max-width: 520px">{{noResultsLine}}</p>
+<button class="btn" type="button" onClick="{{clearAll}}">Clear filters</button>
+</div>
+</sc-if>
+
+<sc-if value="{{showStarredEmpty}}" hint-placeholder-val="{{ false }}">
+<div class="state">
+<span class="state-icon"><svg class="i i24" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg></span>
+<h2 style="font-size: 20px; line-height: 28px; font-weight: 700">No starred skills yet</h2>
+<p class="muted" style="max-width: 520px">Star a skill from its card or page to find it here quickly.</p>
+<button class="btn" type="button" onClick="{{toggleStarred}}">Show all skills</button>
+</div>
+</sc-if>
+
+<sc-if value="{{showError}}" hint-placeholder-val="{{ false }}">
+<div class="state" role="alert" style="border-style: solid; border-color: var(--color-danger-border); background: var(--color-danger-surface)">
+<span class="state-icon" style="background: var(--color-bg); color: var(--color-danger)"><svg class="i i24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" x2="12" y1="8" y2="12"></line><line x1="12" x2="12.01" y1="16" y2="16"></line></svg></span>
+<h2 style="font-size: 20px; line-height: 28px; font-weight: 700">Couldn’t load skills</h2>
+<p class="muted" style="max-width: 520px">Something went wrong on our side or with your connection. Your filters are kept.</p>
+<button class="btn" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path></svg>Retry</button>
+</div>
+</sc-if>
+
+</div>
+</main>
+
+<sc-if value="{{sheetOpen}}" hint-placeholder-val="{{ false }}">
+<div class="m-only">
+<div class="backdrop" onClick="{{closeSheet}}"></div>
+<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<h2 id="sheet-title" style="font-size: 18px; line-height: 24px; font-weight: 700">Filters</h2>
+<button class="btn btn-ghost btn-icon" type="button" aria-label="Close filters" onClick="{{closeSheet}}"><svg class="i i20" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+</div>
+<label class="check"><input type="checkbox" checked="{{starredOnly}}" onChange="{{toggleStarred}}"><span><span class="strong">Starred only</span><br><span class="hint">Skills you starred</span></span></label>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<p class="label">Tags</p>
+<p class="hint" style="margin-top: -6px">Shows skills with any of the selected tags.</p>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<sc-for list="{{allTags}}" as="t" hint-placeholder-count="12">
+<button class="chip" type="button" aria-pressed="{{t.pressed}}" onClick="{{t.toggle}}">{{t.t}}</button>
+</sc-for>
+</div>
+</div>
+<div style="margin-top: auto; display: flex; gap: 12px">
+<button class="btn" type="button" style="flex: 1" onClick="{{clearAll}}">Clear all</button>
+<button class="btn btn-primary" type="button" style="flex: 2" onClick="{{closeSheet}}">{{showN}}</button>
+</div>
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light","section":"Mock"},"state":{"editor":"enum","options":["success","loading","empty","no-results","starred-empty","error","end-of-list","tags-popover","filters-sheet","avatar-menu"],"default":"success","section":"Mock"},"$preview":{"width":1440,"height":1760}}'>
+var NOW = new Date('2026-12-03T12:00:00');
+var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+var TOKEN = 'Kx7Qm2Vb9TzR4nLpW8sYc3HdJf6GaE1uNoXk5ZiBq0t';
+var APP = 'https://skills.infinum.com';
+var PEOPLE = {
+  'Ana Kovač': 'ana.kovac', 'Marko Horvat': 'marko.horvat', 'Ivana Babić': 'ivana.babic', 'Luka Novak': 'luka.novak',
+  'Petra Jurić': 'petra.juric', 'Maja Radić': 'maja.radic', 'Tomislav Perić': 'tomislav.peric', 'Sara Marić': 'sara.maric',
+  'Filip Knežević': 'filip.knezevic', 'Lea Pavić': 'lea.pavic', 'Dario Vuković': 'dario.vukovic', 'Nina Grgić': 'nina.grgic',
+  'Hrvoje Šimić': 'hrvoje.simic', 'Josip Matić': 'josip.matic'
+};
+function email(name) { return PEOPLE[name] + '@infinum.com'; }
+function initials(name) { return name.split(' ').map(function (p) { return p[0]; }).join(''); }
+function absDate(iso, withTime) {
+  var d = new Date(iso);
+  var s = d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear();
+  if (withTime) s += ', ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  return s;
+}
+function relDate(iso) {
+  var mins = Math.round((NOW - new Date(iso)) / 60000);
+  if (mins < 60) return mins + ' minutes ago';
+  var h = Math.round(mins / 60);
+  if (h < 24) return h === 1 ? '1 hour ago' : h + ' hours ago';
+  var d = Math.round(h / 24);
+  if (d === 1) return 'yesterday';
+  if (d < 7) return d + ' days ago';
+  var w = Math.round(d / 7);
+  if (d < 30) return w === 1 ? 'last week' : w + ' weeks ago';
+  var m = Math.round(d / 30);
+  return m === 1 ? 'last month' : m + ' months ago';
+}
+function num(n) { return n.toLocaleString('en-US'); }
+function topbar(self, isAdmin) {
+  var c = self.state.themeChoice || 'system';
+  function pick(v) { return function () { self.setState({ themeChoice: v }); }; }
+  return {
+    menuOpen: !!self.state.menu,
+    menuExpanded: self.state.menu ? 'true' : 'false',
+    toggleMenu: function () { self.setState({ menu: !self.state.menu }); },
+    isAdmin: !!isAdmin,
+    isSystem: c === 'system' ? 'true' : 'false',
+    isLight: c === 'light' ? 'true' : 'false',
+    isDark: c === 'dark' ? 'true' : 'false',
+    pickSystem: pick('system'), pickLight: pick('light'), pickDark: pick('dark')
+  };
+}
+function themeOf(self) {
+  var c = self.state.themeChoice || 'system';
+  if (c === 'system') return self.props.theme === 'dark' ? 'dark' : 'light';
+  return c;
+}
+
+var TEAM = ['ios', 'android', 'frontend', 'backend', 'design', 'pm', 'po', 'management', 'hr'];
+var MY_STARS = { 'figma-diff': true, 'a11y-audit': true, 'meeting-minutes': true };
+var SKILLS = [
+  ['pr-review-checklist', 'Runs Infinum’s pull request checklist against the current diff and reports missing tests, migrations and changelog entries.', 'Marko Horvat', ['backend', 'frontend'], 57, 611, 12, '2026-12-03T07:12', '2026-06-02'],
+  ['figma-diff', 'Compares two Figma frames and lists every changed layer, token and text string, so design QA starts from a diff instead of a screenshot hunt.', 'Ana Kovač', ['design', 'frontend'], 42, 318, 4, '2026-12-01T14:20', '2026-10-28'],
+  ['a11y-audit', 'Audits a page against WCAG 2.2 AA and groups findings by severity, with the failing element and a suggested fix.', 'Ana Kovač', ['frontend', 'design'], 48, 390, 7, '2026-11-30T10:05', '2026-09-15'],
+  ['deploy-helper', 'Prepares a deployment checklist and runs the pre-deploy scripts for Rails and Node projects: database backup, cache warm-up, feature-flag check and a release summary posted to Slack.', 'Dario Vuković', ['backend'], 9, 41, 2, '2026-11-27T16:40', '2026-11-20'],
+  ['meeting-minutes', 'Turns a meeting transcript into decisions, owners and due dates, formatted for Productive tasks.', 'Maja Radić', ['pm', 'management'], 64, 702, 2, '2026-11-26T09:30', '2026-10-05'],
+  ['design-token-sync', 'Compares Figma variables with the codebase’s Tailwind theme and lists tokens missing on either side.', 'Lea Pavić', ['design', 'frontend'], 33, 241, 5, '2026-11-25T13:15', '2026-08-19'],
+  ['estimate-breakdown', 'Breaks a feature into tasks with low and high estimates and names the assumption behind each range.', 'Tomislav Perić', ['pm', 'po', 'management'], 40, 355, 4, '2026-11-24T11:00', '2026-07-11'],
+  ['api-contract-check', 'Checks an OpenAPI file against the backend routes and lists endpoints that drift from the contract.', 'Petra Jurić', ['backend'], 31, 260, 5, '2026-11-21T15:45', '2026-07-30'],
+  ['android-gradle-doctor', 'Reads a failing Gradle build log and suggests the smallest dependency or plugin change that fixes it.', 'Luka Novak', ['android'], 23, 205, 6, '2026-11-20T08:50', '2026-06-25'],
+  ['onboarding-buddy', 'Answers a new hire’s first-week questions from the employee handbook and points to the right person.', 'Sara Marić', ['hr'], 35, 288, 2, '2026-11-19T10:10', '2026-09-01'],
+  ['figma-to-tailwind', 'Turns a selected Figma frame into Tailwind markup that uses the project’s existing tokens.', 'Lea Pavić', ['design', 'frontend'], 38, 300, 5, '2026-11-18T12:30', '2026-08-07'],
+  ['storybook-stories', 'Generates Storybook stories for a React component, one per prop variant and state.', 'Filip Knežević', ['frontend'], 25, 190, 6, '2026-11-17T17:05', '2026-06-14'],
+  ['ticket-to-spec', 'Expands a one-line ticket into a short spec with acceptance criteria and open questions.', 'Tomislav Perić', ['po', 'pm'], 29, 233, 3, '2026-11-14T09:00', '2026-09-22'],
+  ['sql-explain', 'Explains a slow Postgres query plan in plain language and proposes an index or a rewrite.', 'Petra Jurić', ['backend'], 26, 199, 3, '2026-11-13T14:00', '2026-08-28'],
+  ['crash-log-triage', 'Groups Crashlytics crashes by root cause and suggests which ones to fix first.', 'Ivana Babić', ['ios', 'android'], 24, 176, 4, '2026-11-12T11:20', '2026-07-19'],
+  ['copy-tone-check', 'Checks UI copy against Infinum’s tone of voice and suggests shorter, plainer wording.', 'Lea Pavić', ['design'], 30, 230, 2, '2026-11-10T16:00', '2026-10-12'],
+  ['rails-n-plus-one', 'Finds N+1 queries in a Rails request log and points to the line that needs an includes.', 'Dario Vuković', ['backend'], 27, 210, 3, '2026-11-07T10:45', '2026-08-03'],
+  ['client-status-report', 'Writes a weekly client status report from Productive time entries and merged pull requests.', 'Maja Radić', ['pm', 'management'], 22, 180, 3, '2026-11-05T15:30', '2026-07-02'],
+  ['leave-policy-answers', 'Answers questions about leave, sick days and public holidays from the country handbooks.', 'Sara Marić', ['hr'], 21, 166, 3, '2026-11-04T09:15', '2026-09-09'],
+  ['flutter-widget-test', 'Writes widget tests for a Flutter screen, covering loading, empty and error states.', 'Filip Knežević', ['android', 'ios', 'flutter'], 20, 154, 4, '2026-11-03T13:40', '2026-07-24'],
+  ['ios-release-notes', 'Drafts App Store release notes from the pull requests merged since the last tag.', 'Ivana Babić', ['ios', 'pm'], 18, 140, 3, '2026-10-31T10:00', '2026-08-12'],
+  ['incident-postmortem', 'Drafts a blameless postmortem from an incident Slack thread, with timeline, impact and follow-ups.', 'Marko Horvat', ['backend', 'management'], 19, 110, 2, '2026-10-29T14:25', '2026-09-30'],
+  ['user-story-splitter', 'Splits an epic into user stories that each deliver something a tester can check.', 'Nina Grgić', ['po'], 17, 120, 2, '2026-10-27T11:30', '2026-10-01'],
+  ['retro-facilitator', 'Runs a sprint retrospective format and summarises the themes and actions.', 'Nina Grgić', ['po', 'pm'], 16, 101, 1, '2026-10-23T15:00', '2026-10-20'],
+  ['swiftui-preview-fixer', 'Fixes SwiftUI previews that fail to build by adding the missing environment objects and sample data.', 'Ivana Babić', ['ios'], 15, 98, 2, '2026-10-21T09:40', '2026-09-05'],
+  ['security-headers-check', 'Checks a site’s HTTP response headers and explains each missing one.', 'Hrvoje Šimić', ['backend', 'security'], 13, 85, 2, '2026-10-16T12:10', '2026-10-02'],
+  ['test-data-faker', 'Generates realistic, consistent seed data for a schema, without real customer data.', 'Petra Jurić', ['backend', 'qa'], 14, 90, 2, '2026-10-14T16:30', '2026-09-18'],
+  ['compose-accessibility', 'Reviews Jetpack Compose screens for missing content descriptions, small touch targets and semantics.', 'Luka Novak', ['android'], 11, 64, 1, '2026-10-09T10:20', '2026-10-09'],
+  ['interview-scorecard', 'Turns interview notes into a scorecard against the role’s competencies, without inventing evidence.', 'Sara Marić', ['hr', 'management'], 12, 77, 1, '2026-10-06T14:50', '2026-10-06'],
+  ['okr-drafter', 'Turns team goals into OKRs with measurable key results and flags the vague ones.', 'Hrvoje Šimić', ['management'], 8, 45, 1, '2026-10-02T09:00', '2026-10-02']
+].map(function (r) { return { name: r[0], desc: r[1], owner: r[2], tags: r[3], stars: r[4], dl: r[5], v: r[6], u: r[7], c: r[8] }; });
+var ALL_TAGS = (function () {
+  var counts = {};
+  SKILLS.forEach(function (k) { k.tags.forEach(function (t) { counts[t] = (counts[t] || 0) + 1; }); });
+  return Object.keys(counts).sort().map(function (t) { return { t: t, n: counts[t] }; });
+})();
+
+class Component extends DCLogic {
+  preset(s) {
+    var p = { q: '', tags: [], starredOnly: false, sort: 'updated', menu: false, popover: false, sheet: false, tagQ: '', starred: Object.assign({}, MY_STARS) };
+    if (s === 'no-results') { p.q = 'figmaa'; p.tags = ['hr']; }
+    if (s === 'starred-empty') { p.starredOnly = true; p.starred = {}; }
+    if (s === 'tags-popover') { p.popover = true; p.tags = ['design', 'qa']; }
+    if (s === 'filters-sheet') { p.sheet = true; p.popover = true; p.tags = ['design', 'frontend']; }
+    if (s === 'avatar-menu') { p.menu = true; }
+    return p;
+  }
+  renderVals() {
+    var self = this;
+    var s = this.props.state ?? 'success';
+    if (this._k !== s) { this._k = s; this.state = this.preset(s); }
+    var st = this.state;
+    function set(p) { self.setState(p); }
+    function toggleTag(t) {
+      return function () {
+        var tags = st.tags.indexOf(t) >= 0 ? st.tags.filter(function (x) { return x !== t; }) : st.tags.concat([t]);
+        set({ tags: tags });
+      };
+    }
+    var q = (st.q || '').trim().toLowerCase();
+    var list = SKILLS.filter(function (k) {
+      if (st.starredOnly && !st.starred[k.name]) return false;
+      if (st.tags.length && !k.tags.some(function (t) { return st.tags.indexOf(t) >= 0; })) return false;
+      if (q && (k.name + ' ' + k.desc + ' ' + k.owner + ' ' + email(k.owner)).toLowerCase().indexOf(q) < 0) return false;
+      return true;
+    });
+    var key = { updated: 'u', newest: 'c', stars: 'stars', downloads: 'dl' }[st.sort];
+    list.sort(function (a, b) { return a[key] < b[key] ? 1 : a[key] > b[key] ? -1 : (a.u < b.u ? 1 : -1); });
+
+    var loading = s === 'loading', error = s === 'error', emptyCat = s === 'empty';
+    var normal = !loading && !error && !emptyCat;
+    var end = s === 'end-of-list';
+    var shown = end ? list.slice(-6) : list.slice(0, 12);
+    var nothingStarred = Object.keys(st.starred).length === 0;
+    var none = normal && list.length === 0;
+    var cards = shown.map(function (k) {
+      var on = !!st.starred[k.name];
+      var count = k.stars + (on ? 1 : 0) - (MY_STARS[k.name] ? 1 : 0);
+      return {
+        name: k.name, desc: k.desc, owner: k.owner, initials: initials(k.owner), tags: k.tags, v: k.v,
+        iso: k.u, rel: relDate(k.u), abs: absDate(k.u, true), dl: num(k.dl), stars: num(count),
+        pressed: on ? 'true' : 'false',
+        starLabel: (on ? 'Unstar ' : 'Star ') + k.name + ', ' + count + ' stars',
+        toggle: function () { var m = Object.assign({}, st.starred); if (on) delete m[k.name]; else m[k.name] = true; set({ starred: m }); }
+      };
+    });
+    var filtered = !!(q || st.tags.length || st.starredOnly);
+    var countLine = loading ? 'Loading skills…' : error ? '' : emptyCat ? '0 skills' :
+      filtered ? list.length + ' of ' + SKILLS.length + ' skills' : list.length + ' skills';
+    var bits = [];
+    if (st.q) bits.push('“' + st.q + '”');
+    if (st.tags.length) bits.push('tagged ' + st.tags.join(' or '));
+    if (st.starredOnly) bits.push('in your starred skills');
+    var tagQ = (st.tagQ || '').toLowerCase();
+    var nFilters = st.tags.length + (st.starredOnly ? 1 : 0);
+    var moreSelected = st.tags.filter(function (t) { return TEAM.indexOf(t) < 0; }).length;
+    return {
+      theme: themeOf(this),
+      tb: topbar(this, false),
+      q: st.q,
+      onSearch: function (e) { set({ q: e.target.value }); },
+      onSort: function (e) { set({ sort: e.target.value }); },
+      sortSel: { updated: st.sort === 'updated', newest: st.sort === 'newest', stars: st.sort === 'stars', downloads: st.sort === 'downloads' },
+      starredOnly: st.starredOnly,
+      starredPressed: st.starredOnly ? 'true' : 'false',
+      toggleStarred: function () { set({ starredOnly: !st.starredOnly }); },
+      teamChips: TEAM.map(function (t) { return { t: t, pressed: st.tags.indexOf(t) >= 0 ? 'true' : 'false', toggle: toggleTag(t) }; }),
+      moreCount: moreSelected ? ' (' + moreSelected + ')' : '',
+      popoverOpen: st.popover,
+      popoverExpanded: st.popover ? 'true' : 'false',
+      togglePopover: function () { set({ popover: !st.popover }); },
+      tagQ: st.tagQ,
+      onTagSearch: function (e) { set({ tagQ: e.target.value }); },
+      allTags: ALL_TAGS.filter(function (x) { return !tagQ || x.t.indexOf(tagQ) >= 0; }).map(function (x) {
+        var on = st.tags.indexOf(x.t) >= 0;
+        return { t: x.t, count: x.n, checked: on, pressed: on ? 'true' : 'false', toggle: toggleTag(x.t) };
+      }),
+      clearTags: function () { set({ tags: [] }); },
+      hasActive: normal && filtered,
+      activeTags: st.tags.map(function (t) { return { t: t, remove: toggleTag(t) }; }),
+      clearAll: function () { set({ q: '', tags: [], starredOnly: false }); },
+      filtersLabel: nFilters ? 'Filters (' + nFilters + ')' : 'Filters',
+      openSheet: function () { set({ sheet: true }); },
+      closeSheet: function () { set({ sheet: false }); },
+      sheetOpen: st.sheet,
+      showN: 'Show ' + list.length + (list.length === 1 ? ' skill' : ' skills'),
+      showFilters: !emptyCat,
+      countLine: countLine,
+      showGrid: normal && list.length > 0,
+      cards: cards,
+      showMore: normal && !end && list.length > 12,
+      showEnd: normal && list.length > 0 && (end || list.length <= 12),
+      endLine: filtered ? 'That’s every match' : 'That’s all ' + SKILLS.length + ' skills',
+      showSkeleton: loading,
+      skeletons: [1, 2, 3, 4, 5, 6],
+      showEmptyCatalog: emptyCat,
+      showNoResults: none && !(st.starredOnly && nothingStarred),
+      noResultsLine: 'Nothing matches ' + bits.join(', ') + '. Try fewer filters or a shorter search.',
+      showStarredEmpty: none && st.starredOnly && nothingStarred,
+      showError: error
+    };
+  }
+}
+</script>
+</body>
+</html>

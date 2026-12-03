@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Publish · new version · desktop · light — Infinum Skills</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 100%">
+<dc-import name="Publish" theme="{{theme}}" state="{{state}}" mode="{{mode}}" errors="{{errors}}" hint-size="100%,2000px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light","section":"Mock"},"state":{"editor":"enum","options":["empty","dragging","reading","passed-with-warnings","failed","uploading","server-rejected","success"],"default":"passed-with-warnings","section":"Mock"},"mode":{"editor":"enum","options":["new","version"],"default":"version","section":"Mock"},"errors":{"editor":"enum","options":["content","structure","package"],"default":"content","section":"Mock"},"$preview":{"width":1440,"height":2000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { theme: this.props.theme ?? 'light', state: this.props.state ?? 'passed-with-warnings', mode: this.props.mode ?? 'version', errors: this.props.errors ?? 'content' };
+  }
+}
+</script>
+</body>
+</html>

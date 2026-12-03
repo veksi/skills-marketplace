@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Skill page, desktop</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}
+*,*::before,*::after{box-sizing:border-box}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px}
+button:hover:not(:disabled),a.hoverable:hover{filter:brightness(0.97)}
+button:disabled{opacity:0.5;cursor:not-allowed}
+.navlink:hover{background:var(--color-surface)}
+.card:hover{border-color:var(--color-border-strong)}
+.card-link{color:inherit;text-decoration:none}
+.card-link::after{content:"";position:absolute;inset:0;border-radius:var(--radius-lg)}
+.card-link:focus-visible{outline:none}
+.card:focus-within{outline:2px solid var(--color-focus);outline-offset:2px}
+.card .star{position:relative;z-index:1}
+.tipwrap{position:relative;display:inline-flex}
+.tip{display:none;position:absolute;left:0;top:calc(100% + 6px);z-index:30;width:280px;padding:10px 12px;border:1px solid var(--color-border-strong);border-radius:var(--radius-md);background:var(--color-surface-raised);color:var(--color-text);font:400 13px/18px var(--font-sans);white-space:normal}
+.tipwrap:hover .tip,.tipwrap:focus-within .tip{display:block}
+.mono-wrap{overflow-wrap:anywhere;word-break:break-all}
+@media (prefers-reduced-motion:no-preference){@keyframes dcpulse{0%,100%{opacity:1}50%{opacity:0.5}}.skel{animation:dcpulse 1.6s ease-in-out infinite}}
+.skel{background:var(--color-border);border-radius:var(--radius-sm)}
+::placeholder{color:var(--color-text-muted);opacity:1}
+</style>
+</helmet>
+
+<div data-theme="{{ theme }}" style="position:relative;width:100%;background:var(--color-bg);color:var(--color-text);font:400 16px/24px var(--font-sans);min-height:900px">
+
+<header style="position:relative;z-index:20;border-bottom:1px solid var(--color-border);background:var(--color-bg)">
+  <div style="position:relative;max-width:1280px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;gap:24px">
+    <a href="Main.dc.html" style="color:var(--color-text);text-decoration:none;font:600 18px/24px var(--font-sans);letter-spacing:-0.01em">Infinum Skills</a>
+    <nav aria-label="Main" style="margin-left:auto;display:flex;align-items:center;gap:8px">
+      <a href="#guides" class="navlink" style="display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:var(--radius-md);color:var(--color-text);text-decoration:none;font:500 14px/20px var(--font-sans)">Guides</a>
+      <a href="Publish-Desktop.dc.html" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);background:var(--color-accent);color:var(--color-accent-contrast);font:500 14px/20px var(--font-sans);text-decoration:none;cursor:pointer;white-space:nowrap;"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M5 12h14"/><path d="M12 5v14"/></svg>Publish</a>
+      <button type="button" aria-label="Account menu" aria-haspopup="true" aria-expanded="{{ menuOpen }}" onClick="{{ toggleMenu }}" style="display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 8px 0 4px;border-radius:var(--radius-full);border:1px solid var(--color-border);background:var(--color-bg);cursor:pointer">
+        <span aria-hidden="true" style="flex:none;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:var(--radius-full);border:1px solid var(--color-border-strong);background:var(--color-surface);color:var(--color-text);font:600 12px/1 var(--font-sans);letter-spacing:0.02em">AH</span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;color:var(--color-text-muted)"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+    </nav>
+    <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+    <div role="menu" aria-label="Account" style="position:absolute;right:24px;top:60px;width:288px;padding:8px;border:1px solid var(--color-border-strong);border-radius:var(--radius-lg);background:var(--color-surface-raised);z-index:30">
+      
+<div style="display:flex;align-items:center;gap:12px;padding:8px 12px 12px">
+  <span aria-hidden="true" style="flex:none;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:var(--radius-full);border:1px solid var(--color-border-strong);background:var(--color-surface);color:var(--color-text);font:600 12px/1 var(--font-sans);letter-spacing:0.02em">AH</span>
+  <div style="min-width:0">
+    <div style="font:600 14px/20px var(--font-sans)">Ana Horvat</div>
+    <div style="font:400 13px/18px var(--font-sans);color:var(--color-text-muted);overflow-wrap:anywhere">ana.horvat@infinum.com</div>
+  </div>
+</div>
+      <div style="height:1px;margin:0 0 8px;background:var(--color-border)"></div>
+      
+<a href="#me" class="navlink" style="display:flex;align-items:center;min-height:40px;padding:0 12px;border-radius:var(--radius-md);color:var(--color-text);text-decoration:none;font:500 14px/20px var(--font-sans)">Me</a>
+
+<sc-if value="{{ showAdmin }}" hint-placeholder-val="{{ false }}">
+<a href="#admin" class="navlink" style="display:flex;align-items:center;min-height:40px;padding:0 12px;border-radius:var(--radius-md);color:var(--color-text);text-decoration:none;font:500 14px/20px var(--font-sans)">Admin</a>
+</sc-if>
+<div style="padding:8px 12px 4px">
+  <div style="margin:0 0 8px;font:500 12px/16px var(--font-sans);color:var(--color-text-muted)" id="theme-label">Theme</div>
+  <div role="group" aria-labelledby="theme-label" style="display:flex;gap:6px">
+    <button type="button" aria-pressed="{{ themeSystem.pressed }}" onClick="{{ themeSystem.set }}" style="{{ themeSystem.style }}">System</button>
+    <button type="button" aria-pressed="{{ themeLight.pressed }}" onClick="{{ themeLight.set }}" style="{{ themeLight.style }}">Light</button>
+    <button type="button" aria-pressed="{{ themeDark.pressed }}" onClick="{{ themeDark.set }}" style="{{ themeDark.style }}">Dark</button>
+  </div>
+</div>
+<div style="height:1px;margin:8px 0;background:var(--color-border)"></div>
+<a href="#login" class="navlink" style="display:flex;align-items:center;min-height:40px;padding:0 12px;border-radius:var(--radius-md);color:var(--color-text);text-decoration:none;font:500 14px/20px var(--font-sans)">Sign out</a>
+    </div>
+    </sc-if>
+  </div>
+</header>
+<sc-if value="{{ isPage }}" hint-placeholder-val="{{ true }}">
+<div style="max-width:1280px;margin:0 auto;padding:0 24px 80px">
+  
+<div style="padding:32px 0 0">
+  <nav aria-label="Breadcrumb" style="display:flex;align-items:center;gap:6px;font:400 14px/20px var(--font-sans);color:var(--color-text-muted)">
+    <a href="Main.dc.html" style="color:var(--color-text-muted)">Skills</a><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="m9 18 6-6-6-6"/></svg><span aria-current="page" style="color:var(--color-text);font-family:var(--font-mono)">{{ name }}</span>
+  </nav>
+  <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-top:16px">
+    <div style="min-width:0;flex:1">
+      <h1 style="margin:0;font:600 30px/38px var(--font-mono);letter-spacing:-0.01em;overflow-wrap:anywhere">{{ name }}</h1>
+      <div style="margin-top:6px;font:400 14px/20px var(--font-sans);color:var(--color-text-muted)">{{ version }} &middot; updated <time title="{{ dateAbs }}">{{ dateRel }}</time></div>
+      <p style="margin:12px 0 0;max-width:720px;font:400 18px/28px var(--font-sans)">{{ description }}</p>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px">
+        <sc-if value="{{ hasWarnings }}" hint-placeholder-val="{{ true }}">
+          <a href="#warnings" style="display:inline-flex;align-items:center;gap:6px;min-height:28px;padding:0 10px;border-radius:var(--radius-full);border:1px solid var(--color-warning);background:var(--color-warning-surface);color:var(--color-warning);font:600 12px/16px var(--font-sans);text-decoration:none"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>{{ warningsLabel }}</a>
+        </sc-if>
+        <sc-if value="{{ badge }}" hint-placeholder-val="{{ true }}">
+          <span class="tipwrap"><button type="button" aria-describedby="claude-tip" style="display:inline-flex;align-items:center;min-height:24px;padding:0 8px;border-radius:var(--radius-full);border:1px solid var(--color-border);background:var(--color-surface);color:var(--color-text-muted);font:500 12px/16px var(--font-sans);white-space:nowrap;;min-height:28px;cursor:help">Won&rsquo;t upload to claude.ai</button><span role="tooltip" id="claude-tip" class="tip">{{ badgeReason }}</span></span>
+        </sc-if>
+      </div>
+    </div>
+    <sc-if value="{{ showActions }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex;flex-wrap:wrap;gap:8px;flex:none">
+      <sc-if value="{{ showPublishVersion }}" hint-placeholder-val="{{ false }}"><a href="PublishVersion-Desktop.dc.html" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);background:var(--color-accent);color:var(--color-accent-contrast);font:500 14px/20px var(--font-sans);text-decoration:none;cursor:pointer;white-space:nowrap;"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>Publish new version</a></sc-if>
+      <sc-if value="{{ showSettings }}" hint-placeholder-val="{{ false }}"><a href="#settings" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-border-strong);background:var(--color-surface-raised);color:var(--color-text);font:500 14px/20px var(--font-sans);text-decoration:none;cursor:pointer;white-space:nowrap;">Settings</a></sc-if>
+    </div>
+    </sc-if>
+  </div>
+</div>
+  <div style="display:grid;grid-template-columns:minmax(0,1fr) 384px;gap:48px;align-items:start;margin-top:32px">
+    
+<div style="display:flex;flex-direction:column;gap:40px;min-width:0">
+  <sc-if value="{{ hasWarnings }}" hint-placeholder-val="{{ true }}">
+  <section aria-labelledby="warnings">
+    <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px"><h2 id="warnings" style="margin:0;font:600 20px/28px var(--font-sans);">Warnings</h2><span style="font:400 13px/18px var(--font-sans);color:var(--color-text-muted)">Found by automated checks when this version was published</span></div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <sc-for list="{{ warnings }}" as="w" hint-placeholder-count="2">
+      <div role="note" style="padding:16px;border:1px solid var(--color-warning);border-radius:var(--radius-md);background:var(--color-warning-surface)">
+        <div style="display:flex;align-items:center;gap:8px;color:var(--color-warning);font:600 14px/20px var(--font-sans)"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span>{{ w.rule }}</span><span style="margin-left:auto;font:400 12px/16px var(--font-mono);color:var(--color-text-muted)">{{ w.where }}</span></div>
+        <p style="margin:8px 0 0;font:400 14px/20px var(--font-sans)">{{ w.text }}</p>
+        <pre style="margin:8px 0 0;padding:8px 12px;border:1px solid var(--color-border);border-radius:var(--radius-sm);background:var(--color-bg);font:400 12px/18px var(--font-mono);white-space:pre-wrap;overflow-wrap:anywhere">{{ w.snippet }}</pre>
+      </div>
+      </sc-for>
+    </div>
+  </section>
+  </sc-if>
+
+  <section aria-labelledby="usage">
+    <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px"><h2 id="usage" style="margin:0;font:600 20px/28px var(--font-sans);">How to use</h2></div>
+    <sc-if value="{{ hasUsage }}" hint-placeholder-val="{{ true }}">
+<sc-for list="{{ usage }}" as="b" hint-placeholder-count="4">
+  <sc-if value="{{ b.isH }}" hint-placeholder-val="{{ false }}"><h3 style="margin:20px 0 6px;font:600 16px/24px var(--font-sans)">{{ b.text }}</h3></sc-if>
+  <sc-if value="{{ b.isP }}" hint-placeholder-val="{{ true }}"><p style="margin:0 0 10px;font:400 15px/24px var(--font-sans)">{{ b.text }}</p></sc-if>
+  <sc-if value="{{ b.isLi }}" hint-placeholder-val="{{ false }}"><div style="display:flex;gap:10px;margin:0 0 6px;font:400 15px/24px var(--font-sans)"><span aria-hidden="true" style="flex:none;width:6px;height:6px;margin-top:9px;border-radius:var(--radius-full);background:var(--color-text-muted)"></span><span style="min-width:0">{{ b.text }}</span></div></sc-if>
+  <sc-if value="{{ b.isCode }}" hint-placeholder-val="{{ false }}"><pre style="margin:6px 0 10px;padding:12px;border:1px solid var(--color-border);border-radius:var(--radius-md);background:var(--color-surface);font:400 13px/20px var(--font-mono);white-space:pre-wrap;overflow-wrap:anywhere">{{ b.text }}</pre></sc-if>
+</sc-for></sc-if>
+    <sc-if value="{{ noUsage }}" hint-placeholder-val="{{ false }}"><p style="margin:0;color:var(--color-text-muted)">The owner hasn&rsquo;t added usage notes yet. Open <code style="font:400 13px/20px var(--font-mono)">SKILL.md</code> below to see what this skill does.</p></sc-if>
+  </section>
+
+  <section aria-labelledby="skillmd">
+    <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px"><h2 id="skillmd" style="margin:0;font:600 20px/28px var(--font-sans);">SKILL.md</h2></div>
+    <div style="border:1px solid var(--color-border);border-radius:var(--radius-lg);overflow:hidden">
+      <div style="padding:20px 24px 12px">
+<sc-for list="{{ body }}" as="b" hint-placeholder-count="4">
+  <sc-if value="{{ b.isH }}" hint-placeholder-val="{{ false }}"><h3 style="margin:20px 0 6px;font:600 16px/24px var(--font-sans)">{{ b.text }}</h3></sc-if>
+  <sc-if value="{{ b.isP }}" hint-placeholder-val="{{ true }}"><p style="margin:0 0 10px;font:400 15px/24px var(--font-sans)">{{ b.text }}</p></sc-if>
+  <sc-if value="{{ b.isLi }}" hint-placeholder-val="{{ false }}"><div style="display:flex;gap:10px;margin:0 0 6px;font:400 15px/24px var(--font-sans)"><span aria-hidden="true" style="flex:none;width:6px;height:6px;margin-top:9px;border-radius:var(--radius-full);background:var(--color-text-muted)"></span><span style="min-width:0">{{ b.text }}</span></div></sc-if>
+  <sc-if value="{{ b.isCode }}" hint-placeholder-val="{{ false }}"><pre style="margin:6px 0 10px;padding:12px;border:1px solid var(--color-border);border-radius:var(--radius-md);background:var(--color-surface);font:400 13px/20px var(--font-mono);white-space:pre-wrap;overflow-wrap:anywhere">{{ b.text }}</pre></sc-if>
+</sc-for></div>
+      <div style="border-top:1px solid var(--color-border);background:var(--color-surface);padding:16px 24px">
+        <div style="margin-bottom:8px;font:500 12px/16px var(--font-sans);color:var(--color-text-muted);text-transform:uppercase;letter-spacing:0.04em">Frontmatter</div>
+        <sc-for list="{{ frontmatter }}" as="r" hint-placeholder-count="3">
+          <div style="display:grid;grid-template-columns:minmax(0,160px) minmax(0,1fr);gap:12px;padding:8px 0;border-top:1px solid var(--color-border);font:400 13px/20px var(--font-sans)">
+            <span style="font-family:var(--font-mono);color:var(--color-text-muted);overflow-wrap:anywhere">{{ r.k }}</span>
+            <span style="font-family:var(--font-mono);overflow-wrap:anywhere">{{ r.v }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="files">
+    <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px"><h2 id="files" style="margin:0;font:600 20px/28px var(--font-sans);">Files</h2><span style="font:400 13px/18px var(--font-sans);color:var(--color-text-muted)">{{ fileCount }}</span></div>
+    <div style="border:1px solid var(--color-border);border-radius:var(--radius-lg);overflow:hidden">
+      <sc-for list="{{ files }}" as="f" hint-placeholder-count="3">
+      <a href="#file-viewer" class="navlink" style="display:flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border-top:1px solid var(--color-border);text-decoration:none;color:var(--color-text)">
+        <sc-if value="{{ f.isText }}" hint-placeholder-val="{{ true }}"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;color:var(--color-text-muted)"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></sc-if>
+        <sc-if value="{{ f.isBinary }}" hint-placeholder-val="{{ false }}"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;color:var(--color-text-muted)"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg></sc-if>
+        <span style="flex:1;min-width:0;font:400 13px/20px var(--font-mono);overflow-wrap:anywhere">{{ f.path }}</span>
+        <sc-if value="{{ f.isBinary }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;min-height:24px;padding:0 8px;border-radius:var(--radius-full);border:1px solid var(--color-border);background:var(--color-surface);color:var(--color-text-muted);font:500 12px/16px var(--font-sans);white-space:nowrap;">Binary</span></sc-if>
+        <span style="font:400 13px/18px var(--font-sans);color:var(--color-text-muted);white-space:nowrap">{{ f.size }}</span>
+      </a>
+      </sc-for>
+    </div>
+  </section>
+
+  <section aria-labelledby="versions">
+    <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px"><h2 id="versions" style="margin:0;font:600 20px/28px var(--font-sans);">Version history</h2><span style="font:400 13px/18px var(--font-sans);color:var(--color-text-muted)">{{ versionCount }}</span></div>
+    <div style="border:1px solid var(--color-border);border-radius:var(--radius-lg);overflow:hidden">
+      <sc-for list="{{ versions }}" as="v" hint-placeholder-count="4">
+      <div style="border-top:1px solid var(--color-border)">
+        <button type="button" aria-expanded="{{ v.expanded }}" onClick="{{ v.toggle }}" style="display:flex;align-items:flex-start;gap:12px;width:100%;min-height:56px;padding:12px 16px;border:0;background:transparent;text-align:left;cursor:pointer">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px;color:var(--color-text-muted)"><path d="m9 18 6-6-6-6"/></svg>
+          <span style="flex:1;min-width:0">
+            <span style="display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px"><span style="font:600 14px/20px var(--font-mono)">{{ v.v }}</span><span style="font:400 13px/20px var(--font-sans);color:var(--color-text-muted)">{{ v.date }} &middot; {{ v.publisher }}</span></span>
+            <span style="display:block;margin-top:2px;font:400 14px/20px var(--font-sans)">{{ v.changelog }}</span>
+          </span>
+        </button>
+        <sc-if value="{{ v.open }}" hint-placeholder-val="{{ false }}">
+        <div style="padding:0 16px 16px 44px;display:flex;flex-direction:column;gap:8px">
+          <div style="font:500 12px/16px var(--font-sans);color:var(--color-text-muted)">Pinned to this version</div>
+          <div class="mono-wrap" style="padding:10px 12px;border:1px solid var(--color-border);border-radius:var(--radius-md);background:var(--color-surface);font:400 12px/18px var(--font-mono)">{{ v.pinned }}</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <button type="button" onClick="{{ v.copyPinned }}" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-border-strong);background:var(--color-surface-raised);color:var(--color-text);font:500 14px/20px var(--font-sans);text-decoration:none;cursor:pointer;white-space:nowrap;;min-height:36px"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>Copy command</button>
+            <a href="#download" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-border-strong);background:var(--color-surface-raised);color:var(--color-text);font:500 14px/20px var(--font-sans);text-decoration:none;cursor:pointer;white-space:nowrap;;min-height:36px"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>{{ v.zipLabel }}</a>
+          </div>
+        </div>
+        </sc-if>
+      </div>
+      </sc-for>
+    </div>
+  </section>
+</div>
+    <aside aria-label="Install and details" style="position:sticky;top:24px;display:flex;flex-direction:column;gap:24px">
+      
+<section id="install" aria-labelledby="install-h" style="border:1px solid var(--color-border);border-radius:var(--radius-lg);background:var(--color-surface-raised);padding:20px;display:flex;flex-direction:column;gap:16px;background:var(--color-surface-raised)">
+  <h2 id="install-h" style="margin:0;font:600 20px/28px var(--font-sans);">Install</h2>
+  <sc-if value="{{ hasWarnings }}" hint-placeholder-val="{{ true }}">
+    <a href="#warnings" style="display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:var(--radius-md);background:var(--color-warning-surface);color:var(--color-warning);font:500 13px/18px var(--font-sans)"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>Review warnings before installing</a>
+  </sc-if>
+  <div role="tablist" aria-label="Install method" style="display:flex;gap:4px;padding:4px;border-radius:var(--radius-md);background:var(--color-surface);border:1px solid var(--color-border)">
+    <button type="button" role="tab" aria-selected="{{ tabs.prompt.sel }}" onClick="{{ tabs.prompt.set }}" style="{{ tabs.prompt.style }}">Agent prompt</button>
+    <button type="button" role="tab" aria-selected="{{ tabs.command.sel }}" onClick="{{ tabs.command.set }}" style="{{ tabs.command.style }}">Command</button>
+    <button type="button" role="tab" aria-selected="{{ tabs.zip.sel }}" onClick="{{ tabs.zip.set }}" style="{{ tabs.zip.style }}">Download zip</button>
+  </div>
+
+  <sc-if value="{{ tabPrompt }}" hint-placeholder-val="{{ true }}">
+  <div role="tabpanel" aria-label="Agent prompt" style="display:flex;flex-direction:column;gap:12px">
+    <p style="margin:0;font:400 14px/20px var(--font-sans);color:var(--color-text-muted)">Paste this into your AI agent. It reads the instructions, asks before replacing anything, and installs the skill for you.</p>
+    
+<div>
+  <div class="mono-wrap" style="padding:12px;border:1px solid var(--color-border);border-radius:var(--radius-md);background:var(--color-surface);font:400 13px/20px var(--font-mono)">{{ shownText }}</div>
+  <div style="display:flex;align-items:center;gap:8px;margin-top:8px">
+    <button type="button" aria-pressed="{{ revealPressed }}" onClick="{{ toggleReveal }}" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 12px;border-radius:var(--radius-md);border:1px solid transparent;background:transparent;color:var(--color-text);font:500 14px/20px var(--font-sans);text-decoration:none;cursor:pointer;white-space:nowrap;;min-height:36px;padding:0 10px"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>{{ revealLabel }} token</button>
+    <button type="button" onClick="{{ copy }}" disabled="{{ copyDisabled }}" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);background:var(--color-accent);color:var(--color-accent-contrast);font:500 14px/20px var(--font-sans);text-decoration:none;cursor:pointer;white-space:nowrap;;margin-left:auto;min-width:96px"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>{{ copyLabel }}</button>
+  </div>
+  <sc-if value="{{ noAgents }}" hint-placeholder-val="{{ false }}"><p style="margin:6px 0 0;font:400 13px/18px var(--font-sans);color:var(--color-text-muted);;color:var(--color-danger)">Choose at least one agent</p></sc-if>
+</div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ tabCommand }}" hint-placeholder-val="{{ false }}">
+  <div role="tabpanel" aria-label="Command" style="display:flex;flex-direction:column;gap:12px">
+    <fieldset style="margin:0;padding:0;border:0;min-width:0">
+      <legend style="padding:0;margin:0 0 4px;font:500 13px/18px var(--font-sans);color:var(--color-text-muted)">Install for</legend>
+      <div style="display:flex;flex-wrap:wrap;gap:0 16px">
+        <sc-for list="{{ agents }}" as="a" hint-placeholder-count="5">
+          <label style="display:inline-flex;align-items:center;gap:8px;min-height:32px;cursor:pointer;font:400 14px/20px var(--font-sans)"><input type="checkbox" checked="{{ a.checked }}" onChange="{{ a.toggle }}" style="width:16px;height:16px;margin:0;accent-color:var(--color-accent)">{{ a.label }}</label>
+        </sc-for>
+      </div>
+    </fieldset>
+    
+<div>
+  <div class="mono-wrap" style="padding:12px;border:1px solid var(--color-border);border-radius:var(--radius-md);background:var(--color-surface);font:400 13px/20px var(--font-mono)">{{ shownText }}</div>
+  <div style="display:flex;align-items:center;gap:8px;margin-top:8px">
+    <button type="button" aria-pressed="{{ revealPressed }}" onClick="{{ toggleReveal }}" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 12px;border-radius:var(--radius-md);border:1px solid transparent;background:transparent;color:var(--color-text);font:500 14px/20px var(--font-sans);text-decoration:none;cursor:pointer;white-space:nowrap;;min-height:36px;padding:0 10px"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>{{ revealLabel }} token</button>
+    <button type="button" onClick="{{ copy }}" disabled="{{ copyDisabled }}" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);background:var(--color-accent);color:var(--color-accent-contrast);font:500 14px/20px var(--font-sans);text-decoration:none;cursor:pointer;white-space:nowrap;;margin-left:auto;min-width:96px"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>{{ copyLabel }}</button>
+  </div>
+  <sc-if value="{{ noAgents }}" hint-placeholder-val="{{ false }}"><p style="margin:6px 0 0;font:400 13px/18px var(--font-sans);color:var(--color-text-muted);;color:var(--color-danger)">Choose at least one agent</p></sc-if>
+</div>
+    <ul style="margin:0;padding:0 0 0 18px;display:flex;flex-direction:column;gap:4px;font:400 13px/18px var(--font-sans);color:var(--color-text-muted)">
+      <li>Requires Node.js 22.20 or newer.</li>
+      <li>Tested on macOS and Linux.</li>
+      <li>This command skips your agent&rsquo;s review step.</li>
+      <li><code style="font:400 12px/16px var(--font-mono)">npx skills update -g</code> fetches newer versions.</li>
+    </ul>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ tabZip }}" hint-placeholder-val="{{ false }}">
+  <div role="tabpanel" aria-label="Download zip" style="display:flex;flex-direction:column;gap:12px">
+    <p style="margin:0;font:400 14px/20px var(--font-sans);color:var(--color-text-muted)">No terminal needed. Download the zip, then upload it in your app.</p>
+    <a href="#download" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);background:var(--color-accent);color:var(--color-accent-contrast);font:500 14px/20px var(--font-sans);text-decoration:none;cursor:pointer;white-space:nowrap;;width:100%"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>{{ zipLabel }}</a>
+    <div style="display:flex;flex-direction:column;border-top:1px solid var(--color-border)">
+      <a href="#guide-claude-ai" style="display:flex;align-items:center;justify-content:space-between;min-height:44px;border-bottom:1px solid var(--color-border);text-decoration:none;font:500 14px/20px var(--font-sans)">How to upload to claude.ai<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="m9 18 6-6-6-6"/></svg></a>
+      <a href="#guide-claude-desktop" style="display:flex;align-items:center;justify-content:space-between;min-height:44px;border-bottom:1px solid var(--color-border);text-decoration:none;font:500 14px/20px var(--font-sans)">How to upload in Claude Desktop / Cowork<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="m9 18 6-6-6-6"/></svg></a>
+      <a href="#guide-chatgpt" style="display:flex;align-items:center;justify-content:space-between;min-height:44px;text-decoration:none;font:500 14px/20px var(--font-sans)">How to upload to ChatGPT<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="m9 18 6-6-6-6"/></svg></a>
+    </div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ tabHasLink }}" hint-placeholder-val="{{ true }}">
+  <p style="margin:0;display:flex;align-items:flex-start;gap:8px;font:400 13px/18px var(--font-sans);color:var(--color-text-muted)"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:2px"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>This link contains your personal install token. Don&rsquo;t share it. <a href="#me" style="color:var(--color-accent)">Rotate token</a></span></p>
+  </sc-if>
+</section>
+      
+<section aria-label="About this skill" style="display:flex;flex-direction:column;gap:20px">
+  <div style="border:1px solid var(--color-border);border-radius:var(--radius-lg);background:var(--color-surface-raised);padding:20px;display:flex;flex-direction:column;gap:16px">
+    <div>
+      <div style="font:500 12px/16px var(--font-sans);color:var(--color-text-muted);text-transform:uppercase;letter-spacing:0.04em">Owner</div>
+      <div style="display:flex;align-items:center;gap:10px;margin-top:8px">
+        <span aria-hidden="true" style="flex:none;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:var(--radius-full);border:1px solid var(--color-border-strong);background:var(--color-surface);color:var(--color-text);font:600 12px/1 var(--font-sans);letter-spacing:0.02em">{{ ownerInitials }}</span>
+        <div style="min-width:0"><div style="font:500 14px/20px var(--font-sans)">{{ ownerName }}</div><div style="font:400 13px/18px var(--font-sans);color:var(--color-text-muted);overflow-wrap:anywhere">{{ ownerEmail }}</div></div>
+      </div>
+    </div>
+    <div>
+      <div style="font:500 12px/16px var(--font-sans);color:var(--color-text-muted);text-transform:uppercase;letter-spacing:0.04em">Maintainers</div>
+      <sc-if value="{{ noMaintainers }}" hint-placeholder-val="{{ false }}"><div style="margin-top:8px;font:400 14px/20px var(--font-sans);color:var(--color-text-muted)">None</div></sc-if>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">
+        <sc-for list="{{ maintainers }}" as="mt" hint-placeholder-count="2">
+          <div style="display:flex;align-items:center;gap:10px"><span aria-hidden="true" style="flex:none;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:var(--radius-full);border:1px solid var(--color-border-strong);background:var(--color-surface);color:var(--color-text);font:600 12px/1 var(--font-sans);letter-spacing:0.02em">{{ mt.initials }}</span><span style="font:400 14px/20px var(--font-sans)">{{ mt.name }}</span></div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:16px">
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+      <div style="padding:12px;border:1px solid var(--color-border);border-radius:var(--radius-md)"><div style="font:600 20px/28px var(--font-sans)">{{ stars }}</div><div style="font:400 12px/16px var(--font-sans);color:var(--color-text-muted)">Stars</div></div>
+      <div style="padding:12px;border:1px solid var(--color-border);border-radius:var(--radius-md)"><div style="font:600 20px/28px var(--font-sans)">{{ downloads }}</div><div style="font:400 12px/16px var(--font-sans);color:var(--color-text-muted)">Downloads</div></div>
+      <div style="padding:12px;border:1px solid var(--color-border);border-radius:var(--radius-md)"><div style="font:600 20px/28px var(--font-sans)">{{ version }}</div><div style="font:400 12px/16px var(--font-sans);color:var(--color-text-muted)">Latest</div></div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px">
+      <sc-for list="{{ tagList }}" as="t" hint-placeholder-count="3"><span style="display:inline-flex;align-items:center;min-height:24px;padding:0 8px;border-radius:var(--radius-full);border:1px solid var(--color-border);background:var(--color-surface);color:var(--color-text-muted);font:500 12px/16px var(--font-sans);white-space:nowrap;">{{ t.t }}</span></sc-for>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button type="button" aria-pressed="{{ starred }}" onClick="{{ toggleStar }}" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-border-strong);background:var(--color-surface-raised);color:var(--color-text);font:500 14px/20px var(--font-sans);text-decoration:none;cursor:pointer;white-space:nowrap;;flex:1">
+        <sc-if value="{{ starred }}" hint-placeholder-val="{{ false }}"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></sc-if>
+        <sc-if value="{{ notStarred }}" hint-placeholder-val="{{ true }}"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></sc-if>
+        {{ starLabel }}
+      </button>
+      <button type="button" aria-haspopup="dialog" onClick="{{ openReport }}" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-border-strong);background:var(--color-surface-raised);color:var(--color-text);font:500 14px/20px var(--font-sans);text-decoration:none;cursor:pointer;white-space:nowrap;;flex:1"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></svg>Report</button>
+    </div>
+  </div>
+</section>
+    </aside>
+  </div>
+</div>
+</sc-if>
+<sc-if value="{{ isLoading }}" hint-placeholder-val="{{ false }}"><div style="max-width:1280px;margin:0 auto;padding:0 24px">
+<div aria-busy="true" aria-label="Loading skill" style="padding:32px 0">
+  <div class="skel" style="height:16px;width:160px"></div>
+  <div class="skel" style="height:36px;width:320px;margin-top:20px"></div>
+  <div class="skel" style="height:16px;width:140px;margin-top:12px"></div>
+  <div class="skel" style="height:20px;width:100%;max-width:640px;margin-top:20px"></div>
+  <div class="skel" style="height:20px;width:80%;max-width:520px;margin-top:8px"></div>
+  <div style="display:grid;grid-template-columns:minmax(0,1fr) 384px;gap:48px;margin-top:32px">
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <div class="skel" style="height:24px;width:140px"></div>
+      <div class="skel" style="height:16px;width:100%"></div><div class="skel" style="height:16px;width:92%"></div><div class="skel" style="height:16px;width:60%"></div>
+      <div class="skel" style="height:180px;width:100%;margin-top:12px"></div>
+      <div class="skel" style="height:24px;width:100px;margin-top:12px"></div>
+      <div class="skel" style="height:44px;width:100%"></div><div class="skel" style="height:44px;width:100%"></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div class="skel" style="height:24px;width:80px"></div>
+      <div class="skel" style="height:40px;width:100%"></div>
+      <div class="skel" style="height:96px;width:100%"></div>
+      <div class="skel" style="height:40px;width:100%"></div>
+    </div>
+  </div>
+</div></div></sc-if>
+<sc-if value="{{ isNotFound }}" hint-placeholder-val="{{ false }}">
+<div style="max-width:560px;margin:0 auto;padding:120px 24px;text-align:left">
+  <div style="font:500 14px/20px var(--font-sans);color:var(--color-text-muted)">404</div>
+  <h1 style="margin:0;font:600 28px/36px var(--font-sans);letter-spacing:-0.01em;;margin-top:8px">Page not found</h1>
+  <p style="margin:12px 0 24px;color:var(--color-text-muted)">This page doesn&rsquo;t exist, or you don&rsquo;t have access to it.</p>
+  <a href="Main.dc.html" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-border-strong);background:var(--color-surface-raised);color:var(--color-text);font:500 14px/20px var(--font-sans);text-decoration:none;cursor:pointer;white-space:nowrap;">Back to the catalog</a>
+</div></sc-if>
+
+<sc-if value="{{ reportOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;left:0;right:0;top:0;height:900px;z-index:50;display:flex;align-items:center;justify-content:center;background:var(--color-scrim)">
+  <div role="dialog" aria-modal="true" aria-labelledby="report-h" style="width:480px;padding:24px;border:1px solid var(--color-border-strong);border-radius:var(--radius-lg);background:var(--color-surface-raised)">
+    <h2 id="report-h" style="margin:0;font:600 20px/28px var(--font-sans);">Report <span style="font-family:var(--font-mono)">{{ name }}</span></h2>
+    <p style="margin:8px 0 16px;color:var(--color-text-muted);font:400 14px/20px var(--font-sans)">Tell the admins what is wrong. They will look at it and may unpublish the skill.</p>
+    <label for="reason" style="display:block;margin:0 0 6px;font:500 14px/20px var(--font-sans);">Reason (required)</label>
+    <textarea id="reason" rows="4" maxlength="1000" value="{{ reason }}" onChange="{{ setReason }}" style="height:40px;width:100%;padding:0 12px;border:1px solid var(--color-border-strong);border-radius:var(--radius-md);background:var(--color-bg);color:var(--color-text);font:400 14px/20px var(--font-sans);height:112px;padding:10px 12px;resize:vertical"></textarea>
+    <div style="display:flex;justify-content:flex-end;margin-top:4px;font:400 12px/16px var(--font-sans);color:var(--color-text-muted)">{{ reasonCount }}</div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px">
+      <button type="button" onClick="{{ closeReport }}" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-border-strong);background:var(--color-surface-raised);color:var(--color-text);font:500 14px/20px var(--font-sans);text-decoration:none;cursor:pointer;white-space:nowrap;">Cancel</button>
+      <button type="button" onClick="{{ sendReport }}" disabled="{{ reasonInvalid }}" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);background:var(--color-accent);color:var(--color-accent-contrast);font:500 14px/20px var(--font-sans);text-decoration:none;cursor:pointer;white-space:nowrap;">Send report</button>
+    </div>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{ copiedToast }}" hint-placeholder-val="{{ false }}">
+<div role="status" aria-live="polite" style="position:absolute;right:24px;top:812px;width:380px;z-index:60;display:flex;align-items:center;gap:12px;padding:12px 16px;border:1px solid var(--color-border-strong);border-radius:var(--radius-md);background:var(--color-surface-raised);color:var(--color-text);font:500 14px/20px var(--font-sans)">
+  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;color:var(--color-success)"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+  <span style="flex:1;min-width:0">Copied to clipboard</span>
+  
+</div>
+</sc-if>
+
+<sc-if value="{{ failedToast }}" hint-placeholder-val="{{ false }}">
+<div role="alert" aria-live="assertive" style="position:absolute;right:24px;top:812px;width:380px;z-index:60;display:flex;align-items:center;gap:12px;padding:12px 16px;border:1px solid var(--color-border-strong);border-radius:var(--radius-md);background:var(--color-surface-raised);color:var(--color-text);font:500 14px/20px var(--font-sans)">
+  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;color:var(--color-danger)"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+  <span style="flex:1;min-width:0">Couldn&rsquo;t copy. Select the text manually.</span>
+  <button type="button" onClick="{{ closeFailed }}" aria-label="Dismiss" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 12px;border-radius:var(--radius-md);border:1px solid transparent;background:transparent;color:var(--color-text);font:500 14px/20px var(--font-sans);text-decoration:none;cursor:pointer;white-space:nowrap;;padding:0;width:32px;min-height:32px"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+</div>
+</sc-if>
+
+<sc-if value="{{ sentToast }}" hint-placeholder-val="{{ false }}">
+<div role="status" aria-live="polite" style="position:absolute;right:24px;top:812px;width:380px;z-index:60;display:flex;align-items:center;gap:12px;padding:12px 16px;border:1px solid var(--color-border-strong);border-radius:var(--radius-md);background:var(--color-surface-raised);color:var(--color-text);font:500 14px/20px var(--font-sans)">
+  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;color:var(--color-success)"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+  <span style="flex:1;min-width:0">Report sent to admins</span>
+  
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light","section":"Appearance"},"role":{"editor":"enum","options":["member","maintainer","owner","admin"],"default":"member","section":"Viewer"},"state":{"editor":"enum","options":["success","loading","not-found","report-dialog","report-sent"],"default":"success","section":"State"},"skill":{"editor":"enum","options":["figma-diff","deploy-helper","release-notes","estimate-sanity-check"],"default":"figma-diff","section":"Skill"},"installView":{"editor":"enum","options":["agent-prompt","command","command-all-agents","command-no-agents","download-zip","copied","copy-failed"],"default":"agent-prompt","section":"Install panel"},"$preview":{"width":1440,"height":2186}}'>
+const SEG_ON = "flex:1;min-height:32px;padding:0 10px;border:1px solid var(--color-text);border-radius:var(--radius-sm);background:var(--color-text);color:var(--color-bg);font:500 13px/16px var(--font-sans);cursor:pointer;";
+const SEG_OFF = "flex:1;min-height:32px;padding:0 10px;border:1px solid var(--color-border-strong);border-radius:var(--radius-sm);background:var(--color-bg);color:var(--color-text);font:500 13px/16px var(--font-sans);cursor:pointer;";
+const CHIP_ON = "display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px;border-radius:var(--radius-full);border:1px solid var(--color-text);background:var(--color-text);color:var(--color-bg);font:500 13px/16px var(--font-sans);white-space:nowrap;cursor:pointer;";
+const CHIP_OFF = "display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px;border-radius:var(--radius-full);border:1px solid var(--color-border-strong);background:var(--color-bg);color:var(--color-text);font:500 13px/16px var(--font-sans);white-space:nowrap;cursor:pointer;";
+const TAB_ON = "flex:1;min-height:36px;padding:0 8px;border:1px solid var(--color-border-strong);border-radius:var(--radius-sm);background:var(--color-surface-raised);color:var(--color-text);font:600 13px/16px var(--font-sans);cursor:pointer;white-space:nowrap;";
+const TAB_OFF = "flex:1;min-height:36px;padding:0 8px;border:1px solid transparent;border-radius:var(--radius-sm);background:transparent;color:var(--color-text-muted);font:500 13px/16px var(--font-sans);cursor:pointer;white-space:nowrap;";
+const APP = "https://skills.infinum.com";
+const TOKEN = "Xk3J9qT2mV7vLw0pRz8NcYb5HdUe1AfGs4oXiVt6WnM";
+const MASK = '\u2022\u2022\u2022\u2022\u2022\u2022';
+const DETAIL = {"figma-diff":{"name":"figma-diff","skillIndex":"figma-diff","owner":"iva","maintainers":["luka","maja"],"usage":[{"kind":"p","text":"Share a Figma frame link and the URL of the running screen. The skill opens both, compares spacing, type, color and component usage, and lists each difference as a short, fixable item."},{"kind":"li","text":"Works best on one screen at a time."},{"kind":"li","text":"Needs the Figma MCP server connected in your agent."},{"kind":"li","text":"Run it before design QA, not after."}],"badge":false,"warnings":[{"rule":"Pre-approved shell","where":"SKILL.md:4","text":"`allowed-tools` pre-approves bash, so the agent can run shell commands without asking.","snippet":"allowed-tools: Bash(npx playwright:*), Read, Grep"}],"body":[{"kind":"h","text":"When to use"},{"kind":"p","text":"Use this skill when a screen has been built and you need to know how far it is from the Figma design."},{"kind":"h","text":"Steps"},{"kind":"li","text":"Read the Figma frame with the Figma MCP server and note layout, spacing, type styles and colors."},{"kind":"li","text":"Open the running screen with Playwright at the same width as the frame."},{"kind":"li","text":"Compare element by element and group differences by severity."},{"kind":"li","text":"Output one line per difference: where, expected, actual, suggested fix."},{"kind":"h","text":"Output format"},{"kind":"code","text":"[spacing] Card gap is 16px, design says 24px (components/Card.tsx:42)"}],"frontmatter":[["name","figma-diff"],["description","Compare a Figma frame with the implemented screen and list every visual difference with a suggested fix."],["allowed-tools","Bash(npx playwright:*), Read, Grep"],["license","MIT"]],"files":[{"path":"SKILL.md","size":"3.1 KB","text":true},{"path":"references/severity-guide.md","size":"1.4 KB","text":true},{"path":"references/output-examples.md","size":"2.2 KB","text":true}],"versions":[{"v":4,"date":"1 Dec 2026","publisher":"Iva Babić","changelog":"Group differences by severity and add a spacing-only mode."},{"v":3,"date":"14 Nov 2026","publisher":"Luka Perić","changelog":"Handle auto-layout frames with hidden layers."},{"v":2,"date":"3 Oct 2026","publisher":"Iva Babić","changelog":"Add Playwright screenshots to the output."},{"v":1,"date":"5 Aug 2026","publisher":"Iva Babić","changelog":"First version."}],"zipSize":"8 KB","description":"Compare a Figma frame with the implemented screen and list every visual difference with a suggested fix.","tags":["design","frontend","figma"],"stars":48,"downloads":312,"version":4,"rel":"2 days ago","abs":"1 Dec 2026","ownerName":"Iva Babić","ownerEmail":"iva.babic@infinum.com","ownerInitials":"IB","maintainerList":[{"name":"Luka Perić","initials":"LP"},{"name":"Maja Knežević","initials":"MK"}],"versionCount":4},"deploy-helper":{"name":"deploy-helper","skillIndex":"deploy-helper","owner":"tomislav","maintainers":["nikola"],"usage":[{"kind":"p","text":"Tell the agent which service you are deploying and to which environment. It lists the pre-checks, runs the steps one at a time and waits for your confirmation between them."}],"badge":true,"claudeReason":"Uses vendor-only frontmatter keys: allowed-tools, hooks.","warnings":[{"rule":"Hidden Unicode","where":"scripts/rollback.sh:14","text":"The file contains a zero-width space (U+200B) that is invisible in most editors.","snippet":"kubectl rollout undo deploy/api[U+200B] --to-revision=3"},{"rule":"Pipe to shell","where":"SKILL.md:31","text":"Downloads a script and pipes it straight into a shell.","snippet":"curl -fsSL https://example.internal/setup | sh"},{"rule":"Pre-approved shell","where":"SKILL.md:4","text":"`allowed-tools` pre-approves bash, so the agent can run shell commands without asking.","snippet":"allowed-tools: Bash, Read"},{"rule":"Frontmatter hooks","where":"SKILL.md:6","text":"The `hooks` key makes Claude Code run commands on events.","snippet":"hooks: { PostToolUse: [...] }"},{"rule":"Large body","where":"SKILL.md","text":"SKILL.md is estimated at 6,400 tokens. Agents load it whole, so it uses a lot of context.","snippet":"25,600 characters ÷ 4"}],"body":[{"kind":"h","text":"Before you start"},{"kind":"p","text":"Confirm the target environment and that the pipeline is green on the commit you are about to deploy."},{"kind":"h","text":"Steps"},{"kind":"li","text":"Run the pre-checks in scripts/precheck.sh and stop on any failure."},{"kind":"li","text":"Apply database migrations and wait for them to finish."},{"kind":"li","text":"Roll out to 10% of traffic and verify the health dashboard."},{"kind":"li","text":"Continue to 100% or run scripts/rollback.sh."}],"frontmatter":[["name","deploy-helper"],["description","Walk a deploy step by step: pre-checks, migration, rollout and verification, with rollback commands ready."],["allowed-tools","Bash, Read"],["hooks","{ PostToolUse: [ … ] }"],["model","sonnet"]],"files":[{"path":"SKILL.md","size":"25.6 KB","text":true},{"path":"scripts/precheck.sh","size":"1.8 KB","text":true},{"path":"scripts/rollback.sh","size":"0.9 KB","text":true},{"path":"assets/rollout-diagram.png","size":"184 KB","text":false}],"versions":[{"v":4,"date":"1 Dec 2026","publisher":"Tomislav Jurić","changelog":"Add rollback script and pre-check for pending migrations."},{"v":3,"date":"18 Nov 2026","publisher":"Tomislav Jurić","changelog":"Split rollout into 10% and 100% steps."},{"v":2,"date":"5 Nov 2026","publisher":"Nikola Matić","changelog":"Add verification checklist."},{"v":1,"date":"24 Oct 2026","publisher":"Tomislav Jurić","changelog":"First version."}],"zipSize":"171 KB","description":"Walk a deploy step by step: pre-checks, migration, rollout and verification, with rollback commands ready.","tags":["backend","management"],"stars":8,"downloads":47,"version":4,"rel":"2 days ago","abs":"1 Dec 2026","ownerName":"Tomislav Jurić","ownerEmail":"tomislav.juric@infinum.com","ownerInitials":"TJ","maintainerList":[{"name":"Nikola Matić","initials":"NM"}],"versionCount":4},"release-notes":{"name":"release-notes","skillIndex":"release-notes","owner":"ana","maintainers":["petra"],"usage":[{"kind":"p","text":"Point the agent at a release tag or a date range. It reads merged pull requests, groups them and drafts the notes in the voice from the style guide."},{"kind":"li","text":"Add `breaking` or `customer-facing` labels to pull requests for better grouping."},{"kind":"li","text":"Review the draft: the skill never publishes anything."}],"badge":false,"warnings":[],"body":[{"kind":"h","text":"Output"},{"kind":"p","text":"A Markdown file with three sections: New, Improved and Fixed. Breaking changes get their own section at the top."},{"kind":"h","text":"Style"},{"kind":"li","text":"Write for customers, not engineers."},{"kind":"li","text":"One sentence per change, present tense."}],"frontmatter":[["name","release-notes"],["description","Write customer-facing release notes from merged pull requests, grouped by feature, fix and breaking change."],["license","MIT"]],"files":[{"path":"SKILL.md","size":"2.4 KB","text":true},{"path":"references/style-guide.md","size":"1.9 KB","text":true}],"versions":[{"v":10,"date":"2 Dec 2026","publisher":"Ana Horvat","changelog":"Support monorepos: group notes by package."},{"v":9,"date":"24 Nov 2026","publisher":"Petra Novak","changelog":"Skip dependency bumps by default."},{"v":8,"date":"16 Nov 2026","publisher":"Ana Horvat","changelog":"Add a breaking-changes section."},{"v":7,"date":"31 Oct 2026","publisher":"Ana Horvat","changelog":"Read pull request labels."},{"v":6,"date":"15 Oct 2026","publisher":"Petra Novak","changelog":"Fix wrong grouping for squash merges."},{"v":5,"date":"23 Sep 2026","publisher":"Ana Horvat","changelog":"Add style guide reference."},{"v":4,"date":"29 Aug 2026","publisher":"Ana Horvat","changelog":"Support date ranges."},{"v":3,"date":"26 Jul 2026","publisher":"Petra Novak","changelog":"Shorter default output."},{"v":2,"date":"18 Jun 2026","publisher":"Ana Horvat","changelog":"Group by feature, fix and change."},{"v":1,"date":"17 May 2026","publisher":"Ana Horvat","changelog":"First version."}],"zipSize":"5 KB","description":"Write customer-facing release notes from merged pull requests, grouped by feature, fix and breaking change.","tags":["pm","frontend","release"],"stars":52,"downloads":341,"version":10,"rel":"yesterday","abs":"2 Dec 2026","ownerName":"Ana Horvat","ownerEmail":"ana.horvat@infinum.com","ownerInitials":"AH","maintainerList":[{"name":"Petra Novak","initials":"PN"}],"versionCount":10},"estimate-sanity-check":{"name":"estimate-sanity-check","skillIndex":"estimate-sanity-check","owner":"sara","maintainers":[],"usage":null,"badge":false,"warnings":[],"body":[{"kind":"h","text":"What it does"},{"kind":"p","text":"Reads a delivery estimate and compares it with similar past work in the repository history."},{"kind":"h","text":"Steps"},{"kind":"li","text":"List the assumptions behind the estimate."},{"kind":"li","text":"Find comparable work and note how long it took."},{"kind":"li","text":"Flag the three assumptions most likely to break."}],"frontmatter":[["name","estimate-sanity-check"],["description","Sanity-check a delivery estimate against similar past work and flag the assumptions most likely to break."]],"files":[{"path":"SKILL.md","size":"1.6 KB","text":true}],"versions":[{"v":1,"date":"3 Nov 2026","publisher":"Sara Vuković","changelog":"First version."}],"zipSize":"2 KB","description":"Sanity-check a delivery estimate against similar past work and flag the assumptions most likely to break.","tags":["po","pm"],"stars":9,"downloads":41,"version":1,"rel":"1 month ago","abs":"3 Nov 2026","ownerName":"Sara Vuković","ownerEmail":"sara.vukovic@infinum.com","ownerInitials":"SV","maintainerList":[],"versionCount":1}};
+const DEFAULT_STARRED = ['figma-diff', 'release-notes'];
+const AGENTS = [
+  { id: 'claude-code', label: 'Claude Code' },
+  { id: 'cursor', label: 'Cursor' },
+  { id: 'codex', label: 'Codex' },
+  { id: 'gemini-cli', label: 'Gemini CLI' },
+  { id: 'github-copilot', label: 'GitHub Copilot' },
+];
+const KEYS = ['menu', 'themeChoice', 'tab', 'agents', 'copied', 'failed', 'reveal', 'openVersion', 'report', 'reason', 'sent', 'starred'];
+const SAMPLE_REASON = 'The usage notes tell people to paste their API key into the prompt.';
+
+class Component extends DCLogic {
+
+  _live(key) { const s = this.state || {}; return s._for === key ? s : {}; }
+  _upd(key, o) {
+    const clear = {};
+    KEYS.forEach((k) => { clear[k] = undefined; });
+    this.setState(Object.assign(clear, this._live(key), o, { _for: key }));
+  }
+  _top(p, key, live, menuKeys) {
+    const role = p.role || 'member';
+    const menuOpen = live.menu !== undefined ? live.menu : menuKeys.indexOf(key) >= 0;
+    const choice = live.themeChoice || 'system';
+    const theme = choice === 'system' ? (p.theme || 'light') : choice;
+    const seg = (v) => ({
+      pressed: choice === v,
+      style: choice === v ? SEG_ON : SEG_OFF,
+      set: () => this._upd(key, { themeChoice: v }),
+    });
+    return {
+      theme: theme,
+      menuOpen: menuOpen,
+      toggleMenu: () => this._upd(key, { menu: !menuOpen }),
+      showAdmin: role === 'admin',
+      themeSystem: seg('system'),
+      themeLight: seg('light'),
+      themeDark: seg('dark'),
+    };
+  }
+
+  renderVals() {
+    const p = this.props;
+    const st = p.state || 'success';
+    const iv = p.installView || 'agent-prompt';
+    const skillKey = p.skill || 'figma-diff';
+    const key0 = st + ':' + iv + ':' + skillKey;
+    const live = this._live(key0);
+    const top = this._top(p, key0, live, []);
+    const role = p.role || 'member';
+    const d = DETAIL[skillKey] || DETAIL['figma-diff'];
+
+    const tab = live.tab || (iv.indexOf('command') === 0 ? 'command' : iv === 'download-zip' ? 'zip' : 'prompt');
+    const agents = live.agents || (iv === 'command-all-agents' ? AGENTS.map((a) => a.id) : iv === 'command-no-agents' ? [] : ['claude-code', 'cursor']);
+    const copied = live.copied !== undefined ? live.copied : iv === 'copied';
+    const failed = live.failed !== undefined ? live.failed : iv === 'copy-failed';
+    const reveal = !!live.reveal;
+    const report = live.report !== undefined ? live.report : st === 'report-dialog';
+    const reason = live.reason !== undefined ? live.reason : (st === 'report-dialog' ? SAMPLE_REASON : '');
+    const sent = live.sent !== undefined ? live.sent : st === 'report-sent';
+    const openVersion = live.openVersion !== undefined ? live.openVersion : 0;
+    const starredNow = live.starred !== undefined ? live.starred : DEFAULT_STARRED.indexOf(d.name) >= 0;
+    const starBase = d.stars - (DEFAULT_STARRED.indexOf(d.name) >= 0 ? 1 : 0);
+
+    const urlFull = APP + '/dl/' + d.name + '/latest/' + TOKEN + '.zip';
+    const urlMasked = APP + '/dl/' + d.name + '/latest/' + MASK + '.zip';
+    const flags = agents.length ? AGENTS.filter((a) => agents.indexOf(a.id) >= 0).map((a) => ' -a ' + a.id).join('') : '';
+    const promptFull = 'Follow ' + APP + '/install.md to install the skill "' + d.name + '" from ' + urlFull;
+    const promptMasked = 'Follow ' + APP + '/install.md to install the skill "' + d.name + '" from ' + urlMasked;
+    const cmdFull = 'npx skills add "' + urlFull + '" -g' + flags;
+    const cmdMasked = 'npx skills add "' + urlMasked + '" -g' + flags;
+
+    const copyNow = (text) => () => {
+      try { if (typeof navigator !== 'undefined' && navigator.clipboard) Promise.resolve(navigator.clipboard.writeText(text)).catch(function () {}); } catch (e) { /* mock */ }
+      this._upd(key0, { copied: true, failed: false });
+      clearTimeout(this._t);
+      this._t = setTimeout(() => this._upd(key0, { copied: false }), 2000);
+    };
+    const tabSet = (t) => () => this._upd(key0, { tab: t, copied: false, failed: false });
+    const tabObj = (t) => ({ sel: tab === t, style: tab === t ? TAB_ON : TAB_OFF, set: tabSet(t) });
+    const toggleAgent = (id) => () => {
+      const next = agents.indexOf(id) >= 0 ? agents.filter((x) => x !== id) : agents.concat([id]);
+      this._upd(key0, { agents: next });
+    };
+    const noAgents = tab === 'command' && agents.length === 0;
+
+    const strip = (s) => String(s).replace(/`/g, '');
+    const versions = d.versions.map((v, i) => ({
+      v: 'v' + v.v,
+      date: v.date,
+      publisher: v.publisher,
+      changelog: v.changelog,
+      open: openVersion === i,
+      expanded: openVersion === i,
+      toggle: () => this._upd(key0, { openVersion: openVersion === i ? -1 : i }),
+      pinned: 'npx skills add "' + APP + '/dl/' + d.name + '/' + v.v + '/' + (reveal ? TOKEN : MASK) + '.zip" -g -a claude-code -a cursor',
+      copyPinned: copyNow('npx skills add "' + APP + '/dl/' + d.name + '/' + v.v + '/' + TOKEN + '.zip" -g -a claude-code -a cursor'),
+      zipLabel: 'Download zip (' + 'v' + v.v + ')',
+    }));
+    const blocks = (arr) => (arr || []).map((b) => ({ isH: b.kind === 'h', isP: b.kind === 'p', isLi: b.kind === 'li', isCode: b.kind === 'code', text: strip(b.text) }));
+    const nWarn = d.warnings.length;
+    const reasonLen = reason.length;
+
+    return Object.assign({}, top, {
+      isLoading: st === 'loading',
+      isNotFound: st === 'not-found',
+      isPage: st !== 'loading' && st !== 'not-found',
+      name: d.name,
+      description: d.description,
+      version: 'v' + d.version,
+      dateAbs: d.abs,
+      dateRel: d.rel,
+      zipLabel: 'Download zip (v' + d.version + ', ' + d.zipSize + ')',
+      tagList: d.tags.map((t) => ({ t: t })),
+      badge: d.badge,
+      badgeReason: d.claudeReason || '',
+      hasWarnings: nWarn > 0,
+      warningsLabel: nWarn + (nWarn === 1 ? ' warning' : ' warnings'),
+      warnings: d.warnings.map((w) => ({ rule: w.rule, where: w.where, text: strip(w.text), snippet: w.snippet })),
+      hasUsage: !!d.usage,
+      noUsage: !d.usage,
+      usage: blocks(d.usage),
+      body: blocks(d.body),
+      frontmatter: d.frontmatter.map((r) => ({ k: r[0], v: r[1] })),
+      files: d.files.map((f) => ({ path: f.path, size: f.size, isText: f.text, isBinary: !f.text })),
+      fileCount: d.files.length + (d.files.length === 1 ? ' file' : ' files'),
+      versions: versions,
+      versionCount: d.versions.length + (d.versions.length === 1 ? ' version' : ' versions'),
+      ownerName: d.ownerName,
+      ownerEmail: d.ownerEmail,
+      ownerInitials: d.ownerInitials,
+      hasMaintainers: d.maintainerList.length > 0,
+      noMaintainers: d.maintainerList.length === 0,
+      maintainers: d.maintainerList,
+      stars: starBase + (starredNow ? 1 : 0),
+      starred: starredNow,
+      notStarred: !starredNow,
+      starLabel: starredNow ? 'Starred' : 'Star',
+      toggleStar: () => this._upd(key0, { starred: !starredNow }),
+      downloads: d.downloads,
+      showPublishVersion: role === 'owner' || role === 'maintainer',
+      showSettings: role === 'owner' || role === 'admin',
+      showActions: role !== 'member',
+      // install panel
+      tabs: { prompt: tabObj('prompt'), command: tabObj('command'), zip: tabObj('zip') },
+      tabPrompt: tab === 'prompt',
+      tabCommand: tab === 'command',
+      tabZip: tab === 'zip',
+      tabHasLink: tab !== 'zip',
+      shownText: tab === 'command' ? (reveal ? cmdFull : cmdMasked) : (reveal ? promptFull : promptMasked),
+      revealLabel: reveal ? 'Hide' : 'Show',
+      revealPressed: reveal,
+      toggleReveal: () => this._upd(key0, { reveal: !reveal }),
+      copyLabel: copied ? 'Copied' : 'Copy',
+      copyDisabled: noAgents,
+      noAgents: noAgents,
+      copy: copyNow(tab === 'command' ? cmdFull : promptFull),
+      agents: AGENTS.map((a) => ({ label: a.label, checked: agents.indexOf(a.id) >= 0, toggle: toggleAgent(a.id) })),
+      copiedToast: copied,
+      failedToast: failed,
+      closeFailed: () => this._upd(key0, { failed: false }),
+      // report
+      reportOpen: report,
+      openReport: () => this._upd(key0, { report: true }),
+      closeReport: () => this._upd(key0, { report: false }),
+      reason: reason,
+      setReason: (e) => this._upd(key0, { reason: e.target.value.slice(0, 1000) }),
+      reasonCount: reasonLen + ' / 1000',
+      reasonInvalid: reasonLen === 0,
+      sendReport: () => this._upd(key0, { report: false, reason: '', sent: true }),
+      sentToast: sent,
+    });
+  }
+}
+</script>
+</body>
+</html>
