@@ -1,18 +1,15 @@
 import { APP, TOKEN, DETAIL } from '../data.mjs';
+import { SYNC_LOGIC } from '../sync.mjs';
 import {
-  S, icon, avatar, sourceBadge, topBar, mobileMenuSheet, toast, shell, rootOpen,
-  themeProp, roleProp, stateProp, BASE_METHODS, BASE_CONSTS,
+  S, icon, avatar, sourceBadge, topBar, mobileMenuSheet, toast, shell, rootOpen, dialog,
+  LINKS, boardFile, themeProp, roleProp, stateProp, BASE_METHODS, BASE_CONSTS, COPY_METHOD,
 } from '../lib.mjs';
-
-const LINKS = (m) => ({
-  home: 'Main.dc.html',
-  publish: m ? 'Publish-Mobile.dc.html' : 'Publish-Desktop.dc.html',
-});
 
 const TAB_ON = 'flex:1;min-height:36px;padding:0 8px;border:1px solid var(--color-border-strong);border-radius:var(--radius-sm);background:var(--color-surface-raised);color:var(--color-text);font:600 13px/16px var(--font-sans);cursor:pointer;white-space:nowrap;';
 const TAB_OFF = 'flex:1;min-height:36px;padding:0 8px;border:1px solid transparent;border-radius:var(--radius-sm);background:transparent;color:var(--color-text-muted);font:500 13px/16px var(--font-sans);cursor:pointer;white-space:nowrap;';
 
 const LOGIC = () => `${BASE_CONSTS}
+${SYNC_LOGIC}
 const TAB_ON = ${JSON.stringify(TAB_ON)};
 const TAB_OFF = ${JSON.stringify(TAB_OFF)};
 const APP = ${JSON.stringify(APP)};
@@ -27,18 +24,12 @@ const AGENTS = [
   { id: 'gemini-cli', label: 'Gemini CLI' },
   { id: 'github-copilot', label: 'GitHub Copilot' },
 ];
-const KEYS = ['menu', 'themeChoice', 'tab', 'agents', 'copied', 'failed', 'reveal', 'openVersion', 'report', 'reason', 'sent', 'starred', 'syncLeft', 'syncToast'];
-// Sync status callout copy (brief section 6, AC-SYNC-5). {sha} {reason} {v} are filled in below.
-const SYNC_STATUS = {
-  blocked: { title: 'Sync blocked', text: 'The upstream change {sha} was not published: {reason}.', after: 'The daily sync tries again after the folder changes upstream. Sync now tries again right away.' },
-  source_missing: { title: 'Source missing', text: 'The skill folder or its repository is no longer on GitHub.', after: 'Syncing resumes if the folder comes back.' },
-  license_changed: { title: 'License changed', text: 'The upstream license is no longer one of the allowed licenses, so new versions are not published.', after: 'Once the license is allowed again, the next upstream change or Sync now resumes syncing.' },
-  owner_inactive: { title: 'Sync paused', text: 'The owner\u2019s account is disabled, so new upstream versions are not published.', after: 'Syncing resumes when the owner is active again or an admin transfers ownership.' },
-};
+const KEYS = ['menu', 'themeChoice', 'tab', 'agents', 'copied', 'failed', 'reveal', 'openVersion', 'report', 'reason', 'sent', 'starred', 'syncLeft', 'syncRequested'];
 const SAMPLE_REASON = 'The usage notes tell people to paste their API key into the prompt.';
 
 class Component extends DCLogic {
 ${BASE_METHODS}
+${COPY_METHOD}
   renderVals() {
     const p = this.props;
     const st = p.state || 'success';
@@ -70,12 +61,6 @@ ${BASE_METHODS}
     const cmdFull = 'npx skills add "' + urlFull + '" -g' + flags;
     const cmdMasked = 'npx skills add "' + urlMasked + '" -g' + flags;
 
-    const copyNow = (text) => () => {
-      try { if (typeof navigator !== 'undefined' && navigator.clipboard) Promise.resolve(navigator.clipboard.writeText(text)).catch(function () {}); } catch (e) { /* mock */ }
-      this._upd(key0, { copied: true, failed: false });
-      clearTimeout(this._t);
-      this._t = setTimeout(() => this._upd(key0, { copied: false }), 2000);
-    };
     const tabSet = (t) => () => this._upd(key0, { tab: t, copied: false, failed: false });
     const tabObj = (t) => ({ sel: tab === t, style: tab === t ? TAB_ON : TAB_OFF, set: tabSet(t) });
     const toggleAgent = (id) => () => {
@@ -94,7 +79,7 @@ ${BASE_METHODS}
       expanded: openVersion === i,
       toggle: () => this._upd(key0, { openVersion: openVersion === i ? -1 : i }),
       pinned: 'npx skills add "' + APP + '/dl/' + d.name + '/' + v.v + '/' + (reveal ? TOKEN : MASK) + '.zip" -g -a claude-code -a cursor',
-      copyPinned: copyNow('npx skills add "' + APP + '/dl/' + d.name + '/' + v.v + '/' + TOKEN + '.zip" -g -a claude-code -a cursor'),
+      copyPinned: this._copy(key0, 'npx skills add "' + APP + '/dl/' + d.name + '/' + v.v + '/' + TOKEN + '.zip" -g -a claude-code -a cursor'),
       zipLabel: 'Download zip (' + 'v' + v.v + ')',
       hasCommit: !!v.sha,
       sha: v.sha || '',
@@ -110,14 +95,8 @@ ${BASE_METHODS}
     const sync = d.sync || null;
     const isSynced = !!src;
     const status = sync ? sync.status : 'ok';
-    const st0 = SYNC_STATUS[status];
-    const syncLeft = live.syncLeft !== undefined ? live.syncLeft : 4;
-    const callout = st0 ? {
-      title: st0.title,
-      text: st0.text.replace('{sha}', sync.blockedSha || '').replace('{reason}', sync.reason || ''),
-      lastGood: 'v' + d.version + ' is the last good version and is still installable. ' + st0.after,
-      checked: 'Last checked ' + sync.checkedRel + '.',
-    } : { title: '', text: '', lastGood: '', checked: '' };
+    const syncLeft = live.syncLeft !== undefined ? live.syncLeft : SYNC.limit - SYNC.usedToday;
+    const callout = Object.assign(syncCallout(sync, d.version), { checked: sync && sync.status !== 'ok' ? 'Last checked ' + sync.checkedRel + '.' : '' });
 
     return Object.assign({}, top, {
       isLoading: st === 'loading',
@@ -172,10 +151,10 @@ ${BASE_METHODS}
       showSyncNow: (role === 'owner' || role === 'admin') && status !== 'owner_inactive',
       showTransfer: role === 'admin' && status === 'owner_inactive',
       syncNowDisabled: syncLeft <= 0,
-      syncNowLeft: syncLeft + ' of 5 left today',
-      syncNow: () => this._upd(key0, { syncLeft: Math.max(0, syncLeft - 1), syncToast: true }),
-      syncToast: !!live.syncToast,
-      syncToastText: src ? 'Checking ' + src.repo + ' for changes to ' + d.name : '',
+      syncNowLeft: syncLeftLabel(syncLeft),
+      syncNow: () => this._upd(key0, { syncLeft: Math.max(0, syncLeft - 1), syncRequested: true }),
+      syncToast: !!live.syncRequested,
+      syncToastText: src ? syncCheckingText(src.repo, d.name) : '',
       // install panel
       tabs: { prompt: tabObj('prompt'), command: tabObj('command'), zip: tabObj('zip') },
       tabPrompt: tab === 'prompt',
@@ -189,7 +168,7 @@ ${BASE_METHODS}
       copyLabel: copied ? 'Copied' : 'Copy',
       copyDisabled: noAgents,
       noAgents: noAgents,
-      copy: copyNow(tab === 'command' ? cmdFull : promptFull),
+      copy: this._copy(key0, tab === 'command' ? cmdFull : promptFull),
       agents: AGENTS.map((a) => ({ label: a.label, checked: agents.indexOf(a.id) >= 0, toggle: toggleAgent(a.id) })),
       copiedToast: copied,
       failedToast: failed,
@@ -241,7 +220,7 @@ const headerBlock = (m) => `
     <sc-if value="{{ showActions }}" hint-placeholder-val="{{ false }}">
     <div style="display:flex;flex-wrap:wrap;gap:8px;${m ? '' : 'flex:none'}">
       <sc-if value="{{ showPublishVersion }}" hint-placeholder-val="{{ false }}"><a href="${m ? 'PublishVersion-Mobile.dc.html' : 'PublishVersion-Desktop.dc.html'}" style="${S.btnPrimary}">${icon('upload', 16)}Publish new version</a></sc-if>
-      <sc-if value="{{ showSettings }}" hint-placeholder-val="{{ false }}"><a href="${m ? 'SettingsSync-Mobile.dc.html' : 'SettingsSync-Desktop.dc.html'}" style="${S.btn}">Settings</a></sc-if>
+      <sc-if value="{{ showSettings }}" hint-placeholder-val="{{ false }}"><a href="${boardFile('SettingsSync', m)}" style="${S.btn}">Settings</a></sc-if>
     </div>
     </sc-if>
   </div>
@@ -263,7 +242,7 @@ const headerBlock = (m) => `
     </div>
     </sc-if>
     <sc-if value="{{ showTransfer }}" hint-placeholder-val="{{ false }}">
-    <div style="flex:none;${m ? 'padding-left:28px' : ''}"><a href="${m ? 'SettingsSync-Mobile.dc.html' : 'SettingsSync-Desktop.dc.html'}" style="${S.btn};min-height:36px">Transfer ownership</a></div>
+    <div style="flex:none;${m ? 'padding-left:28px' : ''}"><a href="${boardFile('SettingsSync', m)}" style="${S.btn};min-height:36px">Transfer ownership</a></div>
     </sc-if>
   </div>
   </sc-if>
@@ -508,11 +487,7 @@ const notFound = (m) => `
   <a href="Main.dc.html" style="${S.btn}">Back to the catalog</a>
 </div>`;
 
-const reportDialog = (m) => `
-<sc-if value="{{ reportOpen }}" hint-placeholder-val="{{ false }}">
-<div style="position:absolute;left:0;right:0;top:0;height:${m ? 844 : 900}px;z-index:50;display:flex;align-items:${m ? 'flex-end' : 'center'};justify-content:center;background:var(--color-scrim)">
-  <div role="dialog" aria-modal="true" aria-labelledby="report-h" style="width:${m ? '100%' : '480px'};padding:24px;border:1px solid var(--color-border-strong);border-radius:${m ? '16px 16px 0 0' : 'var(--radius-lg)'};background:var(--color-surface-raised)">
-    <h2 id="report-h" style="${S.h2}">Report <span style="font-family:var(--font-mono)">{{ name }}</span></h2>
+const reportDialog = (m) => dialog(m, 'reportOpen', 'report-h', `<h2 id="report-h" style="${S.h2}">Report <span style="font-family:var(--font-mono)">{{ name }}</span></h2>
     <p style="margin:8px 0 16px;color:var(--color-text-muted);font:400 14px/20px var(--font-sans)">Tell the admins what is wrong. They will look at it and may unpublish the skill.</p>
     <label for="reason" style="${S.label}">Reason (required)</label>
     <textarea id="reason" rows="4" maxlength="1000" value="{{ reason }}" onChange="{{ setReason }}" style="${S.input}height:112px;padding:10px 12px;resize:vertical"></textarea>
@@ -520,10 +495,7 @@ const reportDialog = (m) => `
     <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px">
       <button type="button" onClick="{{ closeReport }}" style="${S.btn}">Cancel</button>
       <button type="button" onClick="{{ sendReport }}" disabled="{{ reasonInvalid }}" style="${S.btnPrimary}">Send report</button>
-    </div>
-  </div>
-</div>
-</sc-if>`;
+    </div>`);
 
 const body = (m) => `
 ${rootOpen(`min-height:${m ? 844 : 900}px`)}

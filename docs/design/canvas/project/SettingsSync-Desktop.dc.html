@@ -131,7 +131,7 @@ button:disabled{opacity:0.5;cursor:not-allowed}
         <p style="margin:4px 0 12px;font:400 14px/20px var(--font-sans);color:var(--color-text-muted)">Check GitHub for changes now instead of waiting for the daily sync.</p>
         <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px">
           <button type="button" onClick="{{ syncNow }}" disabled="{{ usedUp }}" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-border-strong);background:var(--color-surface-raised);color:var(--color-text);font:500 14px/20px var(--font-sans);text-decoration:none;cursor:pointer;white-space:nowrap;"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>Sync now</button>
-          <span style="font:400 13px/18px var(--font-sans);color:var(--color-text-muted)">{{ left }}</span>
+          <span style="font:400 13px/18px var(--font-sans);color:var(--color-text-muted)">{{ leftLabel }}</span>
         </div>
         <sc-if value="{{ usedUp }}" hint-placeholder-val="{{ false }}"><p style="margin:6px 0 0;font:400 13px/18px var(--font-sans);color:var(--color-text-muted);">You can sync again after 00:00 UTC.</p></sc-if>
       </div>
@@ -191,9 +191,22 @@ const SEG_ON = "flex:1;min-height:32px;padding:0 10px;border:1px solid var(--col
 const SEG_OFF = "flex:1;min-height:32px;padding:0 10px;border:1px solid var(--color-border-strong);border-radius:var(--radius-sm);background:var(--color-bg);color:var(--color-text);font:500 13px/16px var(--font-sans);cursor:pointer;";
 const CHIP_ON = "display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px;border-radius:var(--radius-full);border:1px solid var(--color-text);background:var(--color-text);color:var(--color-bg);font:500 13px/16px var(--font-sans);white-space:nowrap;cursor:pointer;";
 const CHIP_OFF = "display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px;border-radius:var(--radius-full);border:1px solid var(--color-border-strong);background:var(--color-bg);color:var(--color-text);font:500 13px/16px var(--font-sans);white-space:nowrap;cursor:pointer;";
+const SYNC = {"limit":5,"usedToday":1,"status":{"blocked":{"title":"Sync blocked","text":"The upstream change {sha} was not published: {reason}.","after":"The daily sync tries again after the folder changes upstream. Sync now tries again right away."},"source_missing":{"title":"Source missing","text":"The skill folder or its repository is no longer on GitHub.","after":"Syncing resumes if the folder comes back."},"license_changed":{"title":"License changed","text":"The upstream license is no longer one of the allowed licenses, so new versions are not published.","after":"Once the license is allowed again, the next upstream change or Sync now resumes syncing."},"owner_inactive":{"title":"Sync paused","text":"The owner’s account is disabled, so new upstream versions are not published.","after":"Syncing resumes when the owner is active again or an admin transfers ownership."}}};
+const syncLeftLabel = (n) => n + ' of ' + SYNC.limit + ' left today';
+const syncCheckingText = (repo, name) => 'Checking ' + repo + ' for changes to ' + name;
+// Callout copy for a sync object; empty strings when the status needs no callout.
+const syncCallout = (sync, version) => {
+  const c = sync && SYNC.status[sync.status];
+  if (!c) return { title: '', text: '', lastGood: '' };
+  return {
+    title: c.title,
+    text: c.text.replace('{sha}', sync.blockedSha || '').replace('{reason}', sync.reason || ''),
+    lastGood: 'v' + version + ' is the last good version and is still installable. ' + c.after,
+  };
+};
 const OK = {"name":"tdd","version":5,"repo":"mattpocock/skills","path":"skills/engineering/tdd","license":"MIT","repoUrl":"https://github.com/mattpocock/skills","folderUrl":"https://github.com/mattpocock/skills/tree/main/skills/engineering/tdd","sync":{"status":"ok","checkedRel":"3 hours ago","checkedAbs":"3 Dec 2026, 06:12 UTC"},"lastSha":"3f9c2e1"};
 const BLOCKED = {"name":"grill-me","version":3,"repo":"mattpocock/skills","path":"skills/engineering/grill-me","license":"MIT","repoUrl":"https://github.com/mattpocock/skills","folderUrl":"https://github.com/mattpocock/skills/tree/main/skills/engineering/grill-me","sync":{"status":"blocked","reason":"Possible secret in SKILL.md:42","blockedSha":"a8e5f17","checkedRel":"3 hours ago","checkedAbs":"3 Dec 2026, 06:12 UTC"},"lastSha":"c41f8e0"};
-const KEYS = ['menu', 'themeChoice', 'left', 'dialog', 'stopped', 'toast'];
+const KEYS = ['menu', 'themeChoice', 'left', 'dialog', 'stopped', 'toast', 'toastKind'];
 // Owners and admins both see Sync now and Stop syncing (decided 2026-12-03).
 
 class Component extends DCLogic {
@@ -232,10 +245,12 @@ class Component extends DCLogic {
     const top = this._top(p, st, live, []);
     const d = st === 'blocked' ? BLOCKED : OK;
     const blocked = d.sync.status === 'blocked';
-    const left = live.left !== undefined ? live.left : (st === 'sync-now-used-up' ? 0 : 4);
+    const left = live.left !== undefined ? live.left : (st === 'sync-now-used-up' ? 0 : SYNC.limit - SYNC.usedToday);
     const dialog = live.dialog !== undefined ? live.dialog : st === 'stop-syncing-dialog';
     const stopped = live.stopped !== undefined ? live.stopped : st === 'stopped';
     const toastText = live.toast || '';
+    const toastInfo = !!toastText && live.toastKind === 'info';
+    const callout = syncCallout(d.sync, d.version);
     return Object.assign({}, top, {
       name: d.name,
       repo: d.repo,
@@ -248,26 +263,26 @@ class Component extends DCLogic {
       isOk: !blocked,
       isBlocked: blocked,
       statusOk: 'Up to date. v' + d.version + ' matches commit ' + d.lastSha + '.',
-      blockedTitle: 'Sync blocked',
-      blockedText: 'The upstream change ' + d.sync.blockedSha + ' was not published: ' + d.sync.reason + '.',
-      blockedAfter: 'v' + d.version + ' is the last good version and is still installable. The daily sync tries again after the folder changes upstream. Sync now tries again right away.',
+      blockedTitle: callout.title,
+      blockedText: callout.text,
+      blockedAfter: callout.lastGood,
       syncing: !stopped,
       stopped: stopped,
       stoppedText: d.name + ' is no longer synced from ' + d.repo + '. It stays at v' + d.version + ' until its owner or a maintainer publishes a new version on the web or with the CLI.',
       resumeText: 'Resume to follow ' + d.repo + ' again. The next upstream change is published as a new version after the usual checks.',
-      resume: () => this._upd(st, { left: left, stopped: false, dialog: false, toast: 'Syncing resumed. The next daily sync checks ' + d.repo + '.' }),
-      left: left + ' of 5 left today',
+      resume: () => this._upd(st, { left: left, stopped: false, dialog: false, toast: 'Syncing resumed. The next daily sync checks ' + d.repo + '.', toastKind: 'success' }),
+      leftLabel: syncLeftLabel(left),
       usedUp: left <= 0,
-      syncNow: () => this._upd(st, { left: Math.max(0, left - 1), toast: 'Checking ' + d.repo + ' for changes to ' + d.name }),
+      syncNow: () => this._upd(st, { left: Math.max(0, left - 1), toast: syncCheckingText(d.repo, d.name), toastKind: 'info' }),
       openStop: () => this._upd(st, { left: left, dialog: true, toast: '' }),
       dialogOpen: dialog && !stopped,
       dialogText: d.name + ' freezes at its current version, v' + d.version + '. Future versions come only from its owner and maintainers, on the web or with the CLI. You can resume syncing later from this page.',
       cancel: () => this._upd(st, { left: left, dialog: false }),
-      confirmStop: () => this._upd(st, { left: left, dialog: false, stopped: true, toast: 'Stopped syncing ' + d.name }),
+      confirmStop: () => this._upd(st, { left: left, dialog: false, stopped: true, toast: 'Stopped syncing ' + d.name, toastKind: 'success' }),
       toastOn: !!toastText,
       toastText: toastText,
-      toastInfo: !!toastText && toastText.indexOf('Checking') === 0,
-      toastDone: !!toastText && toastText.indexOf('Checking') !== 0,
+      toastInfo: toastInfo,
+      toastDone: !!toastText && !toastInfo,
     });
   }
 }

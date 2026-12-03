@@ -63,10 +63,11 @@ const RAW = [
 ];
 
 // GitHub-synced skills (brief section 8, AC-SYNC-*). Absent = internal skill.
+const UPSTREAM = { repo: 'mattpocock/skills', license: 'MIT' };
 export const SOURCE = {
-  tdd: { repo: 'mattpocock/skills', path: 'skills/engineering/tdd' },
-  'grill-me': { repo: 'mattpocock/skills', path: 'skills/engineering/grill-me' },
-  handoff: { repo: 'mattpocock/skills', path: 'skills/engineering/handoff' },
+  tdd: { repo: UPSTREAM.repo, path: 'skills/engineering/tdd', license: UPSTREAM.license },
+  'grill-me': { repo: UPSTREAM.repo, path: 'skills/engineering/grill-me', license: UPSTREAM.license },
+  handoff: { repo: UPSTREAM.repo, path: 'skills/engineering/handoff', license: UPSTREAM.license },
 };
 
 export const SKILLS = RAW.map((s) => ({
@@ -98,9 +99,9 @@ const code = (text) => ({ kind: 'code', text });
 const ver = (v, days, who, changelog) => ({ v, date: fmt(days), publisher: PEOPLE[who].name, changelog });
 // Synced version: changelog per AC-SYNC-5, plus the upstream commit link (AC-SYNC-8).
 const sver = (v, days, who, sha, subject) => ({
-  ...ver(v, days, who, `Synced from mattpocock/skills@${sha}: ${subject}`),
+  ...ver(v, days, who, `Synced from ${UPSTREAM.repo}@${sha}: ${subject}`),
   sha,
-  commitUrl: `https://github.com/mattpocock/skills/commit/${sha}`,
+  commitUrl: `https://github.com/${UPSTREAM.repo}/commit/${sha}`,
 });
 
 export const DETAIL = {
@@ -395,7 +396,7 @@ for (const d of Object.values(DETAIL)) {
   d.versionCount = d.versions.length;
   const src = SOURCE[d.skillIndex];
   if (src) {
-    d.source = { ...src, license: 'MIT', repoUrl: `https://github.com/${src.repo}`, folderUrl: `https://github.com/${src.repo}/tree/main/${src.path}` };
+    d.source = { ...src, repoUrl: `https://github.com/${src.repo}`, folderUrl: `https://github.com/${src.repo}/tree/main/${src.path}` };
   }
 }
 if (DETAIL['release-notes'].versions.length !== 10) throw new Error('release-notes needs 10 versions');
@@ -445,10 +446,10 @@ export const ACTIVATE = { code: 'ABCD-EFGH', host: 'vedran-mbp' };
 
 // Add from GitHub preview for mattpocock/skills: 12 folders, two under in-progress/, one name taken.
 // Folder names and descriptions are mock data.
-const gh = (name, path, desc, problem = '') => ({ name, path, desc, license: 'MIT', problem });
+const gh = (name, path, desc, problem = '') => ({ name, path, desc, license: UPSTREAM.license, problem });
 export const GH_PREVIEW = {
-  repo: 'mattpocock/skills',
-  url: 'https://github.com/mattpocock/skills',
+  repo: UPSTREAM.repo,
+  url: `https://github.com/${UPSTREAM.repo}`,
   skills: [
     gh('design-an-interface', 'skills/engineering/design-an-interface', 'Sketch several very different designs for a module interface, then compare them.'),
     gh('request-refactor-plan', 'skills/engineering/request-refactor-plan', 'Plan a refactor as a series of tiny commits, each leaving the code working.'),

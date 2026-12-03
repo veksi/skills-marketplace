@@ -146,7 +146,7 @@ const CHIP_ON = "display:inline-flex;align-items:center;gap:6px;min-height:32px;
 const CHIP_OFF = "display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px;border-radius:var(--radius-full);border:1px solid var(--color-border-strong);background:var(--color-bg);color:var(--color-text);font:500 13px/16px var(--font-sans);white-space:nowrap;cursor:pointer;";
 const A = {"code":"ABCD-EFGH","host":"vedran-mbp"};
 const LOGIN = "npx -y https://skills.infinum.com/cli/infinum-skills.tgz login";
-const KEYS = ['menu', 'themeChoice', 'view', 'copied'];
+const KEYS = ['menu', 'themeChoice', 'view', 'copied', 'failed'];
 
 class Component extends DCLogic {
 
@@ -181,7 +181,7 @@ class Component extends DCLogic {
   _copy(key, text) {
     return () => {
       try { if (typeof navigator !== 'undefined' && navigator.clipboard) Promise.resolve(navigator.clipboard.writeText(text)).catch(function () {}); } catch (e) { /* mock */ }
-      this._upd(key, { copied: true });
+      this._upd(key, { copied: true, failed: false });
       clearTimeout(this._t);
       this._t = setTimeout(() => this._upd(key, { copied: false }), 2000);
     };

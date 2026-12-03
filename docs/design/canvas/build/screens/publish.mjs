@@ -1,13 +1,8 @@
 import { PUBLISH, DETAIL, SKILLS, TEAM_TAGS } from '../data.mjs';
 import {
   S, icon, sourceChoice, topBar, mobileMenuSheet, toast, shell, rootOpen,
-  themeProp, roleProp, stateProp, BASE_METHODS, BASE_CONSTS,
+  LINKS, themeProp, roleProp, stateProp, BASE_METHODS, BASE_CONSTS,
 } from '../lib.mjs';
-
-const LINKS = (m) => ({
-  home: 'Main.dc.html',
-  publish: m ? 'Publish-Mobile.dc.html' : 'Publish-Desktop.dc.html',
-});
 
 // Dataset per mode: what the "dropped" skill looks like.
 function dataset(mode) {

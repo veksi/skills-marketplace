@@ -74,7 +74,21 @@ export const S = {
   mono: 'font-family:var(--font-mono);',
   label: 'display:block;margin:0 0 6px;font:500 14px/20px var(--font-sans);',
   hint: 'margin:6px 0 0;font:400 13px/18px var(--font-sans);color:var(--color-text-muted);',
+  pillDanger:
+    'display:inline-flex;align-items:center;gap:4px;min-height:24px;padding:0 8px;border-radius:var(--radius-full);border:1px solid var(--color-danger);background:var(--color-danger-surface);color:var(--color-danger);font:500 12px/16px var(--font-sans);white-space:nowrap',
+  pillWarn:
+    'display:inline-flex;align-items:center;gap:4px;min-height:24px;padding:0 8px;border-radius:var(--radius-full);border:1px solid var(--color-warning);background:var(--color-warning-surface);color:var(--color-warning);font:500 12px/16px var(--font-sans);white-space:nowrap',
 };
+
+// ---------- Boards and frames ----------
+/** File name of one member of a board pair, e.g. boardFile('Skill', true) = 'Skill-Mobile.dc.html'. */
+export const boardFile = (base, m) => `${base}-${m ? 'Mobile' : 'Desktop'}.dc.html`;
+/** Top bar links on every board. */
+export const LINKS = (m) => ({ home: 'Main.dc.html', publish: boardFile('Publish', m) });
+/** Viewport height of a frame: overlays, dialogs and the root min-height use it. */
+export const viewportH = (m) => (m ? 844 : 900);
+/** Default $preview size. build.mjs replaces the height with the board's measured height. */
+export const framePreview = (m) => ({ width: m ? 390 : 1440, height: viewportH(m) });
 
 export const HELMET_CSS = `body{margin:0}
 *,*::before,*::after{box-sizing:border-box}
@@ -114,13 +128,12 @@ export function sourceChoice(m, selected) {
     const dot = `<span aria-hidden="true" style="flex:none;display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin-top:3px;border-radius:var(--radius-full);border:${on ? '5px solid var(--color-text)' : '1.5px solid var(--color-border-strong)'};background:var(--color-bg)"></span>`;
     return `<a href="${href}" class="hoverable"${on ? ' aria-current="page"' : ''} style="${style}">${dot}<span style="min-width:0"><span style="display:flex;align-items:center;gap:8px;font:600 15px/22px var(--font-sans)">${icon(ic, 16)}${title}</span><span style="display:block;margin-top:2px;font:400 13px/18px var(--font-sans);color:var(--color-text-muted)">${text}</span></span></a>`;
   };
-  const sfx = m ? 'Mobile' : 'Desktop';
   return `
 <nav aria-label="What are you publishing?" style="margin-top:20px">
   <div style="margin:0 0 8px;font:500 14px/20px var(--font-sans)">What are you publishing?</div>
   <div style="display:flex;${m ? 'flex-direction:column;' : ''}gap:12px">
-    ${opt('own', `Publish-${sfx}.dc.html`, 'upload', 'Your own skill', 'Made at Infinum. Upload a folder or .zip, and you publish its new versions.')}
-    ${opt('github', `AddFromGitHub-${sfx}.dc.html`, 'github', 'Public skill from GitHub', 'Made by someone else. It updates automatically when its authors change it.')}
+    ${opt('own', boardFile('Publish', m), 'upload', 'Your own skill', 'Made at Infinum. Upload a folder or .zip, and you publish its new versions.')}
+    ${opt('github', boardFile('AddFromGitHub', m), 'github', 'Public skill from GitHub', 'Made by someone else. It updates automatically when its authors change it.')}
   </div>
 </nav>`;
 }
@@ -235,6 +248,38 @@ export function topBar(m, links) {
 </header>`;
 }
 
+/** Page heading. id is optional, for aria-labelledby. */
+export const h1 = (m, text, extra = '', id = '') =>
+  `<h1${id ? ` id="${id}"` : ''} style="${S.h1};${m ? 'font-size:24px;line-height:32px;' : ''}${extra}">${text}</h1>`;
+
+/** Breadcrumb. items: [label, href?, mono?]; the item without href is the current page. */
+export const crumbs = (items) => `
+<nav aria-label="Breadcrumb" style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;font:400 14px/20px var(--font-sans);color:var(--color-text-muted)">
+  ${items
+    .map(([label, href, mono]) =>
+      href
+        ? `<a href="${href}" style="color:var(--color-text-muted)${mono ? ';font-family:var(--font-mono)' : ''}">${label}</a>`
+        : `<span aria-current="page" style="color:var(--color-text)${mono ? ';font-family:var(--font-mono)' : ''}">${label}</span>`)
+    .join(icon('chevron-right', 14))}
+</nav>`;
+
+/** Command in a code box with a copy button. Arguments are hole names. */
+export const copyCommand = (textHole, copyHole, labelHole) => `
+<div style="display:flex;align-items:stretch;gap:8px;flex-wrap:wrap">
+  <code class="mono-wrap" style="flex:1;min-width:0;padding:10px 12px;border:1px solid var(--color-border);border-radius:var(--radius-md);background:var(--color-surface);font:400 13px/20px var(--font-mono)">{{ ${textHole} }}</code>
+  <button type="button" onClick="{{ ${copyHole} }}" style="${S.btn};min-width:96px">${icon('copy', 16)}{{ ${labelHole} }}</button>
+</div>`;
+
+/** Modal dialog over a scrim: centered on desktop, bottom sheet on mobile. cond = hole name. */
+export const dialog = (m, cond, labelId, inner) => `
+<sc-if value="{{ ${cond} }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;left:0;right:0;top:0;height:${viewportH(m)}px;z-index:50;display:flex;align-items:${m ? 'flex-end' : 'center'};justify-content:center;background:var(--color-scrim)">
+  <div role="dialog" aria-modal="true" aria-labelledby="${labelId}" style="width:${m ? '100%' : '480px'};padding:24px;border:1px solid var(--color-border-strong);border-radius:${m ? '16px 16px 0 0' : 'var(--radius-lg)'};background:var(--color-surface-raised)">
+    ${inner}
+  </div>
+</div>
+</sc-if>`;
+
 /** Mobile menu sheet (overlay inside the 844px viewport). */
 export const mobileMenuSheet = () => `
 <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
@@ -294,6 +339,17 @@ export const BASE_METHODS = `
     };
   }
 `;
+
+// Logic: copy-to-clipboard handler with a 2 s "Copied" state. Needs copied/failed in KEYS.
+export const COPY_METHOD = `
+  _copy(key, text) {
+    return () => {
+      try { if (typeof navigator !== 'undefined' && navigator.clipboard) Promise.resolve(navigator.clipboard.writeText(text)).catch(function () {}); } catch (e) { /* mock */ }
+      this._upd(key, { copied: true, failed: false });
+      clearTimeout(this._t);
+      this._t = setTimeout(() => this._upd(key, { copied: false }), 2000);
+    };
+  }`;
 
 export const BASE_CONSTS = `const SEG_ON = ${JSON.stringify(S.segOn)};
 const SEG_OFF = ${JSON.stringify(S.segOff)};

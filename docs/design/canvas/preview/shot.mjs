@@ -2,6 +2,7 @@
 //   node preview/shot.mjs "<path>?state=loading&theme=dark" <width> <out.png> [--click "css"]... [--eval "js"] [--top px] [--from px]
 //   node preview/shot.mjs --all            screenshots every board in its default state, writes build/sizes.json
 // Needs: Node 22+, Google Chrome, the preview server running on :4173.
+// SHOT_TIMEOUT (ms, default 60000) caps each screenshot; past it, Chrome is killed and the run exits 1.
 import { spawn } from 'node:child_process';
 import { mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -17,19 +18,32 @@ mkdirSync(shots, { recursive: true });
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+const TIMEOUT = Number(process.env.SHOT_TIMEOUT || 60000);
+let chrome;
+let watchdog;
+// (Re)starts the deadline for the next step, so a hung page or CDP call cannot stall the run (or sweep.mjs).
+function arm(label) {
+  clearTimeout(watchdog);
+  watchdog = setTimeout(() => {
+    console.error(`shot.mjs: timed out after ${TIMEOUT} ms on ${label}`);
+    chrome?.kill('SIGKILL');
+    process.exit(1);
+  }, TIMEOUT);
+}
+
 async function launch() {
-  const proc = spawn(CHROME, [
+  chrome = spawn(CHROME, [
     '--headless=new', `--remote-debugging-port=${PORT}`, '--user-data-dir=/tmp/mocks-chrome',
     '--no-first-run', '--disable-gpu', '--hide-scrollbars', 'about:blank',
   ], { stdio: 'ignore' });
   for (let i = 0; i < 50; i++) {
     try {
       const r = await fetch(`http://127.0.0.1:${PORT}/json/version`);
-      if (r.ok) return proc;
+      if (r.ok) return;
     } catch { /* not up yet */ }
     await sleep(200);
   }
-  proc.kill();
+  chrome.kill();
   throw new Error('Chrome did not start');
 }
 
@@ -88,7 +102,8 @@ async function shoot(s, path, width, out, { clicks = [], evals = [], viewport = 
 }
 
 const args = process.argv.slice(2);
-const chrome = await launch();
+arm('Chrome start');
+await launch();
 const s = await session();
 try {
   if (args[0] === '--all') {
@@ -96,6 +111,7 @@ try {
     const sizes = {};
     for (const file of canvas.order) {
       const b = canvas.boards[file];
+      arm(file);
       const r = await shoot(s, file, b.w, join(shots, file.replace('.dc.html', '.png')));
       sizes[file] = r.height;
       console.log(file.padEnd(34), `${b.w}x${r.height}`, r.scrollWidth > b.w ? `OVERFLOW-X scrollWidth=${r.scrollWidth}` : '', r.errors.length ? 'ERRORS ' + r.errors.join(' | ') : '');
@@ -111,10 +127,12 @@ try {
       else if (args[i] === '--top') top = Number(args[++i]);
       else if (args[i] === '--from') from = Number(args[++i]);
     }
+    arm(path);
     const r = await shoot(s, path, Number(width), join(shots, out), { clicks, evals, top, from });
     console.log(`${out}: height=${r.height} scrollWidth=${r.scrollWidth}`, r.errors.length ? 'ERRORS ' + r.errors.join(' | ') : '');
   }
 } finally {
+  clearTimeout(watchdog);
   s.close();
   chrome.kill();
 }

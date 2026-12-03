@@ -284,6 +284,7 @@ const TEAM = ["ios","android","frontend","backend","design","pm","po","managemen
 const KEYS = ['menu', 'themeChoice', 'view', 'url', 'checked', 'tags', 'usage', 'confirm'];
 const URLS = { empty: '', loading: PREVIEW.url, 'no-skills': NO_SKILLS.url, 'private-or-missing': MISSING.url, 'all-refused': REFUSED.url, preview: PREVIEW.url, 'partial-success': PREVIEW.url, success: PREVIEW.url };
 const blocking = (s) => s.problem === 'taken' || s.problem === 'license';
+const PROBLEM_LABEL = { taken: () => 'Name is taken', license: (s) => 'License not allowed: ' + s.license, unfinished: () => 'Marked unfinished upstream' };
 const DEFAULT_CHECKED = PREVIEW.skills.filter((s) => !s.problem).map((s) => s.name);
 const CHECKED = { preview: DEFAULT_CHECKED, success: PARTIAL.added, 'all-refused': [] };
 const TAGS = { preview: ['backend', 'frontend'], success: ['backend', 'frontend'], 'all-refused': [] };
@@ -350,7 +351,7 @@ class Component extends DCLogic {
         aria: 'Add ' + s.name,
         isBlocking: isBlocking,
         isUnfinished: s.problem === 'unfinished',
-        problem: s.problem === 'taken' ? 'Name is taken' : s.problem === 'license' ? 'License not allowed: ' + s.license : s.problem === 'unfinished' ? 'Marked unfinished upstream' : '',
+        problem: s.problem ? PROBLEM_LABEL[s.problem](s) : '',
         nameStyle: isBlocking ? 'color:var(--color-text-muted)' : 'color:var(--color-text)',
       };
     });

@@ -69,36 +69,33 @@ ${dark.replace(/^/gm, '  ')}
 );
 
 // ---------- artboards ----------
+const { boardFile } = await import('./lib.mjs');
 const { catalogBoard } = await import('./screens/catalog.mjs');
 const screens = [];
 screens.push({ file: 'Main.dc.html', title: 'Catalog · desktop 1440', w: 1440, h: 1800, row: 0, html: catalogBoard(false).html });
 screens.push({ file: 'Catalog-Mobile.dc.html', title: 'Catalog · mobile 390', w: 390, h: 2400, row: 0, html: catalogBoard(true).html });
 
-if (existsSync(join(here, 'screens/skill.mjs'))) {
-  const { skillBoard } = await import('./screens/skill.mjs');
-  screens.push({ file: 'Skill-Desktop.dc.html', title: 'Skill page + Install panel · desktop 1440', w: 1440, h: 2400, row: 1, html: skillBoard(false).html });
-  screens.push({ file: 'Skill-Mobile.dc.html', title: 'Skill page + Install panel · mobile 390', w: 390, h: 3600, row: 1, html: skillBoard(true).html });
-}
-if (existsSync(join(here, 'screens/publish.mjs'))) {
-  const { publishBoard } = await import('./screens/publish.mjs');
-  screens.push({ file: 'Publish-Desktop.dc.html', title: 'Publish a new skill · desktop 1440', w: 1440, h: 1800, row: 2, html: publishBoard(false, 'new').html });
-  screens.push({ file: 'Publish-Mobile.dc.html', title: 'Publish a new skill · mobile 390', w: 390, h: 2600, row: 2, html: publishBoard(true, 'new').html });
-  screens.push({ file: 'PublishVersion-Desktop.dc.html', title: 'Publish a new version · desktop 1440', w: 1440, h: 1800, row: 3, html: publishBoard(false, 'version').html });
-  screens.push({ file: 'PublishVersion-Mobile.dc.html', title: 'Publish a new version · mobile 390', w: 390, h: 2600, row: 3, html: publishBoard(true, 'version').html });
-}
+const { skillBoard } = await import('./screens/skill.mjs');
+screens.push({ file: 'Skill-Desktop.dc.html', title: 'Skill page + Install panel · desktop 1440', w: 1440, h: 2400, row: 1, html: skillBoard(false).html });
+screens.push({ file: 'Skill-Mobile.dc.html', title: 'Skill page + Install panel · mobile 390', w: 390, h: 3600, row: 1, html: skillBoard(true).html });
 
-if (existsSync(join(here, 'screens/batch4.mjs'))) {
-  const b4 = await import('./screens/batch4.mjs');
-  const pairs = [
-    ['CliActivate', 'CLI activate', b4.cliActivateBoard, 900, 844],
-    ['AddFromGitHub', 'Add from GitHub', b4.addFromGitHubBoard, 2200, 3000],
-    ['MeCliSessions', 'Me: CLI sessions', b4.meCliSessionsBoard, 900, 844],
-    ['SettingsSync', 'Skill settings: GitHub source', b4.settingsSyncBoard, 900, 1100],
-  ];
-  pairs.forEach(([base, title, fn, hd, hm], i) => {
-    screens.push({ file: `${base}-Desktop.dc.html`, title: `${title} · desktop 1440`, w: 1440, h: hd, row: 4 + i, html: fn(false).html });
-    screens.push({ file: `${base}-Mobile.dc.html`, title: `${title} · mobile 390`, w: 390, h: hm, row: 4 + i, html: fn(true).html });
-  });
+const { publishBoard } = await import('./screens/publish.mjs');
+screens.push({ file: 'Publish-Desktop.dc.html', title: 'Publish a new skill · desktop 1440', w: 1440, h: 1800, row: 2, html: publishBoard(false, 'new').html });
+screens.push({ file: 'Publish-Mobile.dc.html', title: 'Publish a new skill · mobile 390', w: 390, h: 2600, row: 2, html: publishBoard(true, 'new').html });
+screens.push({ file: 'PublishVersion-Desktop.dc.html', title: 'Publish a new version · desktop 1440', w: 1440, h: 1800, row: 3, html: publishBoard(false, 'version').html });
+screens.push({ file: 'PublishVersion-Mobile.dc.html', title: 'Publish a new version · mobile 390', w: 390, h: 2600, row: 3, html: publishBoard(true, 'version').html });
+
+// Batch 4 board pairs, one row each: [base name, title, module, export, estimated height desktop, mobile].
+const pairs = [
+  ['CliActivate', 'CLI activate', 'cli-activate', 'cliActivateBoard', 900, 844],
+  ['AddFromGitHub', 'Add from GitHub', 'add-from-github', 'addFromGitHubBoard', 2200, 3000],
+  ['MeCliSessions', 'Me: CLI sessions', 'cli-sessions', 'meCliSessionsBoard', 900, 844],
+  ['SettingsSync', 'Skill settings: GitHub source', 'settings-sync', 'settingsSyncBoard', 900, 1100],
+];
+for (const [i, [base, title, mod, fnName, hd, hm]] of pairs.entries()) {
+  const fn = (await import(`./screens/${mod}.mjs`))[fnName];
+  screens.push({ file: boardFile(base, false), title: `${title} · desktop 1440`, w: 1440, h: hd, row: 4 + i, html: fn(false).html });
+  screens.push({ file: boardFile(base, true), title: `${title} · mobile 390`, w: 390, h: hm, row: 4 + i, html: fn(true).html });
 }
 
 // Measured heights (written by preview/shot.mjs --all) override the estimates.

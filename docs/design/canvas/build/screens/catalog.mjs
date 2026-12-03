@@ -1,13 +1,8 @@
 import { SKILLS, DEFAULT_STARRED, TEAM_TAGS } from '../data.mjs';
 import {
   S, icon, avatar, sourceBadge, topBar, mobileMenuSheet, shell, rootOpen,
-  themeProp, roleProp, stateProp, BASE_METHODS, BASE_CONSTS,
+  LINKS, themeProp, roleProp, stateProp, BASE_METHODS, BASE_CONSTS,
 } from '../lib.mjs';
-
-const LINKS = (m) => ({
-  home: 'Main.dc.html',
-  publish: m ? 'Publish-Mobile.dc.html' : 'Publish-Desktop.dc.html',
-});
 
 const LOGIC = () => `${BASE_CONSTS}
 const SKILLS = ${JSON.stringify(SKILLS.map(({ name, desc, tags, stars, downloads, version, age, created, rel, abs, ownerName, ownerInitials, email, source }) => ({ name, desc, tags, stars, downloads, version, age, created, rel, abs, ownerName, ownerInitials, email, source })))};
