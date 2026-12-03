@@ -1,6 +1,7 @@
 # Skills Marketplace — PRD
 
 Status: draft for review
+Updated 2026-12-03: agent publish, GitHub sync ([design](../superpowers/specs/2026-12-03-agent-publish-and-github-sync-design.md))
 Date: 2026-12-03
 Inputs: decision record confirmed 2026-12-03 (grilling Q1–Q57), [public skill marketplaces](../research/public-skill-marketplaces.md), [plan assumptions fact check](../research/plan-assumptions-fact-check.md)
 Companion: [tech spec](./tech-spec.md)
@@ -41,6 +42,8 @@ An internal web catalog where any employee signs in with the company Google acco
 8. Stars, unique download counts.
 9. Soft-delete unpublish with 30-day restore; report button; audit log.
 10. Admin area: reports, audit log, unpublished skills, users, stats.
+11. Agent publish: a CLI with browser login, run by the author's agent, publishes a new version of an existing skill.
+12. GitHub-synced skills: any member adds skills from a public GitHub repository; a daily job publishes upstream changes after the normal checks.
 
 ## Non-goals — v1
 
@@ -51,6 +54,11 @@ An internal web catalog where any employee signs in with the company Google acco
 - Git repository as storage; Supabase Storage buckets.
 - Install telemetry beyond counting zip downloads.
 - Non-English UI.
+- Publishing a new skill name from chat or the CLI.
+- Private GitHub repositories and other git hosts.
+- Tool types other than skills (hooks, MCP servers, plugins).
+- An MCP server for publishing.
+- Notifications when a sync is blocked or a new version lands.
 
 ## Roles and permissions
 
@@ -61,9 +69,14 @@ An internal web catalog where any employee signs in with the company Google acco
 | Star, report | ✓ | ✓ | ✓ | ✓ |
 | Publish a new skill name | ✓ | ✓ | ✓ | ✓ |
 | Publish a new version | | ✓ | ✓ | |
+| Publish a new version from the CLI | | ✓ | ✓ | |
+| Add a skill from GitHub | ✓ | ✓ | ✓ | ✓ |
 | Edit tags, usage notes, maintainers | | | ✓ | |
+| Sync now, Stop syncing | | | ✓ | |
 | Unpublish | | | ✓ | ✓ (any skill) |
 | Restore within 30 days, transfer owner, disable user, view reports, audit log, stats | | | | ✓ |
+
+Synced skills get new versions only from the sync; owners and maintainers cannot publish versions to them.
 
 ## Acceptance criteria
 
@@ -71,9 +84,9 @@ Each criterion is testable. IDs are referenced by the tech spec and tests.
 
 ### Access
 
-- **AC-AUTH-1** A Google account whose ID token `hd` claim is on the domain allowlist can sign in and lands on the catalog.
+- **AC-AUTH-1** A Google account whose ID token `hd` claim is on the domain allowlist can sign in and lands on the catalog, or on the page that sent them to sign in (for example `/cli/activate?code=…`).
 - **AC-AUTH-2** A personal Gmail account, or a Workspace account from another domain, is rejected at sign-up and sees an "Only <company> accounts can sign in" message. No user row and no member row are created. Verified by a manual test before launch.
-- **AC-AUTH-3** Every page except `/login` and `/install.md` redirects a signed-out visitor to `/login`. `/dl/...` is token-authenticated, not session-authenticated.
+- **AC-AUTH-3** Every page except `/login`, `/install.md` and `/cli/infinum-skills.tgz` redirects a signed-out visitor to `/login`. `/dl/...` is token-authenticated, not session-authenticated. `/api/cli/*` and bearer-authenticated `POST /api/publish` use publish tokens or the device flow, not the session.
 - **AC-AUTH-4** A user disabled by an admin is signed out on the next request, cannot sign in again, and their install token stops working.
 - **AC-AUTH-5** An admin is any member whose email is in the `ADMIN_EMAILS` config. Admin pages return 404 for non-admins.
 
@@ -82,7 +95,7 @@ Each criterion is testable. IDs are referenced by the tech spec and tests.
 - **AC-PUB-1** An author can publish by dropping a folder, choosing a folder, or choosing a `.zip`. The folder or zip may hold `SKILL.md` at its root or inside one top-level folder.
 - **AC-PUB-2** Upload is rejected when the zip is over 2 MB, the unpacked files exceed 5 MB, there are more than 500 files, or any entry is a symlink, encrypted, absolute, contains `..`, or sits under `.git/` or `node_modules/`. `__MACOSX/`, `.DS_Store` and `Thumbs.db` are dropped silently.
 - **AC-PUB-3** `SKILL.md` must start with YAML frontmatter. `name` must be 1–64 characters of lowercase letters, digits and hyphens, not starting or ending with a hyphen, without `--`. `description` must be 1–1024 characters. When the upload has a top-level folder, its name must equal `name`.
-- **AC-PUB-4** Accepted frontmatter keys are the Agent Skills spec keys plus the documented Claude Code and Cursor keys listed in the tech spec. Any other key fails the publish with the key named in the error.
+- **AC-PUB-4** Accepted frontmatter keys are the Agent Skills spec keys plus the documented Claude Code and Cursor keys listed in the tech spec. Any other key fails the publish with the key named in the error. For synced skills, unknown keys are warnings (AC-SYNC-6).
 - **AC-PUB-5** A likely secret (private key block or a known token format) fails the publish and names the file and line.
 - **AC-PUB-6** The form and the skill page show warnings, without blocking, for: hidden Unicode characters, `curl … | sh` or `wget … | sh`, `allowed-tools` containing `bash` or `shell`, a `hooks` frontmatter key, and a `SKILL.md` estimated over 5,000 tokens.
 - **AC-PUB-7** Publish requires ticking "Contains no credentials, customer data, or confidential figures."
@@ -157,6 +170,27 @@ Each criterion is testable. IDs are referenced by the tech spec and tests.
 - **AC-ADM-4** Users list with last sign-in and a Disable/Enable action.
 - **AC-ADM-5** Stats: live skills, unique installers (all time and last 30 days), installs per week (last 12 weeks), skills per team tag, and the number of team tags with at least one live skill.
 
+### Agent publish (CLI)
+
+- **AC-CLI-1** `login` opens `/cli/activate?code=…`; after Allow, `whoami` prints the member's email. Deny or 10-minute expiry exits with code 2 and issues no token.
+- **AC-CLI-2** `publish <dir> --changelog <text> --confirm-no-confidential` by an owner or maintainer creates version N+1 with the same checks, warnings and zip SHA-256 as a web publish of the same files; the audit log records `channel: cli`.
+- **AC-CLI-3** Missing `--confirm-no-confidential` or a changelog outside 1–500 characters exits with code 1 and uploads nothing.
+- **AC-CLI-4** A frontmatter `name` with no live skill is refused with a message to publish new skills on the web; a caller who is not owner or maintainer is refused; a synced skill is refused with "This skill is synced from GitHub".
+- **AC-CLI-5** Publish tokens are stored hashed, work only on `POST /api/publish` and `/api/cli/*` (`logout`, `whoami`), expire 30 days after issue, and stop working on `logout`, revoke from `/me`, member disable, or 90 days without web sign-in. `/dl`, star, settings and admin routes reject them.
+- **AC-CLI-6** `--json` prints `{ ok, name, version, url, warnings[], errors[] }`; exit codes are 0 success, 1 validation or server rejection, 2 auth. No output ever contains the token.
+- **AC-CLI-7** A `publish-skill` skill is live in the catalog. Its instructions: refuse to publish from an installed copy (`~/.agents/skills`, `~/.claude/skills`), show the drafted changelog for approval, ask "Does this skill contain no credentials, customer data, or confidential figures?" and pass `--confirm-no-confidential` only after an explicit yes, and report version, URL and every warning.
+
+### GitHub-synced skills
+
+- **AC-SYNC-1** `/publish/github` accepts a public `github.com` repo URL or folder URL; a repo URL lists every folder with a `SKILL.md`, a folder URL lists only that folder; folders under `in-progress`, `draft`, `wip` or `experimental` are listed unchecked with "marked unfinished upstream". Private or missing repos show an error.
+- **AC-SYNC-2** The license is the skill folder's license file if present, else the repository license. Only MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause, ISC, MPL-2.0, CC-BY-4.0, Unlicense and 0BSD are accepted; anything else refuses that skill with the license named.
+- **AC-SYNC-3** Each checked skill is published as version 1 through the normal checks with `channel: sync`; each succeeds or fails on its own and the result lists both. A taken name fails with "Name is taken"; there is no rename.
+- **AC-SYNC-4** The served zip includes the repository license as `LICENSE` when the folder has none. A `SKILL.md` linking to files outside its folder shows the warning "references files outside the skill folder" with the paths.
+- **AC-SYNC-5** The daily job creates a new version only when the folder's tree SHA changed and the checks pass, with changelog `Synced from <owner/repo>@<short sha>: <commit subject>`; success sets the status to `ok`. Otherwise the last good version stays live and the status becomes `blocked`, `source_missing`, `license_changed` or `owner_inactive` (owner disabled; cleared once the owner is active again, by re-enable or admin transfer). A failed upstream change is not retried until the folder changes again.
+- **AC-SYNC-6** On a synced skill, "Publish new version" is hidden; unknown frontmatter keys are warnings, not errors; secrets still block.
+- **AC-SYNC-7** The owner can Sync now (5 per skill per UTC day) and Stop syncing; after Stop syncing the skill behaves like an internal one.
+- **AC-SYNC-8** Cards show a GitHub badge with the repo; the skill page shows "Synced from <owner/repo> · <license>", the last check time or a status callout, and version rows link the upstream commit.
+
 ### Operations
 
 - **AC-OPS-1** A daily scheduled job keeps the Supabase project active and purges skills unpublished more than 30 days ago.
@@ -177,9 +211,12 @@ Shown on the stats page (AC-ADM-5). No thresholds. Suggested reading for the app
 | `hd` claim not present in the Supabase hook payload | Domain gate fails open or blocks everyone | Launch-blocking manual test (AC-AUTH-2); fallback documented in tech spec |
 | Skill name squatting | Good names taken by stale skills | Admin transfer and unpublish |
 | Agents load duplicate skills (Cursor reads `~/.claude/skills`) | Same skill appears twice | Single command with one canonical copy plus symlink |
+| Compromised or careless upstream repository | Harmful change reaches every installer of a synced skill | Same scanners as internal skills, last good version kept on failure, Sync now / Stop syncing, unpublish |
+| Publish token stolen from a laptop | Attacker publishes versions as the author | Hashed at rest, publish-only, 30-day expiry, revocable per machine on `/me` |
 
 ## Open items
 
 - ChatGPT upload format and claude.ai upload size limit are unconfirmed; guides say so until verified.
 - `npx skills` on Windows is untested; command tab notes macOS/Linux as tested.
 - Next step after this PRD and the tech spec: mocks and design, then implementation.
+- Allowed license list (AC-SYNC-2) needs a legal glance before launch.

@@ -1,6 +1,7 @@
 # Skills Marketplace — Design brief
 
 Status: confirmed 2026-12-03 (design grilling Q1–Q26)
+Updated 2026-12-03: agent publish, GitHub sync ([design](../superpowers/specs/2026-12-03-agent-publish-and-github-sync-design.md))
 Implements: [PRD](../specs/prd.md), [tech spec](../specs/tech-spec.md). Acceptance criteria are referenced by ID.
 Medium: Claude Design canvas artifact, Infinum theme (artifact `dde17e95-4485-4c92-9e87-8087a6887113`). Not Figma.
 
@@ -66,6 +67,8 @@ High-fidelity, clickable mocks of every v1 screen and state, realistic for Next.
 | Data table | Admin lists with filters and row actions |
 | Charts | Bar charts for installs per week and skills per team tag |
 | Skeletons, empty states, error states | Every list and page |
+| Source badge | Neutral pill with the GitHub icon and `owner/repo`, on synced skill cards and the skill page header (AC-SYNC-8) |
+| Sync status callout | Amber callout on synced skills when the status is `blocked`, `source_missing`, `license_changed` or `owner_inactive`: reason, last good version, and Sync now for the owner (AC-SYNC-5, AC-SYNC-7) |
 
 ## 7. Screens
 
@@ -80,6 +83,7 @@ High-fidelity, clickable mocks of every v1 screen and state, realistic for Next.
 
 - Search, tag filter, Starred toggle, sort; all reflected in the URL.
 - Grid of skill cards, 24 per page, infinite scroll with a loading row at the end.
+- Synced skills show the Source badge on their card (AC-SYNC-8).
 - States: loading skeleton grid; **empty catalog** ("No skills yet", one sentence on what a skill is — a folder with `SKILL.md` —, "Publish the first skill" button, link to Anthropic's public `skill-creator` example); **no results** (echoes the active query and filters, "Clear filters"); Starred with nothing starred; error with Retry; end of list.
 
 ### 7.3 Skill page `/skills/[name]` — AC-PAGE-1, AC-PAGE-2, AC-PAGE-4, AC-PAGE-5, AC-PUB-6, AC-VER-3, AC-STAR-1
@@ -92,6 +96,7 @@ High-fidelity, clickable mocks of every v1 screen and state, realistic for Next.
 - File list linking to the file viewer. Version history (§6 Version row).
 - Report button → dialog with required reason (1–1000 chars, counter) → toast "Report sent to admins".
 - States: loading, not found (404 page, also for unpublished skills), no usage notes, no warnings, a skill with every warning and the badge, a skill with 10 versions.
+- Synced skill (AC-SYNC-5–8): header line "Synced from <owner/repo> · <license>" with the Source badge and "Checked <relative time>"; Sync status callout when not `ok`; "Publish new version" hidden for everyone; version rows link the upstream commit and show the `Synced from …` changelog. States: synced ok, synced blocked (secret found upstream, last good version still installable), owner inactive.
 
 ### 7.4 Install panel (inside the Skill page) — AC-INS-1–4, AC-TOK-1, AC-VER-3
 
@@ -112,6 +117,7 @@ High-fidelity, clickable mocks of every v1 screen and state, realistic for Next.
 
 ### 7.6 Publish `/publish` and new version `/skills/[name]/publish` — AC-PUB-1–12, AC-VER-1
 
+- Link "Add from GitHub" near the drop zone, to `/publish/github` (§7.13). New skill only.
 - One page, top to bottom: drop zone → pre-check panel → parsed preview (name, description, file tree, "Will publish as version 1" or "version N") → fields → Publish.
 - Fields: tag chip input with the nine suggestions (new skill only), usage notes (Markdown, ≤ 10,000 chars, new skill only), changelog (required for version 2+, 1–500 chars, counter), checkbox "Contains no credentials, customer data, or confidential figures.", access notice "Every signed-in Infinum employee can read this skill. Anyone holding an install URL can download it."
 - Publish disabled while the browser check has blocking errors or the checkbox is unticked.
@@ -124,16 +130,18 @@ High-fidelity, clickable mocks of every v1 screen and state, realistic for Next.
 - Admin-only section "Transfer ownership": pick member by email → confirm dialog.
 - Danger zone: Unpublish → danger dialog, type the skill name. Text: the skill disappears from the catalog and downloads stop immediately; an admin can restore it within 30 days; after 30 days the skill, its versions and stats are deleted and the name becomes available.
 - States: saved toast, validation errors, max maintainers reached, admin view vs owner view.
+- Synced skill (AC-SYNC-7): section "GitHub source" with repo, path, license, status, "Sync now" with remaining count ("4 of 5 left today"), and "Stop syncing" → confirm dialog: the skill freezes at its current version and future versions come only from its owner and maintainers.
 
 ### 7.8 Me `/me` — AC-TOK-2, AC-STAR-1
 
 - My skills (owner and maintainer, with role label), My starred skills, each with empty states.
 - Install token: "Created <date>" — the token itself is never shown here (AC-TOK-1). Explains that rotating breaks every existing install URL and installed-skill updates. Rotate → confirm dialog → toast.
+- CLI sessions (AC-CLI-5): one row per machine — hostname, created, last used, expires, Revoke (confirm → toast). Empty state: one sentence on publishing new versions from an agent and the copyable `npx -y https://skills.infinum.com/cli/infinum-skills.tgz login` command.
 
 ### 7.9 Admin `/admin/*` — AC-ADM-1–5, AC-LIFE-2, AC-AUTH-4, AC-AUTH-5, AC-LIFE-4
 
 - Reports: skill, reporter, reason, date; Mark resolved; open / resolved filter.
-- Audit log: action, skill, actor, time, details; filter by skill name and actor.
+- Audit log: action, skill, actor, channel (web, CLI, sync; for publish and version rows), time, details; filter by skill name and actor.
 - Unpublished: skill, unpublished by, date, days remaining; Restore with confirm.
 - Users: name, email, last sign-in, status; Disable / Enable with confirm.
 - Stats: live skills, unique installers (all time, last 30 days), installs per week (12 weeks, bar chart), skills per team tag (bar chart), team tags with at least one live skill, database size.
@@ -148,11 +156,27 @@ High-fidelity, clickable mocks of every v1 screen and state, realistic for Next.
 - 404: plain message, link back to the catalog. Used for unknown pages, unpublished skills and admin pages for non-admins.
 - Toast gallery: success, error with Retry, info; stacked.
 
+### 7.12 CLI activate `/cli/activate` — AC-CLI-1
+
+- Centered card: the code large in monospace (`ABCD-EFGH`), hostname, the sentence "Allow the Infinum Skills CLI on <hostname> to publish new versions of skills you own or maintain?", Allow (primary) and Deny.
+- States: pending; approved ("You can return to your terminal."); denied; expired or unknown code ("This code has expired. Run login again.").
+
+### 7.13 Add from GitHub `/publish/github` — AC-SYNC-1–4
+
+- One page, top to bottom: URL input (repo or folder) → list of found skills → shared fields → Add.
+- Found-skill row: checkbox, name, 1-line description, path, license pill, problem if any: "License not allowed: <id>", "Name is taken", "Marked unfinished upstream" (unchecked by default, can be checked). Rows with a blocking problem can't be checked.
+- Shared fields: tag chip input, usage notes, confidentiality checkbox, access notice (same as §7.6). Note: "These skills update automatically when their authors change them on GitHub, after the same checks as any publish."
+- States: empty; loading repository; no skills found; private or missing repository; every skill refused; partial success (result list: published with links, failed with reasons); full success (toast "Added 3 skills from mattpocock/skills", redirect to the catalog).
+- Mobile: same flow in one column.
+
 ## 8. Mock data
 
 - About 30 invented skills across the nine team tags, including `figma-diff` (AC-CAT-2). Invented people with `@infinum.com` emails.
 - One skill with every warning and the claude.ai badge; one with 10 versions and changelogs; one with a `scripts/` folder and a binary file; one with no usage notes.
 - App origin in copy blocks: `https://skills.infinum.com` as a placeholder (real domain not decided). Token example: 43-character base64url string.
+- Three synced skills from `mattpocock/skills` (MIT): `tdd` (status ok), `grill-me` (status `blocked`, reason "Possible secret in SKILL.md:42", last good version 3), `handoff` (status `owner_inactive`).
+- One maintainer with two CLI sessions (`vedran-mbp`, `vedran-studio`), one of them last used today.
+- Add from GitHub preview for `mattpocock/skills`: a dozen skill folders including two under `in-progress/` and one whose name is taken.
 
 ## 9. Accessibility — WCAG 2.2 AA
 
@@ -163,6 +187,7 @@ Contrast 4.5:1 text, 3:1 UI. Visible focus rings. Targets ≥ 24 px. Tabs, check
 1. Catalog, Skill page + Install panel, Publish (new and new version).
 2. File viewer, Skill settings, Me, Login, 404 + toasts.
 3. Admin (five pages), Guides (three pages).
+4. CLI activate, Add from GitHub, Me CLI sessions, synced variants of Catalog card, Skill page and Settings.
 
 After each batch: screenshots, the acceptance criteria covered, and a list of anything the PRD does not define.
 
@@ -186,6 +211,7 @@ Not mocked because they have no screen: AC-INS-5–9, AC-TOK-3, AC-TOK-4, AC-DL-
 | Q24 | `/me` never shows the token |
 | Q25 | Unpublish requires typing the skill name |
 | Q26 | Disabled message has no contact detail |
+| Agent publish & GitHub sync | See `docs/superpowers/specs/2026-12-03-agent-publish-and-github-sync-design.md` |
 
 ## 13. Open items
 
