@@ -1,7 +1,7 @@
 # Skills Marketplace — Tech spec
 
 Status: draft for review
-Updated 2026-12-03: agent publish, GitHub sync ([design](../superpowers/specs/2026-12-03-agent-publish-and-github-sync-design.md))
+Updated 2026-12-03: agent publish, GitHub sync ([design](../superpowers/specs/2026-12-03-agent-publish-and-github-sync-design.md)); design batch 4 review (admins share the sync actions, Resume syncing, publish source choice)
 Date: 2026-12-03
 Implements: [PRD](./prd.md). Acceptance criteria are referenced by ID (for example AC-PUB-2).
 Evidence: [plan assumptions fact check](../research/plan-assumptions-fact-check.md) (cited below as "fact check §X"), [public skill marketplaces](../research/public-skill-marketplaces.md).
@@ -72,8 +72,9 @@ flowchart LR
 | `/publish/github` | member | Add skills from a GitHub repository (§11.1) |
 | `/api/github/preview` | member | `POST` lists skill folders, licenses and problems for a repo or folder URL |
 | `/api/github/add` | member | `POST` publishes the checked skills as version 1 with `channel = sync` |
-| `/api/skills/[name]/sync` | owner | `POST` Sync now (AC-SYNC-7) |
-| `/api/skills/[name]/sync/stop` | owner | `POST` Stop syncing (AC-SYNC-7) |
+| `/api/skills/[name]/sync` | owner or admin | `POST` Sync now (AC-SYNC-7) |
+| `/api/skills/[name]/sync/stop` | owner or admin | `POST` Stop syncing (AC-SYNC-7) |
+| `/api/skills/[name]/sync/resume` | owner or admin | `POST` Resume syncing (AC-SYNC-7) |
 
 `/dl` has exactly three dynamic segments. The CLI's four `.well-known` probes add more segments, so they fall through to 404 (fact check §A1). No route may ever serve `/.well-known/agent-skills/*` or `/.well-known/skills/*` (AC-INS-8); a test asserts it.
 
@@ -202,7 +203,7 @@ create table audit_log (
   actor_id   uuid references members,   -- null for cron
   action     text not null,             -- publish, version, unpublish, restore, purge, transfer,
                                         -- maintainers, tags, notes, user_disable, user_enable, token_rotate,
-                                        -- cli_login, cli_token_revoke, sync_blocked, sync_stop
+                                        -- cli_login, cli_token_revoke, sync_blocked, sync_now, sync_stop, sync_resume
   skill_name text,
   target_id  uuid,
   details    jsonb not null default '{}',
@@ -259,7 +260,8 @@ create table skill_sources (
     check (status in ('ok', 'blocked', 'source_missing', 'license_changed', 'owner_inactive')),
   status_detail   text,
   sync_now_count  int not null default 0,
-  sync_now_day    date                  -- UTC day sync_now_count applies to
+  sync_now_day    date,                 -- UTC day sync_now_count applies to
+  stopped_at      timestamptz           -- set by Stop syncing, cleared by Resume syncing
 );
 ```
 
@@ -581,8 +583,9 @@ The guides are static MDX pages, each listing the steps and its source link:
 | Rotate token | `POST /api/me/token/rotate` | Member. Revokes the old token and inserts a new one in one transaction |
 | Report | `POST /api/skills/[name]/report` | Member. Reason 1–1000 chars; 10 reports per user per day |
 | Resolve report | `POST /api/admin/reports/[id]/resolve` | Admin |
-| Sync now | `POST /api/skills/[name]/sync` | Owner of a synced skill. Runs §11.1 steps for this skill. 5 per skill per UTC day (`skill_sources.sync_now_count`) |
-| Stop syncing | `POST /api/skills/[name]/sync/stop` | Owner. Deletes the `skill_sources` row and sets `source = 'internal'`; owner and maintainers publish from then on |
+| Sync now | `POST /api/skills/[name]/sync` | Owner or admin, on a synced skill that is not stopped and not `owner_inactive`. Runs §11.1 steps for this skill. 5 per skill per UTC day, shared between the owner and admins (`skill_sources.sync_now_count`); the sixth call is refused with "You can sync again after 00:00 UTC." |
+| Stop syncing | `POST /api/skills/[name]/sync/stop` | Owner or admin. Sets `skill_sources.stopped_at = now()` and `source = 'internal'`, and keeps the row; owner and maintainers publish from then on |
+| Resume syncing | `POST /api/skills/[name]/sync/resume` | Owner or admin, on a stopped skill. Clears `stopped_at`, sets `source = 'github'` and `status = 'ok'`; `last_tree_sha` stays, so the next run that sees a different tree publishes it as a new version on top of any versions published while stopped |
 | Revoke CLI token | `DELETE /api/me/cli-tokens/[id]` | Member, own tokens. Sets `revoked_at` |
 
 Every row in the table writes `audit_log` in the same transaction (AC-LIFE-4).
@@ -602,12 +605,14 @@ Stats (AC-ADM-5) are SQL views over `skills`, `download_events` and `members`. "
 
 Adding (`/publish/github`, AC-SYNC-1–3):
 
+- `/publish` starts with "What are you publishing?": "Your own skill" keeps the upload form, "Public skill from GitHub" opens `/publish/github` (AC-SYNC-1).
+
 - Input: a `github.com` repo or folder URL of a public repository. `POST /api/github/preview` reads the tracked branch tree (default branch, or the branch in a folder URL) and returns every folder with a `SKILL.md` for a repo URL, or only that folder for a folder URL: name, description, path, license, and problems (license refused, name taken, unfinished upstream). Folders under a path segment `in-progress`, `draft`, `wip` or `experimental` come back unchecked with "marked unfinished upstream".
 - License (AC-SYNC-2): a license file in the skill folder (`LICENSE`, `LICENSE.txt`, `LICENSE.md`, `COPYING`) decides; otherwise the repository license detected by GitHub. Allowed SPDX ids: MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause, ISC, MPL-2.0, CC-BY-4.0, Unlicense, 0BSD. Unrecognised text counts as not allowed.
 - `POST /api/github/add` publishes each checked skill through §6 as `mode = new`, `channel = sync`, with the shared tags, usage notes and the curator's confidentiality confirmation; inserts `skill_sources`. Each skill succeeds or fails on its own.
 - Packing: the sync builds the §6.2 input itself. The folder's files go under one top-level directory named after the frontmatter `name` (so AC-PUB-3 holds even when the upstream folder is named differently), plus the repository license as `LICENSE` when the folder has none (AC-SYNC-4). Only the skill folder is copied. Tree entries with mode `120000` (symlink) or `160000` (submodule) are blocking errors; `100755` sets the execute bit (§6.6). All §6.2 limits apply.
 
-Daily sync (AC-SYNC-5), oldest `last_checked_at` first:
+Daily sync (AC-SYNC-5), over rows with `stopped_at is null`, oldest `last_checked_at` first:
 
 1. Owner disabled → `status = owner_inactive`, skip. If the status is `owner_inactive` and the owner is active again (re-enabled, or a new owner after admin transfer), set `ok` and continue.
 2. Read the folder's tree SHA on `ref` (one recursive tree call per repo per run). Unchanged → update `last_checked_at`, done.
@@ -669,7 +674,7 @@ Domain allowlist: `allowed_domains` table via migration (§5.3). Supabase migrat
 | End-to-end install | Vitest script running `npx -y skills@<pinned> add <local /dl url> -g -a claude-code -a cursor` with a temp `HOME` | AC-INS-5 (paths, symlink, exec bit), AC-INS-6 (publish v2 then `skills update -g`), AC-INS-9 |
 | Route guard | Vitest + `fetch` | `/.well-known/agent-skills/index.json` and `/.well-known/skills/index.json` → 404; the four CLI probe paths under `/dl` → 404 (AC-INS-8) |
 | CLI end-to-end | Vitest spawning the built CLI against the local app | AC-CLI-1–6 (device login with an auto-approve test hook, publish, refusals, exit codes, token never in output) |
-| Sync | Vitest with recorded GitHub API responses | AC-SYNC-1–7 (preview, license rule, add, unchanged tree, new version, blocked, source missing, license changed, owner inactive, Sync now limit) |
+| Sync | Vitest with recorded GitHub API responses | AC-SYNC-1–7 (preview, license rule, add, unchanged tree, new version, blocked, source missing, license changed, owner inactive, Sync now limit shared by owner and admins, Stop syncing, Resume syncing publishing the next upstream change) |
 | Manual launch gate | Checklist | AC-AUTH-2 hook test with company and Gmail accounts; claude.ai upload of a downloaded zip; ChatGPT upload attempt |
 
 CI runs unit, database and route-guard tests on every push; the install end-to-end test runs on pull requests.

@@ -2,6 +2,7 @@
 
 Status: draft for approval
 Date: 2026-12-03
+Updated 2026-12-03: design batch 4 review. Admins share Sync now and Stop syncing with the owner, Stop syncing can be undone with Resume syncing, and `/publish` asks which kind of skill comes first.
 Extends: [PRD](../../specs/prd.md), [tech spec](../../specs/tech-spec.md), [design brief](../../design/brief.md). Where this document and those disagree, this document wins; the plan updates them.
 
 ## 1. Intent
@@ -128,7 +129,7 @@ Instructions for the agent, in order:
 
 ### 6.1 Adding one
 
-New page `/publish/github`, linked from `/publish` ("Add from GitHub").
+New page `/publish/github`. `/publish` first asks "What are you publishing?": "Your own skill" (made at Infinum, uploaded by its author) or "Public skill from GitHub" (made by someone else, kept in step with upstream), which opens this page.
 
 1. Paste a URL: a repo (`https://github.com/mattpocock/skills`) or a folder (`…/tree/main/skills/engineering/tdd`).
 2. The server reads the repo's default branch tree and lists every folder with a `SKILL.md` (name, description, path). For a folder URL, only that one. Folders under a path segment named `in-progress`, `draft`, `wip` or `experimental` are listed but unchecked and labelled "marked unfinished upstream" (my call).
@@ -147,7 +148,7 @@ Requirements checked at add time:
 
 ### 6.2 What is stored
 
-- New table `skill_sources` (one row per synced skill): `skill_id`, `repo` (`owner/name`), `ref` (default branch name at add time), `path`, `license_spdx`, `last_tree_sha`, `last_commit_sha`, `last_checked_at`, `status` (`ok`, `blocked`, `source_missing`, `license_changed`, `owner_inactive`), `status_detail`.
+- New table `skill_sources` (one row per synced skill): `skill_id`, `repo` (`owner/name`), `ref` (default branch name at add time), `path`, `license_spdx`, `last_tree_sha`, `last_commit_sha`, `last_checked_at`, `status` (`ok`, `blocked`, `source_missing`, `license_changed`, `owner_inactive`), `status_detail`, `stopped_at` (set by Stop syncing, cleared by Resume syncing).
 - `skills` gains `source` (`internal` or `github`).
 - The served zip contains the skill folder's files **plus**, when the folder has no license file of its own, the repository's license file copied as `LICENSE` at the skill root.
 - Only the skill folder is copied. A `SKILL.md` that links to files outside its folder gets a new warning "references files outside the skill folder" listing the paths (relative links that resolve outside the folder).
@@ -156,7 +157,7 @@ Requirements checked at add time:
 
 Runs inside the existing `/api/cron/daily` (tech spec §11), after keep-alive and purge.
 
-For each live synced skill:
+For each live synced skill that is not stopped:
 
 0. If the owner is disabled, set `status = owner_inactive` and skip; syncs never publish under a disabled member. An admin transfer (AC-OWN-2) to an active member clears it and the next run syncs normally (my call).
 1. Read the folder's tree SHA on the tracked branch (one GitHub API call per repo with a recursive tree, cached per run). If it equals `last_tree_sha`, record `last_checked_at` and stop.
@@ -174,13 +175,13 @@ Order of work: oldest `last_checked_at` first, and stop starting new skills when
 | Unknown frontmatter keys (AC-PUB-4) | Block | **Warning** (my call: upstream authors target other agents; blocking would stall syncs over harmless keys) |
 | Secrets and other blocking scanners | Block | Block (sync stops, status `blocked`) |
 | Confidentiality confirmation | Every publish | Once, by the curator at add time |
-| Owner actions | Tags, notes, maintainers, unpublish | Same, plus **Sync now** (runs steps 1–3 for this skill; 5 per skill per day) and **Stop syncing** (turns it into a frozen internal skill that its owner and maintainers update via web or CLI) |
+| Owner actions | Tags, notes, maintainers, unpublish | Same, plus **Sync now** (runs steps 1–3 for this skill; 5 per skill per day, shared with admins), **Stop syncing** (turns it into an internal skill that its owner and maintainers update via web or CLI; the source stays on record) and **Resume syncing** (follows the source again; the next upstream change becomes a new version on top of any published meanwhile). Admins can run all three |
 | Version history row | Publisher + changelog | Also links the upstream commit |
 
 ### 6.5 UI
 
 - Skill card: small "GitHub" badge with the repo name.
-- Skill page header: "Synced from [owner/repo](link) · <license>" and sync status: "Checked <relative time>" or an amber callout for `blocked` / `source_missing` / `license_changed` / `owner_inactive` with the reason and, for the owner, Sync now.
+- Skill page header: "Synced from [owner/repo](link) · <license>" and sync status: "Checked <relative time>" or an amber callout for `blocked` / `source_missing` / `license_changed` / `owner_inactive` with the reason and, for the owner and admins, Sync now. On `owner_inactive` admins get Transfer ownership instead.
 - `/publish/github`: steps in §6.1, with states for loading the repo, no skills found, license not allowed, private or missing repo, partial success.
 - Admin audit log shows `channel` for every version.
 
