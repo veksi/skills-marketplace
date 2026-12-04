@@ -2,6 +2,7 @@
 
 Status: draft for review
 Updated 2026-12-03: agent publish, GitHub sync ([design](../superpowers/specs/2026-12-03-agent-publish-and-github-sync-design.md)); design batch 4 review (admins share the sync actions, Resume syncing, publish source choice)
+Updated 2026-12-04: local development sign-in with a personal Google account (§5.5)
 Date: 2026-12-03
 Implements: [PRD](./prd.md). Acceptance criteria are referenced by ID (for example AC-PUB-2).
 Evidence: [plan assumptions fact check](../research/plan-assumptions-fact-check.md) (cited below as "fact check §X"), [public skill marketplaces](../research/public-skill-marketplaces.md).
@@ -298,7 +299,7 @@ RLS never reads `user_metadata`, which users can edit (fact check §C1). Members
 
 ### 5.1 Sign-in flow
 
-1. `/login` calls `signInWithOAuth({ provider: 'google', options: { queryParams: { hd: '<primary domain>', prompt: 'select_account' } } })`. `hd` here only narrows the account chooser (fact check §C1).
+1. `/login` calls `signInWithOAuth({ provider: 'google', options: { queryParams: { hd: NEXT_PUBLIC_GOOGLE_HD, prompt: 'select_account' } } })`, where `NEXT_PUBLIC_GOOGLE_HD` is the primary domain. `hd` here only narrows the account chooser (fact check §C1). When the variable is unset (local development, §5.5), `/login` leaves `hd` out.
 2. Supabase runs the **Before User Created** hook (Postgres function, available on Free; fact check §C1):
 
    ```sql
@@ -350,6 +351,23 @@ Publish tokens (AC-CLI-5):
 - Bearer requests skip the `Origin` check (§12) because they carry no cookies. Cookie-authenticated requests never read `Authorization`.
 - Revoked by `logout`, by `DELETE /api/me/cli-tokens/[id]`, and for all of a member's tokens on disable. `last_used_at` updates on each publish.
 - Audit: `cli_login` on approval, `cli_token_revoke` on revoke.
+
+### 5.5 Local development sign-in
+
+Developers can sign in with a personal Google account on a local stack, before the company Workspace setup is in place. Production stays strict: the bypass lives only in local files and settings, and the app refuses to start if it is configured anywhere else.
+
+A personal Gmail account has no `hd` claim, so §5.1 blocks it in four places. Locally:
+
+1. **OAuth client.** Use a separate Google OAuth client in a personal Google Cloud project: user type External, publishing status Testing, with each developer's Gmail address added as a test user. Its redirect URI is the local Supabase Auth callback, `http://127.0.0.1:54321/auth/v1/callback`. `supabase/config.toml` enables Google under `[auth.external.google]` and reads the client ID and secret with `env(...)`, so they stay out of the repo. The company OAuth client is not changed.
+2. **`/login`.** `NEXT_PUBLIC_GOOGLE_HD` is unset, so the account chooser shows every account.
+3. **Before User Created hook.** `supabase/seed.sql` creates a `dev_allowed_emails` table, inserts the developers' addresses, and replaces the hook function with one that also lets through an address in that table. Supabase applies the seed only to the local database (`supabase db reset`), never to the hosted project, which keeps the strict hook from `supabase/migrations/`.
+4. **`/auth/callback`.** When the `hd` check fails, the callback accepts the user if their email is in `DEV_ALLOWED_EMAILS` and `APP_URL` is `http://localhost` or `http://127.0.0.1` on any port. It stores the email domain in `members.hd`.
+
+Guard: on startup, the server throws if `DEV_ALLOWED_EMAILS` is set and either `APP_URL` is not local or `VERCEL_ENV` is set. A unit test covers the guard and the callback rule.
+
+The local stack needs a container runtime for the Supabase CLI. Use Rancher Desktop or Podman; Docker Desktop is not licensed for this.
+
+The bypass does not replace the AC-AUTH-2 launch gate (§5.1). That test runs on the hosted project with the strict hook and checks that a personal Gmail account is rejected.
 
 ## 6. Publish pipeline
 
@@ -626,7 +644,7 @@ Daily sync (AC-SYNC-5), over rows with `stopped_at is null`, oldest `last_checke
 
 | Threat | Control |
 | --- | --- |
-| Outsider signs in | Hook rejects by `hd`; callback re-checks; RLS requires member row (§5) |
+| Outsider signs in | Hook rejects by `hd`; callback re-checks; RLS requires member row (§5). The local sign-in bypass exists only in `seed.sql` and local settings, and the server refuses to start with it elsewhere (§5.5) |
 | Disabled user keeps access | Proxy membership check; token revoked; 90-day expiry |
 | Leaked publishable key writes data | No client write policies |
 | Leaked install URL | Per-user token, rotation, disable, expiry, `no-store`, `noindex`, 404 on any failure |
@@ -661,14 +679,16 @@ Daily sync (AC-SYNC-5), over rows with `stopped_at is null`, oldest `last_checke
 | `ADMIN_EMAILS` | server only | Admin allowlist |
 | `CRON_SECRET` | server only | Cron auth |
 | `GITHUB_TOKEN` | server only | GitHub API for sync; read-only access to public repositories |
+| `NEXT_PUBLIC_GOOGLE_HD` | client | Primary company domain, sent as `hd` to narrow the Google account chooser. Unset locally (§5.5) |
+| `DEV_ALLOWED_EMAILS` | server only, local only | Comma-separated personal Google accounts allowed to sign in on a local stack (§5.5). The server refuses to start if it is set outside local development |
 
-Domain allowlist: `allowed_domains` table via migration (§5.3). Supabase migrations, the hook function and RLS live in `supabase/migrations/`. The Google OAuth client and the Supabase project already exist.
+Domain allowlist: `allowed_domains` table via migration (§5.3). Supabase migrations, the hook function and RLS live in `supabase/migrations/`. The Google OAuth client and the Supabase project already exist. Local development uses its own OAuth client and `supabase/seed.sql` (§5.5).
 
 ## 15. Testing
 
 | Layer | Tool | Covers |
 | --- | --- | --- |
-| Unit | Vitest | Frontmatter validation, tag normalization, scanners (fixtures per rule), zip reader limits (zip bomb, slip, symlink, case collision fixtures), deterministic zip builder (same input → same SHA-256, modes) |
+| Unit | Vitest | Local sign-in guard and callback rule (§5.5), frontmatter validation, tag normalization, scanners (fixtures per rule), zip reader limits (zip bomb, slip, symlink, case collision fixtures), deterministic zip builder (same input → same SHA-256, modes) |
 | Database | pgTAP or Vitest against local Supabase | RLS per table and role, `publish_version` atomicity and pruning, `record_download` idempotency, purge |
 | End-to-end UI | Playwright against local Supabase | Publish → catalog → page → star → unpublish → restore |
 | End-to-end install | Vitest script running `npx -y skills@<pinned> add <local /dl url> -g -a claude-code -a cursor` with a temp `HOME` | AC-INS-5 (paths, symlink, exec bit), AC-INS-6 (publish v2 then `skills update -g`), AC-INS-9 |

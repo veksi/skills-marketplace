@@ -3,7 +3,8 @@
 Status: draft for approval
 Date: 2026-12-03
 Updated 2026-12-03: design batch 4 review. Admins share Sync now and Stop syncing with the owner, Stop syncing can be undone with Resume syncing, and `/publish` asks which kind of skill comes first.
-Extends: [PRD](../../specs/prd.md), [tech spec](../../specs/tech-spec.md), [design brief](../../design/brief.md). Where this document and those disagree, this document wins; the plan updates them.
+Extends: [PRD](../../specs/prd.md), [tech spec](../../specs/tech-spec.md), [design brief](../../design/brief.md).
+Precedence: this design is now part of the PRD, tech spec and brief (see the [superseded plan](../plans/2026-12-03-agent-publish-and-github-sync-docs.md)). Build from those documents. Where this document disagrees with them, the PRD and tech spec win.
 
 ## 1. Intent
 
